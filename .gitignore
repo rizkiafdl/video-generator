@@ -16,3 +16,6 @@ projects/*/qa/
 # Playwright
 test-results/
 playwright-report/
+
+# Agent session transcripts (large, local paths). Specs in .context/project-management/ stay tracked.
+.context/agents/

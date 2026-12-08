@@ -1,7 +1,9 @@
 # Bitreel — project rules
 
-Idea → researched, voiced, 30–60s 1080×1920 science short. Full spec: `SPEC.md` (read it before any phase work).
+Idea → researched, voiced, 30–60s 1080×1920 science short. Full spec: `.context/project-management/SPEC.md` (read it before any phase work). "SPEC §N" below refers to that file.
 Build phase by phase (SPEC §13). After each phase: run its acceptance checks, report, wait for the user's "go".
+
+Planned work (draft, not started): `.context/project-management/spec-asset-studio.md` — scenery backdrops (layered, parallax, calm zone, more palette keys) and the Asset Studio preview workflow. Phases AS0–AS5; same rule: report and wait for "go" after each.
 
 ## Frame-driven rule (SPEC §4) — never break this
 

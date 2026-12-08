@@ -1,7 +1,7 @@
 # Bitreel
 
 Type one idea, get a fast-paced 1080×1920 science short for IG Reels / TikTok.
-Remotion + React Three Fiber + ElevenLabs, orchestrated by Claude Code. Full spec: [`SPEC.md`](SPEC.md).
+Remotion + React Three Fiber + ElevenLabs, orchestrated by Claude Code. Full spec: [`SPEC.md`](.context/project-management/SPEC.md).
 
 ## Quick start
 
@@ -60,4 +60,4 @@ projects/<slug>/     One folder per video (storyboard.json is the source of trut
 
 Edit a video in Studio: pick it under **projects**, change props in the right panel. Changes are saved to `projects/<slug>/storyboard.json`.
 
-See `SPEC.md` §13 for the phase plan.
+See [`SPEC.md`](.context/project-management/SPEC.md) §13 for the phase plan. Planned next: [`spec-asset-studio.md`](.context/project-management/spec-asset-studio.md).
