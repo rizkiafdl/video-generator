@@ -37,5 +37,81 @@
       "size": "number 8-160, default 40",
       "gum": "boolean, default true"
     }
+  },
+  {
+    "name": "Arm",
+    "path": "styles/_shared/assets/Arm.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": [
+      "arm",
+      "elbow",
+      "forearm",
+      "humerus",
+      "bone",
+      "nerve",
+      "ulnar",
+      "funny-bone",
+      "limb",
+      "side-view",
+      "x-ray"
+    ],
+    "props": {
+      "upper": "number 60-260, default 200 (upper arm length; long = shoulder off-frame)",
+      "bend": "number 0-150, default 20 (elbow bend in degrees, forearm rises)",
+      "xray": "boolean, default true (bones + ulnar nerve visible)",
+      "pulses": "int 0-6, default 0 (signal blips along the nerve)",
+      "squash": "number 0-1, default 0 (nerve pinched at the elbow)",
+      "zap": "number 0-1, default 0 (sparks at the elbow)",
+      "hitAt": "number -1-60, default -1 (scene seconds of an elbow bump; -1 = none)"
+    }
+  },
+  {
+    "name": "Hand",
+    "path": "styles/_shared/assets/Hand.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": [
+      "hand",
+      "fingers",
+      "palm",
+      "pinky",
+      "ring-finger",
+      "nerve",
+      "ulnar",
+      "touch",
+      "front-view"
+    ],
+    "props": {
+      "highlight": "\"none\" | \"ulnar\", default none (pinky + half ring finger + palm edge)",
+      "tingle": "number 0-1, default 0 (sparks on the highlighted area)",
+      "spread": "number 0-1, default 0.4 (finger spread)"
+    }
+  },
+  {
+    "name": "Nerve",
+    "path": "styles/_shared/assets/Nerve.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": [
+      "nerve",
+      "neuron",
+      "signal",
+      "cable",
+      "fibre",
+      "ulnar",
+      "electric",
+      "zap"
+    ],
+    "props": {
+      "length": "number 20-300, default 160",
+      "thickness": "number 3-40, default 10",
+      "wave": "number 0-1, default 0.3 (idle sway)",
+      "pulses": "int 0-8, default 3 (signal blips left to right)",
+      "speed": "number 0-4, default 1 (blip speed)",
+      "squash": "number 0-1, default 0 (pinch at the middle)",
+      "zap": "number 0-1, default 0 (sparks)",
+      "hitAt": "number -1-60, default -1 (scene seconds of a hit: pinch + flash)"
+    }
   }
 ]

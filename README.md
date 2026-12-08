@@ -11,7 +11,7 @@ Needs **Node 24** (see `.nvmrc`; 20.19+ / 22.13+ also work) and **ffmpeg** on yo
 git clone <repo-url> bitreel && cd bitreel
 npm run setup          # npm ci + Remotion Chrome + Playwright Chromium + doctor
 cp .env.example .env   # add ELEVENLABS_API_KEY (only to generate new audio)
-npm run studio         # open Remotion Studio: projects/how-leeches-work, projects/template-gallery
+npm run studio         # open Remotion Studio: how-leeches-work, how-the-funny-bone-works, template-gallery
 npm run render how-leeches-work   # → projects/how-leeches-work/out/final.mp4 + thumb.png
 ```
 
@@ -24,6 +24,8 @@ All versions are pinned in `package.json` and `package-lock.json`, so `npm ci` g
 | `npm run setup`               | Install everything a fresh clone needs                                      |
 | `npm run doctor`              | Check node, ffmpeg, `.env`                                                  |
 | `npm run studio`              | Remotion Studio — preview and edit props                                    |
+| `npm run new "<idea>"`        | Start a video: `projects/<slug>/research.md` from the template              |
+| `npm run storyboard <slug>`   | Check research + storyboard rules strictly, write `script.md`               |
 | `npm run audio <slug>`        | Generate voice-over, SFX and music with ElevenLabs (only what changed)      |
 | `npm run render [slug]`       | Render + master `projects/<slug>/out/final.mp4`, `thumb.png`, `report.json` |
 | `npm run validate`            | Validate style tokens, asset manifest and storyboards                       |
@@ -47,6 +49,7 @@ projects/<slug>/     One folder per video (storyboard.json is the source of trut
 - Phase 0 (setup) is done.
 - Phase 1 (style system, `8bit-bio` style, 2D templates, labels, captions, safe area, visual QA) is done.
 - Phase 2 (ElevenLabs voice-over with word timestamps, SFX, music, ducking, mastering to −14 LUFS, sync checks) is done. Generated audio is committed, so `npm run render how-leeches-work` works without an API key.
+- Phase 3 (research + script automation) is done. In Claude Code, `/ship "<idea>"` researches the idea with sources, writes the storyboard, generates audio, runs visual QA and opens Studio. It does not render until you say so.
 
 Edit a video in Studio: pick it under **projects**, change props in the right panel. Changes are saved to `projects/<slug>/storyboard.json`.
 

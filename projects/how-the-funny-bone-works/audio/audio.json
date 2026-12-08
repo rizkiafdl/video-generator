@@ -1,0 +1,792 @@
+{
+  "vo": [
+    {
+      "id": "s01",
+      "text": "Your funny bone isn't a bone.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s01.91bd0d7823.mp3",
+      "durationMs": 1636,
+      "words": [
+        {
+          "text": "Your",
+          "startMs": 0,
+          "endMs": 209
+        },
+        {
+          "text": "funny",
+          "startMs": 255,
+          "endMs": 476
+        },
+        {
+          "text": "bone",
+          "startMs": 534,
+          "endMs": 755
+        },
+        {
+          "text": "isn't",
+          "startMs": 813,
+          "endMs": 1033
+        },
+        {
+          "text": "a",
+          "startMs": 1080,
+          "endMs": 1115
+        },
+        {
+          "text": "bone.",
+          "startMs": 1161,
+          "endMs": 1486
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "text": "It's a nerve, the ulnar nerve, running from your neck to your pinky.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s02.c634d9eb56.mp3",
+      "durationMs": 3726,
+      "words": [
+        {
+          "text": "It's",
+          "startMs": 0,
+          "endMs": 197
+        },
+        {
+          "text": "a",
+          "startMs": 244,
+          "endMs": 279
+        },
+        {
+          "text": "nerve,",
+          "startMs": 348,
+          "endMs": 720
+        },
+        {
+          "text": "the",
+          "startMs": 952,
+          "endMs": 1068
+        },
+        {
+          "text": "ulnar",
+          "startMs": 1126,
+          "endMs": 1382
+        },
+        {
+          "text": "nerve,",
+          "startMs": 1428,
+          "endMs": 1753
+        },
+        {
+          "text": "running",
+          "startMs": 2159,
+          "endMs": 2392
+        },
+        {
+          "text": "from",
+          "startMs": 2426,
+          "endMs": 2531
+        },
+        {
+          "text": "your",
+          "startMs": 2577,
+          "endMs": 2682
+        },
+        {
+          "text": "neck",
+          "startMs": 2740,
+          "endMs": 2902
+        },
+        {
+          "text": "to",
+          "startMs": 2961,
+          "endMs": 3007
+        },
+        {
+          "text": "your",
+          "startMs": 3065,
+          "endMs": 3170
+        },
+        {
+          "text": "pinky.",
+          "startMs": 3228,
+          "endMs": 3576
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "text": "Most of the way, muscle, fat and bone keep it padded.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s03.d1b329513a.mp3",
+      "durationMs": 2855,
+      "words": [
+        {
+          "text": "Most",
+          "startMs": 0,
+          "endMs": 232
+        },
+        {
+          "text": "of",
+          "startMs": 267,
+          "endMs": 313
+        },
+        {
+          "text": "the",
+          "startMs": 337,
+          "endMs": 406
+        },
+        {
+          "text": "way,",
+          "startMs": 453,
+          "endMs": 685
+        },
+        {
+          "text": "muscle,",
+          "startMs": 813,
+          "endMs": 1173
+        },
+        {
+          "text": "fat",
+          "startMs": 1254,
+          "endMs": 1509
+        },
+        {
+          "text": "and",
+          "startMs": 1567,
+          "endMs": 1672
+        },
+        {
+          "text": "bone",
+          "startMs": 1730,
+          "endMs": 1997
+        },
+        {
+          "text": "keep",
+          "startMs": 2043,
+          "endMs": 2218
+        },
+        {
+          "text": "it",
+          "startMs": 2264,
+          "endMs": 2322
+        },
+        {
+          "text": "padded.",
+          "startMs": 2368,
+          "endMs": 2705
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "But at your elbow, it runs behind a bony bump, just under the skin.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s04.1a53d90b98.mp3",
+      "durationMs": 3378,
+      "words": [
+        {
+          "text": "But",
+          "startMs": 0,
+          "endMs": 163
+        },
+        {
+          "text": "at",
+          "startMs": 209,
+          "endMs": 290
+        },
+        {
+          "text": "your",
+          "startMs": 337,
+          "endMs": 464
+        },
+        {
+          "text": "elbow,",
+          "startMs": 522,
+          "endMs": 789
+        },
+        {
+          "text": "it",
+          "startMs": 871,
+          "endMs": 952
+        },
+        {
+          "text": "runs",
+          "startMs": 998,
+          "endMs": 1196
+        },
+        {
+          "text": "behind",
+          "startMs": 1242,
+          "endMs": 1509
+        },
+        {
+          "text": "a",
+          "startMs": 1567,
+          "endMs": 1591
+        },
+        {
+          "text": "bony",
+          "startMs": 1649,
+          "endMs": 1892
+        },
+        {
+          "text": "bump,",
+          "startMs": 1974,
+          "endMs": 2194
+        },
+        {
+          "text": "just",
+          "startMs": 2380,
+          "endMs": 2589
+        },
+        {
+          "text": "under",
+          "startMs": 2635,
+          "endMs": 2798
+        },
+        {
+          "text": "the",
+          "startMs": 2844,
+          "endMs": 2914
+        },
+        {
+          "text": "skin.",
+          "startMs": 2949,
+          "endMs": 3228
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "text": "Bang that spot, and you pinch the nerve against the bone.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s05.5f9a67eb1d.mp3",
+      "durationMs": 2855,
+      "words": [
+        {
+          "text": "Bang",
+          "startMs": 0,
+          "endMs": 290
+        },
+        {
+          "text": "that",
+          "startMs": 348,
+          "endMs": 488
+        },
+        {
+          "text": "spot,",
+          "startMs": 546,
+          "endMs": 882
+        },
+        {
+          "text": "and",
+          "startMs": 1057,
+          "endMs": 1196
+        },
+        {
+          "text": "you",
+          "startMs": 1242,
+          "endMs": 1324
+        },
+        {
+          "text": "pinch",
+          "startMs": 1393,
+          "endMs": 1625
+        },
+        {
+          "text": "the",
+          "startMs": 1672,
+          "endMs": 1741
+        },
+        {
+          "text": "nerve",
+          "startMs": 1800,
+          "endMs": 1997
+        },
+        {
+          "text": "against",
+          "startMs": 2020,
+          "endMs": 2264
+        },
+        {
+          "text": "the",
+          "startMs": 2299,
+          "endMs": 2368
+        },
+        {
+          "text": "bone.",
+          "startMs": 2403,
+          "endMs": 2705
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "text": "That sends an electric zap down your forearm, into your fingers.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s06.3773d45130.mp3",
+      "durationMs": 3169,
+      "words": [
+        {
+          "text": "That",
+          "startMs": 0,
+          "endMs": 197
+        },
+        {
+          "text": "sends",
+          "startMs": 255,
+          "endMs": 476
+        },
+        {
+          "text": "an",
+          "startMs": 511,
+          "endMs": 569
+        },
+        {
+          "text": "electric",
+          "startMs": 615,
+          "endMs": 987
+        },
+        {
+          "text": "zap",
+          "startMs": 1045,
+          "endMs": 1277
+        },
+        {
+          "text": "down",
+          "startMs": 1335,
+          "endMs": 1498
+        },
+        {
+          "text": "your",
+          "startMs": 1544,
+          "endMs": 1649
+        },
+        {
+          "text": "forearm,",
+          "startMs": 1707,
+          "endMs": 2136
+        },
+        {
+          "text": "into",
+          "startMs": 2241,
+          "endMs": 2426
+        },
+        {
+          "text": "your",
+          "startMs": 2485,
+          "endMs": 2589
+        },
+        {
+          "text": "fingers.",
+          "startMs": 2635,
+          "endMs": 3019
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "text": "Only the pinky and half the ring finger, because this nerve carries their feeling.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s07.5484ddc7a2.mp3",
+      "durationMs": 3970,
+      "words": [
+        {
+          "text": "Only",
+          "startMs": 0,
+          "endMs": 290
+        },
+        {
+          "text": "the",
+          "startMs": 348,
+          "endMs": 418
+        },
+        {
+          "text": "pinky",
+          "startMs": 476,
+          "endMs": 871
+        },
+        {
+          "text": "and",
+          "startMs": 1057,
+          "endMs": 1207
+        },
+        {
+          "text": "half",
+          "startMs": 1265,
+          "endMs": 1451
+        },
+        {
+          "text": "the",
+          "startMs": 1509,
+          "endMs": 1579
+        },
+        {
+          "text": "ring",
+          "startMs": 1637,
+          "endMs": 1788
+        },
+        {
+          "text": "finger,",
+          "startMs": 1846,
+          "endMs": 2101
+        },
+        {
+          "text": "because",
+          "startMs": 2171,
+          "endMs": 2450
+        },
+        {
+          "text": "this",
+          "startMs": 2485,
+          "endMs": 2647
+        },
+        {
+          "text": "nerve",
+          "startMs": 2717,
+          "endMs": 2961
+        },
+        {
+          "text": "carries",
+          "startMs": 2995,
+          "endMs": 3297
+        },
+        {
+          "text": "their",
+          "startMs": 3320,
+          "endMs": 3460
+        },
+        {
+          "text": "feeling.",
+          "startMs": 3495,
+          "endMs": 3820
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "text": "Bend your elbow, and the nerve stretches up to 8 millimeters, and gets squeezed.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s08.0a2b659d46.mp3",
+      "durationMs": 4597,
+      "words": [
+        {
+          "text": "Bend",
+          "startMs": 0,
+          "endMs": 244
+        },
+        {
+          "text": "your",
+          "startMs": 290,
+          "endMs": 406
+        },
+        {
+          "text": "elbow,",
+          "startMs": 453,
+          "endMs": 731
+        },
+        {
+          "text": "and",
+          "startMs": 1219,
+          "endMs": 1358
+        },
+        {
+          "text": "the",
+          "startMs": 1405,
+          "endMs": 1474
+        },
+        {
+          "text": "nerve",
+          "startMs": 1533,
+          "endMs": 1765
+        },
+        {
+          "text": "stretches",
+          "startMs": 1800,
+          "endMs": 2183
+        },
+        {
+          "text": "up",
+          "startMs": 2229,
+          "endMs": 2322
+        },
+        {
+          "text": "to",
+          "startMs": 2368,
+          "endMs": 2426
+        },
+        {
+          "text": "8",
+          "startMs": 2531,
+          "endMs": 2694
+        },
+        {
+          "text": "millimeters,",
+          "startMs": 2752,
+          "endMs": 3286
+        },
+        {
+          "text": "and",
+          "startMs": 3576,
+          "endMs": 3715
+        },
+        {
+          "text": "gets",
+          "startMs": 3773,
+          "endMs": 3947
+        },
+        {
+          "text": "squeezed.",
+          "startMs": 3982,
+          "endMs": 4447
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "text": "Too much of that can trap it. It's the arm's second most common trapped nerve.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s09.32141fc731.mp3",
+      "durationMs": 4411,
+      "words": [
+        {
+          "text": "Too",
+          "startMs": 0,
+          "endMs": 186
+        },
+        {
+          "text": "much",
+          "startMs": 244,
+          "endMs": 418
+        },
+        {
+          "text": "of",
+          "startMs": 453,
+          "endMs": 499
+        },
+        {
+          "text": "that",
+          "startMs": 534,
+          "endMs": 662
+        },
+        {
+          "text": "can",
+          "startMs": 708,
+          "endMs": 824
+        },
+        {
+          "text": "trap",
+          "startMs": 871,
+          "endMs": 1115
+        },
+        {
+          "text": "it.",
+          "startMs": 1173,
+          "endMs": 1277
+        },
+        {
+          "text": "It's",
+          "startMs": 1927,
+          "endMs": 2101
+        },
+        {
+          "text": "the",
+          "startMs": 2136,
+          "endMs": 2206
+        },
+        {
+          "text": "arm's",
+          "startMs": 2264,
+          "endMs": 2519
+        },
+        {
+          "text": "second",
+          "startMs": 2682,
+          "endMs": 2984
+        },
+        {
+          "text": "most",
+          "startMs": 3042,
+          "endMs": 3239
+        },
+        {
+          "text": "common",
+          "startMs": 3297,
+          "endMs": 3599
+        },
+        {
+          "text": "trapped",
+          "startMs": 3634,
+          "endMs": 3901
+        },
+        {
+          "text": "nerve.",
+          "startMs": 3936,
+          "endMs": 4261
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "So next time it zings, blame the nerve. Not funny. Not a bone.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s10.26dc1e8819.mp3",
+      "durationMs": 4005,
+      "words": [
+        {
+          "text": "So",
+          "startMs": 0,
+          "endMs": 139
+        },
+        {
+          "text": "next",
+          "startMs": 197,
+          "endMs": 372
+        },
+        {
+          "text": "time",
+          "startMs": 406,
+          "endMs": 569
+        },
+        {
+          "text": "it",
+          "startMs": 604,
+          "endMs": 673
+        },
+        {
+          "text": "zings,",
+          "startMs": 731,
+          "endMs": 1091
+        },
+        {
+          "text": "blame",
+          "startMs": 1300,
+          "endMs": 1556
+        },
+        {
+          "text": "the",
+          "startMs": 1591,
+          "endMs": 1660
+        },
+        {
+          "text": "nerve.",
+          "startMs": 1695,
+          "endMs": 1985
+        },
+        {
+          "text": "Not",
+          "startMs": 2345,
+          "endMs": 2508
+        },
+        {
+          "text": "funny.",
+          "startMs": 2566,
+          "endMs": 2868
+        },
+        {
+          "text": "Not",
+          "startMs": 3320,
+          "endMs": 3483
+        },
+        {
+          "text": "a",
+          "startMs": 3518,
+          "endMs": 3541
+        },
+        {
+          "text": "bone.",
+          "startMs": 3576,
+          "endMs": 3855
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "prompt": "cartoon bonk hit",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/76471401d2.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "electric buzz hum",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/09d384825a.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "soft cushion thump",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/e813e2ccd9.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "hollow knock on bone",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/8f05e2574a.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "heavy slow motion bonk",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/2686dd3b8b.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "electric zap crackle",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/e90fc76ede.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "tingly sparkle shimmer",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/d9bce3b77f.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "rubber band stretch",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/545666646c.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "tight squeeze creak",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/1dd6e50d4e.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "short victory jingle",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/a9cd8b7918.mp3",
+      "durationMs": 2000
+    }
+  ],
+  "music": {
+    "prompt": "upbeat 8-bit chiptune, 120bpm, loopable, instrumental, no vocals, steady energy, no big intro or ending",
+    "source": "loop",
+    "file": "audio/music.2b9137ebca.mp3",
+    "durationMs": 30000
+  }
+}

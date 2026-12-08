@@ -24,16 +24,18 @@ Enforced by `npm run check:frame` (grep gate, runs in CI) and ESLint rules in `e
 
 ## Commands
 
-| Command                          | What                                                                                                                                                      |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run setup`                  | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                                                                             |
-| `npm run doctor`                 | Check node, ffmpeg, `.env`                                                                                                                                |
-| `npm run studio`                 | Remotion Studio (the user's controller)                                                                                                                   |
-| `npm run audio <slug> [--force]` | ElevenLabs VO (word timestamps), SFX, music → `projects/<slug>/audio/`. Only missing/stale parts.                                                         |
-| `npm run render [slug]`          | Validate, render, master to −14 LUFS, check length/clipping/loudness/sync → `out/final.mp4`, `thumb.png`, `report.json` (no slug → `out/placeholder.mp4`) |
-| `npm run validate`               | zod-validate every style's tokens, the manifest, every storyboard; label layout + length warnings                                                         |
-| `npm run qa <slug> [sceneId]`    | Key-frame stills, contact sheets and automatic checks → `projects/<slug>/qa/` (used by `/visual-qa`)                                                      |
-| `npm run check`                  | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
+| Command                              | What                                                                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                      | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                                                                             |
+| `npm run doctor`                     | Check node, ffmpeg, `.env`                                                                                                                                |
+| `npm run studio`                     | Remotion Studio (the user's controller)                                                                                                                   |
+| `npm run audio <slug> [--force]`     | ElevenLabs VO (word timestamps), SFX, music → `projects/<slug>/audio/`. Only missing/stale parts.                                                         |
+| `npm run render [slug]`              | Validate, render, master to −14 LUFS, check length/clipping/loudness/sync → `out/final.mp4`, `thumb.png`, `report.json` (no slug → `out/placeholder.mp4`) |
+| `npm run new "<idea>"`               | Create `projects/<slug>/research.md` from the research template (`-- --slug x` to pick the slug)                                                          |
+| `npm run storyboard <slug>`          | Strict validate (research + §12 rules are errors), then write the generated `script.md` (script, cue table, facts used)                                   |
+| `npm run validate [slug] [--strict]` | zod-validate every style's tokens, the manifest, every storyboard, research.md; label layout + §12 rule warnings (`--strict`: errors)                     |
+| `npm run qa <slug> [sceneId]`        | Key-frame stills, contact sheets and automatic checks → `projects/<slug>/qa/` (used by `/visual-qa`)                                                      |
+| `npm run check`                      | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
 
 ## Conventions
 
@@ -69,6 +71,19 @@ Details and failure modes: `.claude/skills/audio/SKILL.md`.
 - **Playback** (`Soundtrack.tsx`, frame-driven): VO per scene in a `<Sequence>`, SFX at `wordFrame(atWord)`, music `<Audio loop>` with a volume computed from the frame: fades + `duckGain()` under speech (`music.duck`).
 - **Master.** `render` renders a separate WAV mix (`separateAudioTo`), two-pass loudnorm to −14 LUFS / −1.5 dBTP, muxes AAC. `out/report.json` holds the acceptance checks (length 30–60 s, no clipping, loudness, sync ±2 frames).
 - **Free ElevenLabs plan.** `/v1/music` returns 402 `paid_plan_required`. The script then makes a 30 s seamless loop with `/v1/sound-generation` (`loop: true`, `source: "loop"` in the manifest). On a paid plan, delete the music file or run with `--force` to get a full-length track.
+
+## Research + storyboard (Phase 3)
+
+Skills: `.claude/skills/research/`, `storyboard/`, `ship/` (`/ship "<idea>"` runs new → research → storyboard → audio → visual QA → check → Studio, then stops; render only after the user's OK).
+
+- **`research.md`** (`scripts/lib/research.ts`, `parseResearch` / `checkResearch`). Sections: `## Facts` table `| id | Fact | Sources | Status |`, `## Hook candidates`, `## Cut`, `## Evidence` (quotes), `## Notes`. Status: `confirmed` (≥ 2 different sites), `single-source` (1 site; narration must hedge it), `derived` (computed from other fact ids, no URL needed). Wikipedia alone → warning. At least 5 facts.
+- **Sites.** One site = one host. Paper repositories (`pmc.ncbi.nlm.nih.gov`, `pubmed…`, `ncbi.nlm.nih.gov`, `europepmc.org`, `doi.org`) count each article (host + path) as its own site.
+- **Only cite a URL that was opened.** Pages the fetcher could not open (captcha, 403) are not cited; note them in `## Notes`.
+- **Scene `facts`** (`["F1", …]`, schema field) link each scene to the facts it states. `validate` errors on an unknown id, warns on a scene without facts (except `outro`) and on a single-source fact without a hedge word (`HEDGE` in `scripts/validate.ts`: about, up to, around, may, …).
+- **§12 rules** (`scripts/lib/rules.ts`, `RULES`): 90–150 words, 6–12 scenes, the hook (last word of scene 1) ends by 2.0 s, length 30–60 s, ≤ 22 words per scene. Uses the VO timeline when fresh, else the estimate. Warnings in `validate`, errors in `--strict` / `npm run storyboard`.
+- **`script.md`** is GENERATED by `npm run storyboard`. Never edit it; edit `storyboard.json`. Its Cues table shows the word each label/SFX `atWord` lands on — read it to catch off-by-one cues.
+- **Estimate.** `timing.ts` constants were refit on real VO (speed 1.1): within about 0.3 s per scene. Still check the hook after `npm run audio`.
+- **Shared drawing helpers** `remotion/src/assets/draw.ts` (pure): `disc`, `tube` (lit round tube), `pointAt`, `resample`, `resampleBy` (spacing-based, use it for long tubes so they do not look like beads), `sparks`, `impact(t, hitAt)`. Shared assets from Phase 3: `Arm` (x-ray elbow + ulnar nerve), `Hand` (ulnar highlight), `Nerve` (pinch, zap).
 
 ## Known decisions
 

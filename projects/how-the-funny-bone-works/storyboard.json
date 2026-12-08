@@ -1,0 +1,154 @@
+{
+  "slug": "how-the-funny-bone-works",
+  "title": "How the Funny Bone Works",
+  "style": "8bit-bio",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": { "voiceId": "", "speed": 1.1 },
+  "music": { "prompt": null, "volume": 0.18, "duck": 0.45 },
+  "overlays": { "captions": true, "safeArea": false },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Your funny bone isn't a bone.",
+      "renderer": "2d",
+      "template": "titleHook",
+      "visual": "an elbow gets bonked, sparks fly, huge headline",
+      "facts": ["F1"],
+      "assets": [{ "name": "Arm", "x": 0.46, "y": 0.58, "scale": 1, "props": { "xray": false, "bend": 30, "hitAt": 0.1 } }],
+      "sfx": [{ "prompt": "cartoon bonk hit", "atWord": 0 }],
+      "props": { "headline": "NOT A BONE", "sub": "YOUR FUNNY BONE?" }
+    },
+    {
+      "id": "s02",
+      "narration": "It's a nerve, the ulnar nerve, running from your neck to your pinky.",
+      "renderer": "2d",
+      "template": "labelCallout",
+      "visual": "x-ray arm, the yellow nerve runs shoulder to hand with signal blips",
+      "facts": ["F1", "F2"],
+      "assets": [{ "name": "Arm", "x": 0.45, "y": 0.5, "scale": 1.3, "props": { "xray": true, "bend": 45, "pulses": 3 } }],
+      "labels": [{ "text": "ULNAR NERVE", "sub": "NECK TO PINKY", "anchor": [0.161, 0.522], "atWord": 4, "dy": -0.12 }],
+      "sfx": [{ "prompt": "electric buzz hum", "atWord": 4 }]
+    },
+    {
+      "id": "s03",
+      "narration": "Most of the way, muscle, fat and bone keep it padded.",
+      "renderer": "2d",
+      "template": "crossSection",
+      "visual": "thick tissue layers, the nerve deep inside the muscle",
+      "facts": ["F4"],
+      "assets": [{ "name": "Nerve", "x": 0.5, "y": 0.54, "scale": 1, "props": { "length": 300, "thickness": 12, "pulses": 3 } }],
+      "labels": [{ "text": "PADDED", "sub": "DEEP INSIDE", "anchor": [0.62, 0.54], "atWord": 10, "dy": -0.12 }],
+      "props": {
+        "surface": null,
+        "top": 0.22,
+        "layers": [
+          { "name": "skin", "color": "skin", "thickness": 0.05 },
+          { "name": "fat", "color": "fat", "thickness": 0.1 },
+          { "name": "muscle", "color": "muscle", "thickness": 0.22 },
+          { "name": "bone", "color": "bone", "thickness": 0.2 }
+        ]
+      },
+      "sfx": [{ "prompt": "soft cushion thump", "atWord": 4 }]
+    },
+    {
+      "id": "s04",
+      "narration": "But at your elbow, it runs behind a bony bump, just under the skin.",
+      "renderer": "2d",
+      "template": "zoomIn",
+      "visual": "push into the x-ray elbow: the nerve wraps behind the bump, right under the skin",
+      "facts": ["F3", "F4"],
+      "assets": [{ "name": "Arm", "x": 0.5, "y": 0.42, "scale": 1, "props": { "xray": true, "bend": 30, "pulses": 2 } }],
+      "labels": [
+        { "text": "BONY BUMP", "sub": "INSIDE ELBOW", "anchor": [0.493, 0.424], "atWord": 9, "dy": -0.12 },
+        { "text": "JUST SKIN", "sub": "NO PADDING", "anchor": [0.5, 0.447], "atWord": 13, "dy": 0.12 }
+      ],
+      "camera": { "mode": "auto", "zoom": [1, 2.2], "focus": [0.5, 0.44], "slowmo": false },
+      "sfx": [{ "prompt": "hollow knock on bone", "atWord": 9 }]
+    },
+    {
+      "id": "s05",
+      "narration": "Bang that spot, and you pinch the nerve against the bone.",
+      "renderer": "2d",
+      "template": "crossSection",
+      "visual": "slow-mo: thin skin over bone, the nerve gets squashed flat and sparks",
+      "facts": ["F5"],
+      "assets": [{ "name": "Nerve", "x": 0.5, "y": 0.375, "scale": 1, "props": { "length": 300, "thickness": 14, "pulses": 0, "squash": 0.35, "hitAt": 0.04 } }],
+      "labels": [{ "text": "PINCHED", "sub": "NERVE VS BONE", "anchor": [0.5, 0.375], "atWord": 5, "dy": -0.12 }],
+      "camera": { "mode": "auto", "zoom": [1.2, 1.6], "focus": [0.5, 0.38], "slowmo": true },
+      "props": {
+        "surface": null,
+        "top": 0.3,
+        "reveal": false,
+        "layers": [
+          { "name": "skin", "color": "skin", "thickness": 0.05 },
+          { "name": "bone", "color": "bone", "thickness": 0.3 }
+        ]
+      },
+      "sfx": [{ "prompt": "heavy slow motion bonk", "atWord": 0 }]
+    },
+    {
+      "id": "s06",
+      "narration": "That sends an electric zap down your forearm, into your fingers.",
+      "renderer": "2d",
+      "template": "particles",
+      "visual": "sparks stream right along a zapping nerve",
+      "facts": ["F5", "F6"],
+      "assets": [{ "name": "Nerve", "x": 0.5, "y": 0.42, "scale": 1, "props": { "length": 300, "thickness": 16, "pulses": 5, "speed": 2, "zap": 0.4 } }],
+      "labels": [{ "text": "ZAP", "sub": "DOWN THE ARM", "anchor": [0.7, 0.42], "atWord": 4, "dy": -0.1 }],
+      "props": { "kind": "sparks", "count": 60, "color": "accent", "direction": "right", "speed": 1.6 },
+      "sfx": [{ "prompt": "electric zap crackle", "atWord": 4 }]
+    },
+    {
+      "id": "s07",
+      "narration": "Only the pinky and half the ring finger, because this nerve carries their feeling.",
+      "renderer": "2d",
+      "template": "labelCallout",
+      "visual": "big open hand, pinky and half the ring finger light up and tingle",
+      "facts": ["F6"],
+      "assets": [{ "name": "Hand", "x": 0.42, "y": 0.42, "scale": 2.1, "props": { "highlight": "ulnar", "tingle": 0.8 } }],
+      "labels": [
+        { "text": "PINKY", "sub": "ALL OF IT", "anchor": [0.552, 0.219], "atWord": 2, "side": "right", "dy": -0.06 },
+        { "text": "RING", "sub": "HALF OF IT", "anchor": [0.484, 0.28], "atWord": 6, "side": "right", "dy": 0.1 }
+      ],
+      "props": { "rings": false },
+      "sfx": [{ "prompt": "tingly sparkle shimmer", "atWord": 2 }]
+    },
+    {
+      "id": "s08",
+      "narration": "Bend your elbow, and the nerve stretches up to 8 millimeters, and gets squeezed.",
+      "renderer": "2d",
+      "template": "zoomIn",
+      "visual": "the x-ray arm bends sharply, the nerve wraps tight around the elbow",
+      "facts": ["F8", "F9"],
+      "assets": [{ "name": "Arm", "x": 0.6, "y": 0.47, "scale": 1.1, "props": { "xray": true, "bend": 120, "pulses": 2, "squash": 0.3 } }],
+      "labels": [{ "text": "UP TO 8 MM", "sub": "OF STRETCH", "anchor": [0.6, 0.497], "atWord": 9, "dy": 0.1 }],
+      "camera": { "mode": "auto", "zoom": [1, 1.5], "focus": [0.55, 0.47], "slowmo": false },
+      "props": { "vignette": false },
+      "sfx": [{ "prompt": "rubber band stretch", "atWord": 6 }]
+    },
+    {
+      "id": "s09",
+      "narration": "Too much of that can trap it. It's the arm's second most common trapped nerve.",
+      "renderer": "2d",
+      "template": "labelCallout",
+      "visual": "bent arm, the pinched nerve at the elbow pulses red-hot",
+      "facts": ["F9", "F10"],
+      "assets": [{ "name": "Arm", "x": 0.6, "y": 0.47, "scale": 1.2, "props": { "xray": true, "bend": 135, "squash": 0.7, "zap": 0.3 } }],
+      "labels": [{ "text": "#2 IN ARM", "sub": "TRAPPED NERVE", "anchor": [0.6, 0.5], "atWord": 10, "dy": -0.12 }],
+      "sfx": [{ "prompt": "tight squeeze creak", "atWord": 5 }]
+    },
+    {
+      "id": "s10",
+      "narration": "So next time it zings, blame the nerve. Not funny. Not a bone.",
+      "renderer": "2d",
+      "template": "outro",
+      "visual": "x-ray arm with signal blips under the punchline",
+      "facts": ["F1"],
+      "assets": [{ "name": "Arm", "x": 0.5, "y": 0.5, "scale": 1, "props": { "xray": true, "bend": 40, "pulses": 4 } }],
+      "props": { "headline": "NOT FUNNY.", "cta": "FOLLOW FOR MORE" },
+      "sfx": [{ "prompt": "short victory jingle", "atWord": 10 }]
+    }
+  ]
+}

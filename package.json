@@ -11,7 +11,9 @@
   "scripts": {
     "setup": "npm ci && remotion browser ensure && playwright install chromium && npm run doctor",
     "doctor": "tsx scripts/doctor.ts",
+    "new": "tsx scripts/new.ts",
     "studio": "remotion studio remotion/src/index.ts",
+    "storyboard": "tsx scripts/storyboard.ts",
     "audio": "tsx scripts/audio.ts",
     "render": "tsx scripts/render.ts",
     "validate": "tsx scripts/validate.ts",

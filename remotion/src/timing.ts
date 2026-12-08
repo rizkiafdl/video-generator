@@ -28,11 +28,13 @@ export type Timeline = {
   speech: [number, number][];
 };
 
-// Estimate tuning (seconds at speed 1.0). Average English word ≈ 0.39s ≈ 155 wpm.
-const WORD_BASE_S = 0.16;
-const PER_LETTER_S = 0.05;
-const COMMA_PAUSE_S = 0.12;
-const STOP_PAUSE_S = 0.28;
+// Estimate tuning (seconds at speed 1.0). Least-squares fit to the ElevenLabs
+// word timestamps of how-leeches-work (eleven_multilingual_v2, 79 words).
+const WORD_BASE_S = 0.06;
+const PER_LETTER_S = 0.049;
+const COMMA_PAUSE_S = 0.35;
+const STOP_PAUSE_S = 0.6;
+const DIGIT_LETTERS = 4;
 // Pads around the narration of each scene. Short: the format is fast-paced.
 const HEAD_PAD_S = 0.12;
 const TAIL_PAD_S = 0.22;
@@ -47,7 +49,10 @@ export const splitWords = (narration: string) =>
 const estimateWords = (narration: string, speed: number) => {
   let t = 0;
   return splitWords(narration).map((text) => {
-    const letters = text.replace(/[^\p{L}\p{N}]/gu, "").length;
+    // Digits are read as words ("2004" → "two thousand four"): ~4 letters each.
+    const letters =
+      text.replace(/[^\p{L}]/gu, "").length +
+      text.replace(/[^\p{N}]/gu, "").length * DIGIT_LETTERS;
     const dur = (WORD_BASE_S + PER_LETTER_S * letters) / speed;
     const word = { text, start: t, end: t + dur };
     t += dur;

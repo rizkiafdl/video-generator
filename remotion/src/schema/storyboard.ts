@@ -49,6 +49,11 @@ const SceneBase = z.object({
   narration: zTextarea(),
   renderer: z.enum(["2d", "3d"]),
   visual: zTextarea().default(""),
+  /** Ids of the research.md facts this scene's narration states (e.g. "F1"). */
+  facts: z
+    .array(z.string().regex(/^F\d+$/, 'fact ids look like "F1"'))
+    .default([])
+    .describe("research.md fact ids stated in this scene"),
   assets: z.array(AssetPlacementSchema).default([]),
   labels: z.array(LabelSchema).default([]),
   camera: CameraSchema.default({

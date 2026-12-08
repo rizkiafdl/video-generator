@@ -2,12 +2,12 @@
   "vo": [
     {
       "id": "s01",
-      "text": "This worm has about three hundred teeth.",
+      "text": "This worm bites with three saws.",
       "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
       "model": "eleven_multilingual_v2",
       "speed": 1.1,
-      "file": "audio/vo/s01.bede0d70b0.mp3",
-      "durationMs": 1903,
+      "file": "audio/vo/s01.6c00831232.mp3",
+      "durationMs": 1799,
       "words": [
         {
           "text": "This",
@@ -20,29 +20,24 @@
           "endMs": 499
         },
         {
-          "text": "has",
-          "startMs": 534,
-          "endMs": 639
+          "text": "bites",
+          "startMs": 557,
+          "endMs": 801
         },
         {
-          "text": "about",
-          "startMs": 685,
-          "endMs": 871
+          "text": "with",
+          "startMs": 836,
+          "endMs": 975
         },
         {
           "text": "three",
-          "startMs": 906,
-          "endMs": 1138
+          "startMs": 1010,
+          "endMs": 1231
         },
         {
-          "text": "hundred",
-          "startMs": 1173,
-          "endMs": 1428
-        },
-        {
-          "text": "teeth.",
-          "startMs": 1463,
-          "endMs": 1753
+          "text": "saws.",
+          "startMs": 1289,
+          "endMs": 1649
         }
       ]
     },
@@ -119,92 +114,87 @@
     },
     {
       "id": "s03",
-      "text": "Inside the front one, three jaws, each with about a hundred teeth, saw a Y-shaped cut.",
+      "text": "Inside the front one, three jaws, each lined with tiny teeth, saw a Y-shaped cut.",
       "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
       "model": "eleven_multilingual_v2",
       "speed": 1.1,
-      "file": "audio/vo/s03.59925733c6.mp3",
-      "durationMs": 5119,
+      "file": "audio/vo/s03.5aeb834468.mp3",
+      "durationMs": 4875,
       "words": [
         {
           "text": "Inside",
           "startMs": 0,
-          "endMs": 418
+          "endMs": 441
         },
         {
           "text": "the",
-          "startMs": 441,
-          "endMs": 511
+          "startMs": 464,
+          "endMs": 534
         },
         {
           "text": "front",
-          "startMs": 546,
-          "endMs": 743
+          "startMs": 580,
+          "endMs": 789
         },
         {
           "text": "one,",
-          "startMs": 801,
-          "endMs": 987
+          "startMs": 848,
+          "endMs": 1080
         },
         {
           "text": "three",
-          "startMs": 1138,
-          "endMs": 1382
+          "startMs": 1207,
+          "endMs": 1451
         },
         {
           "text": "jaws,",
-          "startMs": 1440,
-          "endMs": 1776
+          "startMs": 1509,
+          "endMs": 1823
         },
         {
           "text": "each",
-          "startMs": 2206,
-          "endMs": 2368
+          "startMs": 2090,
+          "endMs": 2276
+        },
+        {
+          "text": "lined",
+          "startMs": 2334,
+          "endMs": 2543
         },
         {
           "text": "with",
-          "startMs": 2403,
-          "endMs": 2508
+          "startMs": 2566,
+          "endMs": 2670
         },
         {
-          "text": "about",
-          "startMs": 2543,
-          "endMs": 2705
-        },
-        {
-          "text": "a",
-          "startMs": 2740,
-          "endMs": 2763
-        },
-        {
-          "text": "hundred",
-          "startMs": 2821,
-          "endMs": 3100
+          "text": "tiny",
+          "startMs": 2717,
+          "endMs": 2972
         },
         {
           "text": "teeth,",
-          "startMs": 3135,
-          "endMs": 3390
+          "startMs": 3030,
+          "endMs": 3286
         },
         {
           "text": "saw",
-          "startMs": 3715,
-          "endMs": 3913
+          "startMs": 3553,
+          "endMs": 3727
         },
         {
           "text": "a",
-          "startMs": 3971,
-          "endMs": 4005
+          "startMs": 3785,
+          "endMs": 3831
         },
         {
           "text": "Y-shaped",
-          "startMs": 4110,
-          "endMs": 4690
+          "startMs": 3936,
+          "endMs": 4447
         },
         {
           "text": "cut.",
-          "startMs": 4737,
-          "endMs": 4969
+          "startMs": 4493,
+          "endMs": 4725
         }
       ]
     },
@@ -342,102 +332,112 @@
     },
     {
       "id": "s06",
-      "text": "One meal can be ten times its body weight, and it can wait a year for the next.",
+      "text": "One meal can be ten times its body weight, and it can wait up to a year for the next.",
       "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
       "model": "eleven_multilingual_v2",
       "speed": 1.1,
-      "file": "audio/vo/s06.fbbc98396f.mp3",
-      "durationMs": 4086,
+      "file": "audio/vo/s06.76fdcdbfe1.mp3",
+      "durationMs": 4295,
       "words": [
         {
           "text": "One",
           "startMs": 0,
-          "endMs": 244
+          "endMs": 232
         },
         {
           "text": "meal",
-          "startMs": 279,
-          "endMs": 464
+          "startMs": 267,
+          "endMs": 418
         },
         {
           "text": "can",
-          "startMs": 522,
-          "endMs": 639
+          "startMs": 476,
+          "endMs": 569
         },
         {
           "text": "be",
-          "startMs": 685,
-          "endMs": 789
+          "startMs": 615,
+          "endMs": 708
         },
         {
           "text": "ten",
-          "startMs": 848,
-          "endMs": 1068
+          "startMs": 755,
+          "endMs": 929
         },
         {
           "text": "times",
-          "startMs": 1126,
-          "endMs": 1440
+          "startMs": 987,
+          "endMs": 1265
         },
         {
           "text": "its",
-          "startMs": 1486,
-          "endMs": 1591
+          "startMs": 1312,
+          "endMs": 1416
         },
         {
           "text": "body",
-          "startMs": 1637,
-          "endMs": 1834
+          "startMs": 1463,
+          "endMs": 1683
         },
         {
           "text": "weight,",
-          "startMs": 1892,
-          "endMs": 2125
+          "startMs": 1741,
+          "endMs": 1985
         },
         {
           "text": "and",
-          "startMs": 2450,
-          "endMs": 2589
+          "startMs": 2380,
+          "endMs": 2519
         },
         {
           "text": "it",
-          "startMs": 2647,
-          "endMs": 2705
+          "startMs": 2577,
+          "endMs": 2635
         },
         {
           "text": "can",
-          "startMs": 2752,
-          "endMs": 2856
+          "startMs": 2670,
+          "endMs": 2775
         },
         {
           "text": "wait",
-          "startMs": 2914,
-          "endMs": 3065
+          "startMs": 2821,
+          "endMs": 2972
+        },
+        {
+          "text": "up",
+          "startMs": 3019,
+          "endMs": 3088
+        },
+        {
+          "text": "to",
+          "startMs": 3135,
+          "endMs": 3193
         },
         {
           "text": "a",
-          "startMs": 3100,
-          "endMs": 3123
+          "startMs": 3262,
+          "endMs": 3297
         },
         {
           "text": "year",
-          "startMs": 3181,
-          "endMs": 3355
+          "startMs": 3367,
+          "endMs": 3553
         },
         {
           "text": "for",
-          "startMs": 3413,
-          "endMs": 3506
+          "startMs": 3611,
+          "endMs": 3704
         },
         {
           "text": "the",
-          "startMs": 3553,
-          "endMs": 3622
+          "startMs": 3738,
+          "endMs": 3808
         },
         {
           "text": "next.",
-          "startMs": 3657,
-          "endMs": 3936
+          "startMs": 3855,
+          "endMs": 4145
         }
       ]
     },

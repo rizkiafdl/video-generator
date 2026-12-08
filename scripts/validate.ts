@@ -1,7 +1,10 @@
 /**
- * npm run validate [slug]
- * Validates style tokens, the asset manifest and storyboards (SPEC §5, §6, §7).
- * Errors exit 1. Warnings (layout, length) print but pass.
+ * npm run validate [slug] [--strict]
+ * Validates style tokens, the asset manifest, research.md and storyboards
+ * (SPEC §5, §6, §7, §12). Errors exit 1. Warnings (layout, rules) print but
+ * pass. --strict: storyboard rules (lib/rules.ts) are errors and research.md
+ * is required. A project folder without storyboard.json (right after
+ * `npm run new`) only has its research.md checked.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +21,8 @@ import { mergeTokens, resolveStyle } from "../remotion/src/style/resolve";
 import { audioStatus, freshVo } from "../remotion/src/audio";
 import type { AudioManifest } from "../remotion/src/schema/audio";
 import { buildTimeline, splitWords } from "../remotion/src/timing";
+import { checkResearch, loadResearch, type Research } from "./lib/research";
+import { checkRules } from "./lib/rules";
 import {
   layoutLabel,
   rectsOverlap,
@@ -34,13 +39,16 @@ import {
   projectTimeline,
   readStoryboardRaw,
   STYLES_DIR,
+  storyboardPath,
   storyboardSchema,
 } from "./lib/project";
 import { ROOT } from "./lib/remotion";
 
 export type Report = { errors: string[]; warnings: string[] };
-
-const LENGTH_S: [number, number] = [30, 60];
+export type ValidateOptions = { strict?: boolean };
+/** Words that soften a claim; a single-source fact needs one in the narration. */
+const HEDGE =
+  /\b(about|up to|around|nearly|roughly|almost|may|might|as (much|many|long) as|some)\b/i;
 
 /** Label boxes of a scene at its last frame (all labels visible, camera at its end). */
 export const sceneLabelLayouts = (
@@ -158,8 +166,28 @@ export const validateProject = async (
   slug: string,
   r: Report,
   ctx: { styles: Record<string, Tokens>; manifest: ManifestEntry[] },
+  opts: ValidateOptions = {},
 ): Promise<Storyboard | null> => {
   const at = `projects/${slug}`;
+  if (!fs.existsSync(projectDir(slug))) {
+    r.errors.push(`${at}: no such project (npm run new "<idea>")`);
+    return null;
+  }
+
+  let research: Research | null = null;
+  try {
+    research = loadResearch(slug);
+  } catch (err) {
+    r.errors.push(`${at}/research.md: ${(err as Error).message}`);
+  }
+  if (research) {
+    const issues = checkResearch(research, `${at}/research.md`);
+    r.errors.push(...issues.errors);
+    r.warnings.push(...issues.warnings);
+  } else if (opts.strict)
+    r.errors.push(`${at}: research.md missing (/research ${slug})`);
+
+  if (!fs.existsSync(storyboardPath(slug))) return null;
   const parsed = storyboardSchema().safeParse(readStoryboardRaw(slug));
   if (!parsed.success) {
     for (const i of parsed.error.issues)
@@ -182,6 +210,25 @@ export const validateProject = async (
 
     const words = splitWords(scene.narration);
     if (words.length === 0) r.errors.push(`${s}: empty narration`);
+
+    if (research) {
+      for (const id of scene.facts) {
+        const fact = research.facts.find((f) => f.id === id);
+        if (!fact) r.errors.push(`${s}: fact ${id} is not in research.md`);
+        else if (
+          fact.status === "single-source" &&
+          !HEDGE.test(scene.narration)
+        )
+          r.warnings.push(
+            `${s}: uses single-source fact ${id}; hedge the wording ("about", "up to") or find a second source`,
+          );
+      }
+      if (scene.facts.length === 0 && scene.template !== "outro")
+        r.warnings.push(
+          `${s}: no facts; if the narration states a fact, list its research.md id in "facts"`,
+        );
+    } else if (scene.facts.length)
+      r.errors.push(`${s}: lists facts but research.md is missing`);
     for (const l of scene.labels)
       if (l.atWord >= words.length)
         r.errors.push(
@@ -269,21 +316,21 @@ export const validateProject = async (
   }
 
   const vo = freshVo(sb, audio, tokens);
-  const seconds = buildTimeline(sb, vo).durationInFrames / sb.fps;
   const source = vo.size === sb.scenes.length ? "VO" : "estimated";
-  if (seconds < LENGTH_S[0] || seconds > LENGTH_S[1])
-    r.warnings.push(
-      `${at}: length ${seconds.toFixed(1)}s (${source}) is outside ${LENGTH_S[0]}–${LENGTH_S[1]}s`,
-    );
+  for (const rule of checkRules(sb, buildTimeline(sb, vo), source))
+    (opts.strict ? r.errors : r.warnings).push(`${at}: ${rule}`);
   return sb;
 };
 
-export const validateAll = async (slugs: string[]) => {
+export const validateAll = async (
+  slugs: string[],
+  opts: ValidateOptions = {},
+) => {
   const r: Report = { errors: [], warnings: [] };
   const styles = validateStyles(r);
   const manifest = await validateManifest(r, Object.keys(styles));
   for (const slug of slugs)
-    await validateProject(slug, r, { styles, manifest });
+    await validateProject(slug, r, { styles, manifest }, opts);
   return r;
 };
 
@@ -292,9 +339,11 @@ const isCli =
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isCli) {
-  const only = process.argv[2];
+  const args = process.argv.slice(2);
+  const only = args.find((a) => !a.startsWith("--"));
+  const strict = args.includes("--strict");
   const slugs = only ? [only] : projectSlugs();
-  const r = await validateAll(slugs);
+  const r = await validateAll(slugs, { strict });
   for (const w of r.warnings) console.warn(`! ${w}`);
   for (const e of r.errors) console.error(`✗ ${e}`);
   if (r.errors.length) {
@@ -302,6 +351,6 @@ if (isCli) {
     process.exit(1);
   }
   console.log(
-    `✓ styles, manifest and ${slugs.length} storyboard(s) valid${r.warnings.length ? ` (${r.warnings.length} warning(s))` : ""}`,
+    `✓ styles, manifest and ${slugs.length} project(s) valid${strict ? " (strict)" : ""}${r.warnings.length ? ` (${r.warnings.length} warning(s))` : ""}`,
   );
 }
