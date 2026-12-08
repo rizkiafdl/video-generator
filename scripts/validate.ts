@@ -15,6 +15,8 @@ import type { Storyboard } from "../remotion/src/schema/storyboard";
 import { TEMPLATE_RENDERER } from "../remotion/src/schema/templates";
 import type { Tokens } from "../remotion/src/schema/tokens";
 import { mergeTokens, resolveStyle } from "../remotion/src/style/resolve";
+import { audioStatus, freshVo } from "../remotion/src/audio";
+import type { AudioManifest } from "../remotion/src/schema/audio";
 import { buildTimeline, splitWords } from "../remotion/src/timing";
 import {
   layoutLabel,
@@ -24,9 +26,12 @@ import {
 import { applyCase } from "../remotion/src/ui/textStyle";
 import {
   importAsset,
+  loadAudio,
   loadManifest,
   loadStyles,
+  projectDir,
   projectSlugs,
+  projectTimeline,
   readStoryboardRaw,
   STYLES_DIR,
   storyboardSchema,
@@ -44,7 +49,7 @@ export const sceneLabelLayouts = (
   tokens: Tokens,
 ): LabelLayout[] => {
   const scene = sb.scenes[sceneIndex];
-  const timing = buildTimeline(sb).scenes[sceneIndex];
+  const timing = projectTimeline(sb, tokens).scenes[sceneIndex];
   const style = resolveStyle(mergeTokens(tokens, scene.styleOverride));
   const cam = camera2d(
     scene.camera,
@@ -234,10 +239,41 @@ export const validateProject = async (
       );
   }
 
-  const seconds = buildTimeline(sb).durationInFrames / sb.fps;
+  const tokens = ctx.styles[sb.style];
+  let audio: AudioManifest | null = null;
+  try {
+    audio = loadAudio(slug);
+  } catch (err) {
+    r.errors.push(`${at}: audio/audio.json: ${(err as Error).message}`);
+  }
+  if (audio) {
+    for (const file of [
+      ...audio.vo.map((c) => c.file),
+      ...audio.sfx.map((c) => c.file),
+      ...(audio.music ? [audio.music.file] : []),
+    ])
+      if (!fs.existsSync(path.join(projectDir(slug), file)))
+        r.errors.push(`${at}: audio/audio.json lists missing file ${file}`);
+    const status = audioStatus(sb, audio, tokens);
+    const hint = `run npm run audio ${slug}`;
+    if (status.staleVo.length)
+      r.warnings.push(
+        `${at}: VO stale for ${status.staleVo.join(", ")} (narration, voice or speed changed); ${hint}`,
+      );
+    for (const m of status.missingSfx)
+      r.warnings.push(
+        `${at} ${m.sceneId}: sfx "${m.prompt}" not generated; ${hint}`,
+      );
+    if (status.musicStale)
+      r.warnings.push(`${at}: music prompt changed; ${hint}`);
+  }
+
+  const vo = freshVo(sb, audio, tokens);
+  const seconds = buildTimeline(sb, vo).durationInFrames / sb.fps;
+  const source = vo.size === sb.scenes.length ? "VO" : "estimated";
   if (seconds < LENGTH_S[0] || seconds > LENGTH_S[1])
     r.warnings.push(
-      `${at}: estimated length ${seconds.toFixed(1)}s is outside ${LENGTH_S[0]}–${LENGTH_S[1]}s`,
+      `${at}: length ${seconds.toFixed(1)}s (${source}) is outside ${LENGTH_S[0]}–${LENGTH_S[1]}s`,
     );
   return sb;
 };

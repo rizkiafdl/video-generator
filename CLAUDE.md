@@ -24,15 +24,16 @@ Enforced by `npm run check:frame` (grep gate, runs in CI) and ESLint rules in `e
 
 ## Commands
 
-| Command                       | What                                                                                                  |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `npm run setup`               | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                         |
-| `npm run doctor`              | Check node, ffmpeg, `.env`                                                                            |
-| `npm run studio`              | Remotion Studio (the user's controller)                                                               |
-| `npm run render [slug]`       | Validate, then render `projects/<slug>/out/final.mp4` + `thumb.png` (no slug → `out/placeholder.mp4`) |
-| `npm run validate`            | zod-validate every style's tokens, the manifest, every storyboard; label layout + length warnings     |
-| `npm run qa <slug> [sceneId]` | Key-frame stills, contact sheets and automatic checks → `projects/<slug>/qa/` (used by `/visual-qa`)  |
-| `npm run check`               | Frame guard + eslint + tsc + tests + validate. Run before every commit.                               |
+| Command                          | What                                                                                                                                                      |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                  | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                                                                             |
+| `npm run doctor`                 | Check node, ffmpeg, `.env`                                                                                                                                |
+| `npm run studio`                 | Remotion Studio (the user's controller)                                                                                                                   |
+| `npm run audio <slug> [--force]` | ElevenLabs VO (word timestamps), SFX, music → `projects/<slug>/audio/`. Only missing/stale parts.                                                         |
+| `npm run render [slug]`          | Validate, render, master to −14 LUFS, check length/clipping/loudness/sync → `out/final.mp4`, `thumb.png`, `report.json` (no slug → `out/placeholder.mp4`) |
+| `npm run validate`               | zod-validate every style's tokens, the manifest, every storyboard; label layout + length warnings                                                         |
+| `npm run qa <slug> [sceneId]`    | Key-frame stills, contact sheets and automatic checks → `projects/<slug>/qa/` (used by `/visual-qa`)                                                      |
+| `npm run check`                  | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
 
 ## Conventions
 
@@ -55,8 +56,19 @@ Enforced by `npm run check:frame` (grep gate, runs in CI) and ESLint rules in `e
 - **Pixel pipeline.** Every 2D layer is a `PixelCanvas`: drawn at `1/pixelScale` in a 270-wide reference space (`unit`), snapped to the closed palette with Bayer dither and an outline pass, upscaled with `image-rendering: pixelated`. The 2D camera zoom is applied inside the canvas draw (`WorldCamera` context), never as a CSS transform: CSS scaling blends colors and mixes pixel sizes. For gradients, dither between the steps of one ramp (see `drawRadial` in `pixel/patterns.ts`); a canvas gradient snaps mid colors to other ramps.
 - **Assets** are `defineAsset({ name, kind, schema, draw })` modules in `styles/<style>/assets/` or `styles/_shared/assets/`. Resolution order: the storyboard's style, then `_shared`. A missing asset renders a magenta box. In a storyboard, `assets` are objects (`{ name, x, y, scale, rotate, flip, props }`), not plain names.
 - **Text** (labels, captions, titles, layer tags) is DOM text in the style font, on top of the world. Labels anchor to world points (`project()` maps them through the camera) and are laid out by the pure `layoutLabel()` in `ui/layout.ts`, which keeps them inside the safe area (right 12%, bottom 20%) and above the caption band. Node QA uses the same function.
-- **Timing.** Until Phase 2, word timings are ESTIMATED from the narration (`remotion/src/timing.ts`, `buildTimeline`). Phase 2 replaces the estimate with VO timestamps; scene lengths, label `atWord` and captions follow automatically.
+- **Timing.** `buildTimeline(sb, freshVo)` in `remotion/src/timing.ts`. A scene with a fresh VO clip takes its word frames from the clip's timestamps; its length = head pad + clip + tail pad (longer tail on the last scene). A scene without fresh VO falls back to an ESTIMATE from the narration and plays silent. Label `atWord`, SFX and captions all use `wordFrame()`, so they follow the voice.
 - **Templates** (`remotion/src/scenes/2d/`): titleHook, crossSection, zoomIn (+ SLOW-MO tag when `camera.slowmo`), labelCallout, exploded2d, particles, outro. All use `SceneShell` + `useSceneClock` (scene-local frame, slow-mo time `t`, camera). `projects/template-gallery` shows each one.
+
+## Audio (Phase 2)
+
+Details and failure modes: `.claude/skills/audio/SKILL.md`.
+
+- **Files.** `npm run audio <slug>` writes `projects/<slug>/audio/`: `vo/<sceneId>.<hash>.mp3` (one TTS clip per scene, trimmed, −20 LUFS), `sfx/<hash>.mp3` (prompt + style `sfx.flavor`, −10 dBFS peak), `music.<hash>.mp3` (−20 LUFS) and `audio.json` (schema `remotion/src/schema/audio.ts`, word timestamps in ms). Commit them: they are render inputs. The bundle reads `audio.json` via `registry/audio.ts`; Node via `loadAudio()` in `scripts/lib/project.ts`.
+- **Freshness.** Every manifest entry stores the inputs it was made from. `remotion/src/audio.ts` (`freshVo`, `audioStatus`) compares them with the storyboard. Studio shows a magenta badge for missing or stale audio, `validate` warns, `render` refuses. Re-running `npm run audio` only regenerates what is stale.
+- **Voice.** `storyboard.voice.voiceId` (`""` = style `voice.defaultVoiceId` in `tokens.json`), `speed` 0.7–1.2, model `eleven_multilingual_v2` (`VO_MODEL`).
+- **Playback** (`Soundtrack.tsx`, frame-driven): VO per scene in a `<Sequence>`, SFX at `wordFrame(atWord)`, music `<Audio loop>` with a volume computed from the frame: fades + `duckGain()` under speech (`music.duck`).
+- **Master.** `render` renders a separate WAV mix (`separateAudioTo`), two-pass loudnorm to −14 LUFS / −1.5 dBTP, muxes AAC. `out/report.json` holds the acceptance checks (length 30–60 s, no clipping, loudness, sync ±2 frames).
+- **Free ElevenLabs plan.** `/v1/music` returns 402 `paid_plan_required`. The script then makes a 30 s seamless loop with `/v1/sound-generation` (`loop: true`, `source: "loop"` in the manifest). On a paid plan, delete the music file or run with `--force` to get a full-length track.
 
 ## Known decisions
 

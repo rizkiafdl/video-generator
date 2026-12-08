@@ -15,6 +15,12 @@ import {
   type Storyboard,
 } from "../../remotion/src/schema/storyboard";
 import { TokensSchema, type Tokens } from "../../remotion/src/schema/tokens";
+import { freshVo } from "../../remotion/src/audio";
+import {
+  AudioManifestSchema,
+  type AudioManifest,
+} from "../../remotion/src/schema/audio";
+import { buildTimeline } from "../../remotion/src/timing";
 import { ROOT } from "./remotion";
 
 export const STYLES_DIR = path.join(ROOT, "styles");
@@ -85,3 +91,22 @@ export const importAsset = async (
   )) as { default: AnyAssetDef };
   return mod.default;
 };
+
+export const projectDir = (slug: string) => path.join(PROJECTS_DIR, slug);
+export const audioDir = (slug: string) =>
+  path.join(PROJECTS_DIR, slug, "audio");
+export const audioManifestPath = (slug: string) =>
+  path.join(audioDir(slug), "audio.json");
+
+/** projects/<slug>/audio/audio.json, or null before `npm run audio` ran. */
+export const loadAudio = (slug: string): AudioManifest | null => {
+  const file = audioManifestPath(slug);
+  return fs.existsSync(file) ? AudioManifestSchema.parse(readJson(file)) : null;
+};
+
+/** The timeline the bundle will build: fresh VO clips replace the estimate. */
+export const projectTimeline = (
+  sb: Storyboard,
+  tokens: Tokens = loadStyles()[sb.style],
+  audio: AudioManifest | null = loadAudio(sb.slug),
+) => buildTimeline(sb, freshVo(sb, audio, tokens));

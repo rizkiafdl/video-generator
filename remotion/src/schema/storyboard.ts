@@ -58,8 +58,15 @@ const SceneBase = z.object({
     slowmo: false,
   }),
   physics: z.object({ bake: z.string() }).nullable().default(null),
+  /** Retro SFX, each landing on narration word `atWord` (the style's `sfx.flavor` is added to the prompt). */
   sfx: z
-    .array(z.object({ prompt: z.string(), atWord: z.number().int().min(0) }))
+    .array(
+      z.object({
+        prompt: z.string(),
+        atWord: z.number().int().min(0),
+        volume: z.number().min(0).max(2).default(1),
+      }),
+    )
     .default([]),
   styleOverride: TokensOverrideSchema.nullable().default(null),
 });
@@ -101,14 +108,26 @@ export const makeStoryboardSchema = (
     width: z.number().int().min(16).default(1080),
     height: z.number().int().min(16).default(1920),
     voice: z
-      .object({ voiceId: z.string(), speed: z.number().min(0.5).max(2) })
+      .object({
+        voiceId: z
+          .string()
+          .describe('ElevenLabs voice id ("" = style default)'),
+        // ElevenLabs accepts 0.7–1.2 (eleven_multilingual_v2).
+        speed: z.number().min(0.7).max(1.2),
+      })
       .default({ voiceId: "", speed: 1.1 }),
     music: z
       .object({
         prompt: z.string().nullable().describe("null = style default"),
         volume: z.number().min(0).max(1),
+        duck: z
+          .number()
+          .min(0)
+          .max(1)
+          .default(0.45)
+          .describe("Music gain while the voice speaks (1 = no ducking)"),
       })
-      .default({ prompt: null, volume: 0.18 }),
+      .default({ prompt: null, volume: 0.18, duck: 0.45 }),
     overlays: z
       .object({
         captions: z.boolean(),

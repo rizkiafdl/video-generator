@@ -2,6 +2,9 @@ import { Composition, Folder } from "remotion";
 import { Bitreel, InvalidStoryboard } from "./Bitreel";
 import { Placeholder, placeholderSchema } from "./Placeholder";
 import { PROJECTS, storyboardSchema } from "./registry/projects";
+import { freshVo } from "./audio";
+import { AUDIO } from "./registry/audio";
+import { STYLES } from "./registry/styles";
 import { buildTimeline } from "./timing";
 
 export const RemotionRoot: React.FC = () => {
@@ -27,7 +30,10 @@ export const RemotionRoot: React.FC = () => {
               calculateMetadata={({ props }) => {
                 const sb = storyboardSchema.parse(props);
                 return {
-                  durationInFrames: buildTimeline(sb).durationInFrames,
+                  durationInFrames: buildTimeline(
+                    sb,
+                    freshVo(sb, AUDIO[sb.slug], STYLES[sb.style]),
+                  ).durationInFrames,
                   fps: sb.fps,
                   width: sb.width,
                   height: sb.height,

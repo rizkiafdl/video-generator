@@ -5,286 +5,98 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "voice": {
-    "voiceId": "",
-    "speed": 1.1
-  },
-  "music": {
-    "prompt": null,
-    "volume": 0.18
-  },
-  "overlays": {
-    "captions": true,
-    "safeArea": false
-  },
+  "voice": { "voiceId": "", "speed": 1.1 },
+  "music": { "prompt": null, "volume": 0.18, "duck": 0.45 },
+  "overlays": { "captions": true, "safeArea": false },
   "scenes": [
     {
       "id": "s01",
-      "narration": "This worm has hundreds of teeth.",
+      "narration": "This worm has about three hundred teeth.",
       "renderer": "2d",
-      "visual": "leech wriggles centre frame under a huge headline, impact flash",
-      "assets": [
-        {
-          "name": "Leech",
-          "x": 0.5,
-          "y": 0.56,
-          "scale": 1.8,
-          "rotate": 0,
-          "flip": false,
-          "props": {
-            "wriggle": 0.7
-          }
-        }
-      ],
-      "labels": [],
-      "camera": {
-        "mode": "auto",
-        "zoom": [
-          1,
-          1
-        ],
-        "focus": [
-          0.5,
-          0.5
-        ],
-        "slowmo": false
-      },
-      "physics": null,
-      "sfx": [],
-      "styleOverride": null,
       "template": "titleHook",
-      "props": {
-        "headline": "HUNDREDS OF TEETH",
-        "sub": "IN ONE WORM",
-        "background": "bg",
-        "pattern": "grid",
-        "shake": true
-      }
+      "visual": "leech wriggles centre frame under a huge headline, impact flash",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.56, "scale": 1.8, "props": { "wriggle": 0.7 } }],
+      "sfx": [{ "prompt": "short punchy impact hit", "atWord": 0 }],
+      "props": { "headline": "300 TEETH", "sub": "IN ONE WORM" }
     },
     {
       "id": "s02",
-      "narration": "A leech grips your skin with a sucker at each end.",
+      "narration": "A leech grips your skin with two suckers, one at each end.",
       "renderer": "2d",
-      "visual": "cross-section of a leg in swamp water, leech lies on the skin and bites in",
-      "assets": [
-        {
-          "name": "Leech",
-          "x": 0.5,
-          "y": 0.395,
-          "scale": 1.4,
-          "rotate": 0,
-          "flip": false,
-          "props": {
-            "biting": true,
-            "wriggle": 0.25
-          }
-        }
-      ],
-      "labels": [
-        {
-          "text": "SUCKERS",
-          "sub": "FRONT + REAR",
-          "anchor": [
-            0.8,
-            0.395
-          ],
-          "atWord": 7,
-          "side": "auto",
-          "dy": -0.08
-        }
-      ],
-      "camera": {
-        "mode": "auto",
-        "zoom": [
-          1,
-          1.15
-        ],
-        "focus": [
-          0.5,
-          0.42
-        ],
-        "slowmo": false
-      },
-      "physics": null,
-      "sfx": [],
-      "styleOverride": null,
       "template": "crossSection",
-      "props": {
-        "surface": "water",
-        "top": 0.42,
-        "layers": [
-          {
-            "name": "skin",
-            "color": "skin",
-            "thickness": 0.06
-          },
-          {
-            "name": "fat",
-            "color": "fat",
-            "thickness": 0.12
-          },
-          {
-            "name": "muscle",
-            "color": "muscle",
-            "thickness": 0.22
-          },
-          {
-            "name": "bone",
-            "color": "bone",
-            "thickness": 0.18
-          }
-        ],
-        "wave": 2,
-        "reveal": true
-      }
+      "visual": "skin cross-section under swamp water, leech latched on top",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.395, "scale": 1.4, "props": { "biting": true, "wriggle": 0.25 } }],
+      "labels": [{ "text": "SUCKERS", "sub": "FRONT + REAR", "anchor": [0.8, 0.395], "atWord": 7 }],
+      "camera": { "mode": "auto", "zoom": [1, 1.15], "focus": [0.5, 0.42], "slowmo": false },
+      "sfx": [{ "prompt": "wet suction squelch", "atWord": 2 }]
     },
     {
       "id": "s03",
-      "narration": "Inside the front sucker, three jaws saw a Y-shaped cut.",
+      "narration": "Inside the front one, three jaws, each with about a hundred teeth, saw a Y-shaped cut.",
       "renderer": "2d",
-      "visual": "front view into the sucker, three toothed jaws sawing, slow-mo push-in",
-      "assets": [
-        {
-          "name": "Jaw",
-          "x": 0.5,
-          "y": 0.45,
-          "scale": 1.3,
-          "rotate": 0,
-          "flip": false,
-          "props": {}
-        }
-      ],
-      "labels": [
-        {
-          "text": "3 JAWS",
-          "sub": "Y-SHAPED CUT",
-          "anchor": [
-            0.5,
-            0.36
-          ],
-          "atWord": 4,
-          "side": "auto",
-          "dy": -0.1
-        },
-        {
-          "text": "TEETH",
-          "sub": "ON EVERY JAW",
-          "anchor": [
-            0.64,
-            0.5
-          ],
-          "atWord": 5,
-          "side": "auto",
-          "dy": 0.1
-        }
-      ],
-      "camera": {
-        "mode": "auto",
-        "zoom": [
-          1,
-          1.5
-        ],
-        "focus": [
-          0.5,
-          0.45
-        ],
-        "slowmo": true
-      },
-      "physics": null,
-      "sfx": [],
-      "styleOverride": null,
       "template": "zoomIn",
-      "props": {
-        "background": "bg",
-        "vignette": true
-      }
+      "visual": "slow-mo push into the front sucker: three jaws sawing",
+      "assets": [{ "name": "Jaw", "x": 0.5, "y": 0.45, "scale": 1.3 }],
+      "labels": [
+        { "text": "3 JAWS", "sub": "Y-SHAPED CUT", "anchor": [0.5, 0.36], "atWord": 5, "dy": -0.1 },
+        { "text": "~100 TEETH", "sub": "ON EACH JAW", "anchor": [0.64, 0.5], "atWord": 10, "dy": 0.1 }
+      ],
+      "camera": { "mode": "auto", "zoom": [1, 1.5], "focus": [0.5, 0.45], "slowmo": true },
+      "sfx": [{ "prompt": "fast scratchy sawing", "atWord": 12 }]
     },
     {
       "id": "s04",
-      "narration": "Its saliva has hirudin, which stops your blood from clotting.",
+      "narration": "Its saliva numbs the spot, so the bite often doesn't hurt.",
       "renderer": "2d",
-      "visual": "red blood cells streaming right, flowing freely",
-      "assets": [],
-      "labels": [
-        {
-          "text": "HIRUDIN",
-          "sub": "ANTI-CLOTTING",
-          "anchor": [
-            0.5,
-            0.45
-          ],
-          "atWord": 3,
-          "side": "auto",
-          "dy": -0.08
-        }
-      ],
-      "camera": {
-        "mode": "auto",
-        "zoom": [
-          1,
-          1
-        ],
-        "focus": [
-          0.5,
-          0.5
-        ],
-        "slowmo": false
-      },
-      "physics": null,
-      "sfx": [],
-      "styleOverride": null,
-      "template": "particles",
-      "props": {
-        "background": "bg",
-        "kind": "cells",
-        "count": 70,
-        "color": "blood",
-        "direction": "right",
-        "speed": 1,
-        "seed": "particles"
-      }
+      "template": "labelCallout",
+      "visual": "leech biting, callout on its head",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.45, "scale": 1.8, "props": { "biting": true, "wriggle": 0.2 } }],
+      "labels": [{ "text": "ANESTHETIC", "sub": "NUMBS THE BITE", "anchor": [0.18, 0.46], "atWord": 3, "dy": -0.1 }],
+      "sfx": [{ "prompt": "soft sparkly numbing shimmer", "atWord": 3 }]
     },
     {
       "id": "s05",
-      "narration": "So the wound keeps bleeding long after the leech lets go.",
+      "narration": "Then hirudin, a natural blood thinner, stops your blood from clotting.",
       "renderer": "2d",
-      "visual": "swollen, satisfied leech; headline and blinking follow prompt",
-      "assets": [
-        {
-          "name": "Leech",
-          "x": 0.5,
-          "y": 0.46,
-          "scale": 1.6,
-          "rotate": 0,
-          "flip": false,
-          "props": {
-            "bulge": 0.8,
-            "wriggle": 0.2
-          }
-        }
+      "template": "particles",
+      "visual": "blood cells streaming freely",
+      "labels": [{ "text": "HIRUDIN", "sub": "ANTI-CLOTTING", "anchor": [0.5, 0.45], "atWord": 1 }],
+      "props": { "kind": "cells", "count": 70, "color": "blood", "direction": "right" },
+      "sfx": [{ "prompt": "bubbly liquid blip", "atWord": 6 }]
+    },
+    {
+      "id": "s06",
+      "narration": "One meal can be ten times its body weight, and it can wait a year for the next.",
+      "renderer": "2d",
+      "template": "labelCallout",
+      "visual": "leech swollen with blood",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.45, "scale": 1.7, "props": { "bulge": 0.9, "wriggle": 0.15 } }],
+      "labels": [
+        { "text": "10x", "sub": "BODY WEIGHT", "anchor": [0.45, 0.44], "atWord": 4, "dy": -0.12 },
+        { "text": "1 YEAR", "sub": "BETWEEN MEALS", "anchor": [0.8, 0.45], "atWord": 14, "dy": 0.12 }
       ],
-      "labels": [],
-      "camera": {
-        "mode": "auto",
-        "zoom": [
-          1,
-          1
-        ],
-        "focus": [
-          0.5,
-          0.5
-        ],
-        "slowmo": false
-      },
-      "physics": null,
-      "sfx": [],
-      "styleOverride": null,
+      "sfx": [{ "prompt": "rubbery stretching inflate", "atWord": 4 }]
+    },
+    {
+      "id": "s07",
+      "narration": "That's why surgeons use them. In 2004, the FDA cleared leeches as a medical device.",
+      "renderer": "2d",
+      "template": "labelCallout",
+      "visual": "leech centre frame, official callout",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.47, "scale": 1.6, "props": { "wriggle": 0.4 } }],
+      "labels": [{ "text": "FDA CLEARED", "sub": "MEDICAL DEVICE, 2004", "anchor": [0.3, 0.46], "atWord": 9, "dy": -0.12 }],
+      "props": { "rings": false },
+      "sfx": [{ "prompt": "level-up chime", "atWord": 9 }]
+    },
+    {
+      "id": "s08",
+      "narration": "They drain trapped blood after reconstructive surgery. Gross? Genius.",
+      "renderer": "2d",
       "template": "outro",
-      "props": {
-        "headline": "GROSS? GENIUS.",
-        "cta": "FOLLOW FOR MORE",
-        "background": "bg"
-      }
+      "visual": "bulging leech under the headline, blinking CTA",
+      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.46, "scale": 1.6, "props": { "bulge": 0.6, "wriggle": 0.2 } }],
+      "props": { "headline": "GROSS? GENIUS.", "cta": "FOLLOW FOR MORE" },
+      "sfx": [{ "prompt": "short victory jingle", "atWord": 8 }]
     }
   ]
 }

@@ -1,18 +1,28 @@
 import { useMemo } from "react";
 import { AbsoluteFill, Sequence } from "remotion";
+import { freshVo } from "./audio";
+import { AUDIO } from "./registry/audio";
 import { PROJECTS, storyboardSchema } from "./registry/projects";
+import { STYLES } from "./registry/styles";
 import { SceneRenderer } from "./scenes/registry";
 import type { StoryboardInput } from "./schema/storyboard";
 import { StyleProvider } from "./style/StyleProvider";
 import { buildTimeline } from "./timing";
 import { Captions } from "./ui/Caption";
 import { SafeArea } from "./ui/SafeArea";
+import { Soundtrack } from "./Soundtrack";
 import { StudioSync } from "./StudioSync";
+import { StaleAudioBadge } from "./ui/StaleAudioBadge";
 
 /** storyboard.json → video (SPEC §5 Bitreel.tsx). Props = the storyboard itself. */
 export const Bitreel: React.FC<StoryboardInput> = (props) => {
   const sb = useMemo(() => storyboardSchema.parse(props), [props]);
-  const timeline = useMemo(() => buildTimeline(sb), [sb]);
+  const audio = AUDIO[sb.slug];
+  const tokens = STYLES[sb.style];
+  const timeline = useMemo(
+    () => buildTimeline(sb, freshVo(sb, audio, tokens)),
+    [sb, audio, tokens],
+  );
 
   return (
     <StyleProvider name={sb.style}>
@@ -32,7 +42,14 @@ export const Bitreel: React.FC<StoryboardInput> = (props) => {
             </Sequence>
           );
         })}
+        <Soundtrack sb={sb} audio={audio} tokens={tokens} timeline={timeline} />
         {sb.overlays.captions && <Captions captions={timeline.captions} />}
+        <StaleAudioBadge
+          sb={sb}
+          audio={audio}
+          tokens={tokens}
+          timeline={timeline}
+        />
         {sb.overlays.safeArea && <SafeArea />}
         <StudioSync
           props={props}

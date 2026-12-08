@@ -22,9 +22,9 @@ import {
   parseColor,
   resolveStyle,
 } from "../remotion/src/style/resolve";
-import { buildTimeline, wordFrame } from "../remotion/src/timing";
+import { wordFrame } from "../remotion/src/timing";
 import { CAPTION_BAND, labelTypeFrames, SAFE } from "../remotion/src/ui/layout";
-import { loadStoryboard, loadStyles } from "./lib/project";
+import { loadStoryboard, loadStyles, projectTimeline } from "./lib/project";
 import { bundleProject, chromiumOptions, ROOT } from "./lib/remotion";
 import { sceneLabelLayouts, validateAll } from "./validate";
 
@@ -47,7 +47,7 @@ if (validation.errors.length) {
 
 const sb = loadStoryboard(slug);
 const styles = loadStyles();
-const timeline = buildTimeline(sb);
+const timeline = projectTimeline(sb, styles[sb.style]);
 const qaDir = path.join(ROOT, "projects", slug, "qa");
 fs.mkdirSync(qaDir, { recursive: true });
 

@@ -61,14 +61,14 @@ const checks: Check[] = [
     name: ".env",
     ok: fs.existsSync(path.join(ROOT, ".env")),
     detail: "present",
-    hint: "cp .env.example .env (needed from Phase 2)",
+    hint: "cp .env.example .env (needed for npm run audio)",
     required: false,
   },
   {
     name: "ELEVENLABS_API_KEY",
     ok: !!process.env.ELEVENLABS_API_KEY,
     detail: "set",
-    hint: "set it in .env (needed from Phase 2)",
+    hint: "set it in .env (needed for npm run audio)",
     required: false,
   },
 ];

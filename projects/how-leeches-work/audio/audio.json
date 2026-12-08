@@ -1,0 +1,643 @@
+{
+  "vo": [
+    {
+      "id": "s01",
+      "text": "This worm has about three hundred teeth.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s01.bede0d70b0.mp3",
+      "durationMs": 1903,
+      "words": [
+        {
+          "text": "This",
+          "startMs": 0,
+          "endMs": 221
+        },
+        {
+          "text": "worm",
+          "startMs": 279,
+          "endMs": 499
+        },
+        {
+          "text": "has",
+          "startMs": 534,
+          "endMs": 639
+        },
+        {
+          "text": "about",
+          "startMs": 685,
+          "endMs": 871
+        },
+        {
+          "text": "three",
+          "startMs": 906,
+          "endMs": 1138
+        },
+        {
+          "text": "hundred",
+          "startMs": 1173,
+          "endMs": 1428
+        },
+        {
+          "text": "teeth.",
+          "startMs": 1463,
+          "endMs": 1753
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "text": "A leech grips your skin with two suckers, one at each end.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s02.b578365e6f.mp3",
+      "durationMs": 3087,
+      "words": [
+        {
+          "text": "A",
+          "startMs": 0,
+          "endMs": 93
+        },
+        {
+          "text": "leech",
+          "startMs": 163,
+          "endMs": 418
+        },
+        {
+          "text": "grips",
+          "startMs": 464,
+          "endMs": 708
+        },
+        {
+          "text": "your",
+          "startMs": 743,
+          "endMs": 859
+        },
+        {
+          "text": "skin",
+          "startMs": 894,
+          "endMs": 1103
+        },
+        {
+          "text": "with",
+          "startMs": 1149,
+          "endMs": 1277
+        },
+        {
+          "text": "two",
+          "startMs": 1324,
+          "endMs": 1486
+        },
+        {
+          "text": "suckers,",
+          "startMs": 1544,
+          "endMs": 1962
+        },
+        {
+          "text": "one",
+          "startMs": 2229,
+          "endMs": 2403
+        },
+        {
+          "text": "at",
+          "startMs": 2426,
+          "endMs": 2485
+        },
+        {
+          "text": "each",
+          "startMs": 2531,
+          "endMs": 2670
+        },
+        {
+          "text": "end.",
+          "startMs": 2717,
+          "endMs": 2937
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "text": "Inside the front one, three jaws, each with about a hundred teeth, saw a Y-shaped cut.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s03.59925733c6.mp3",
+      "durationMs": 5119,
+      "words": [
+        {
+          "text": "Inside",
+          "startMs": 0,
+          "endMs": 418
+        },
+        {
+          "text": "the",
+          "startMs": 441,
+          "endMs": 511
+        },
+        {
+          "text": "front",
+          "startMs": 546,
+          "endMs": 743
+        },
+        {
+          "text": "one,",
+          "startMs": 801,
+          "endMs": 987
+        },
+        {
+          "text": "three",
+          "startMs": 1138,
+          "endMs": 1382
+        },
+        {
+          "text": "jaws,",
+          "startMs": 1440,
+          "endMs": 1776
+        },
+        {
+          "text": "each",
+          "startMs": 2206,
+          "endMs": 2368
+        },
+        {
+          "text": "with",
+          "startMs": 2403,
+          "endMs": 2508
+        },
+        {
+          "text": "about",
+          "startMs": 2543,
+          "endMs": 2705
+        },
+        {
+          "text": "a",
+          "startMs": 2740,
+          "endMs": 2763
+        },
+        {
+          "text": "hundred",
+          "startMs": 2821,
+          "endMs": 3100
+        },
+        {
+          "text": "teeth,",
+          "startMs": 3135,
+          "endMs": 3390
+        },
+        {
+          "text": "saw",
+          "startMs": 3715,
+          "endMs": 3913
+        },
+        {
+          "text": "a",
+          "startMs": 3971,
+          "endMs": 4005
+        },
+        {
+          "text": "Y-shaped",
+          "startMs": 4110,
+          "endMs": 4690
+        },
+        {
+          "text": "cut.",
+          "startMs": 4737,
+          "endMs": 4969
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "Its saliva numbs the spot, so the bite often doesn't hurt.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s04.755b7a014b.mp3",
+      "durationMs": 2855,
+      "words": [
+        {
+          "text": "Its",
+          "startMs": 0,
+          "endMs": 209
+        },
+        {
+          "text": "saliva",
+          "startMs": 244,
+          "endMs": 615
+        },
+        {
+          "text": "numbs",
+          "startMs": 697,
+          "endMs": 964
+        },
+        {
+          "text": "the",
+          "startMs": 1022,
+          "endMs": 1091
+        },
+        {
+          "text": "spot,",
+          "startMs": 1138,
+          "endMs": 1416
+        },
+        {
+          "text": "so",
+          "startMs": 1474,
+          "endMs": 1567
+        },
+        {
+          "text": "the",
+          "startMs": 1614,
+          "endMs": 1683
+        },
+        {
+          "text": "bite",
+          "startMs": 1730,
+          "endMs": 1927
+        },
+        {
+          "text": "often",
+          "startMs": 1962,
+          "endMs": 2183
+        },
+        {
+          "text": "doesn't",
+          "startMs": 2218,
+          "endMs": 2461
+        },
+        {
+          "text": "hurt.",
+          "startMs": 2485,
+          "endMs": 2705
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "text": "Then hirudin, a natural blood thinner, stops your blood from clotting.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s05.c469b4a0bf.mp3",
+      "durationMs": 3819,
+      "words": [
+        {
+          "text": "Then",
+          "startMs": 0,
+          "endMs": 232
+        },
+        {
+          "text": "hirudin,",
+          "startMs": 302,
+          "endMs": 743
+        },
+        {
+          "text": "a",
+          "startMs": 1010,
+          "endMs": 1080
+        },
+        {
+          "text": "natural",
+          "startMs": 1161,
+          "endMs": 1486
+        },
+        {
+          "text": "blood",
+          "startMs": 1533,
+          "endMs": 1741
+        },
+        {
+          "text": "thinner,",
+          "startMs": 1776,
+          "endMs": 2067
+        },
+        {
+          "text": "stops",
+          "startMs": 2392,
+          "endMs": 2694
+        },
+        {
+          "text": "your",
+          "startMs": 2728,
+          "endMs": 2833
+        },
+        {
+          "text": "blood",
+          "startMs": 2879,
+          "endMs": 3077
+        },
+        {
+          "text": "from",
+          "startMs": 3111,
+          "endMs": 3228
+        },
+        {
+          "text": "clotting.",
+          "startMs": 3286,
+          "endMs": 3669
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "text": "One meal can be ten times its body weight, and it can wait a year for the next.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s06.fbbc98396f.mp3",
+      "durationMs": 4086,
+      "words": [
+        {
+          "text": "One",
+          "startMs": 0,
+          "endMs": 244
+        },
+        {
+          "text": "meal",
+          "startMs": 279,
+          "endMs": 464
+        },
+        {
+          "text": "can",
+          "startMs": 522,
+          "endMs": 639
+        },
+        {
+          "text": "be",
+          "startMs": 685,
+          "endMs": 789
+        },
+        {
+          "text": "ten",
+          "startMs": 848,
+          "endMs": 1068
+        },
+        {
+          "text": "times",
+          "startMs": 1126,
+          "endMs": 1440
+        },
+        {
+          "text": "its",
+          "startMs": 1486,
+          "endMs": 1591
+        },
+        {
+          "text": "body",
+          "startMs": 1637,
+          "endMs": 1834
+        },
+        {
+          "text": "weight,",
+          "startMs": 1892,
+          "endMs": 2125
+        },
+        {
+          "text": "and",
+          "startMs": 2450,
+          "endMs": 2589
+        },
+        {
+          "text": "it",
+          "startMs": 2647,
+          "endMs": 2705
+        },
+        {
+          "text": "can",
+          "startMs": 2752,
+          "endMs": 2856
+        },
+        {
+          "text": "wait",
+          "startMs": 2914,
+          "endMs": 3065
+        },
+        {
+          "text": "a",
+          "startMs": 3100,
+          "endMs": 3123
+        },
+        {
+          "text": "year",
+          "startMs": 3181,
+          "endMs": 3355
+        },
+        {
+          "text": "for",
+          "startMs": 3413,
+          "endMs": 3506
+        },
+        {
+          "text": "the",
+          "startMs": 3553,
+          "endMs": 3622
+        },
+        {
+          "text": "next.",
+          "startMs": 3657,
+          "endMs": 3936
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "text": "That's why surgeons use them. In 2004, the FDA cleared leeches as a medical device.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s07.a033d132e9.mp3",
+      "durationMs": 5560,
+      "words": [
+        {
+          "text": "That's",
+          "startMs": 0,
+          "endMs": 279
+        },
+        {
+          "text": "why",
+          "startMs": 313,
+          "endMs": 453
+        },
+        {
+          "text": "surgeons",
+          "startMs": 534,
+          "endMs": 906
+        },
+        {
+          "text": "use",
+          "startMs": 964,
+          "endMs": 1126
+        },
+        {
+          "text": "them.",
+          "startMs": 1161,
+          "endMs": 1324
+        },
+        {
+          "text": "In",
+          "startMs": 2101,
+          "endMs": 2241
+        },
+        {
+          "text": "2004,",
+          "startMs": 2299,
+          "endMs": 3111
+        },
+        {
+          "text": "the",
+          "startMs": 3204,
+          "endMs": 3297
+        },
+        {
+          "text": "FDA",
+          "startMs": 3355,
+          "endMs": 3704
+        },
+        {
+          "text": "cleared",
+          "startMs": 3762,
+          "endMs": 4029
+        },
+        {
+          "text": "leeches",
+          "startMs": 4075,
+          "endMs": 4377
+        },
+        {
+          "text": "as",
+          "startMs": 4412,
+          "endMs": 4481
+        },
+        {
+          "text": "a",
+          "startMs": 4528,
+          "endMs": 4551
+        },
+        {
+          "text": "medical",
+          "startMs": 4609,
+          "endMs": 4899
+        },
+        {
+          "text": "device.",
+          "startMs": 4957,
+          "endMs": 5410
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "text": "They drain trapped blood after reconstructive surgery. Gross? Genius.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s08.85f798dd8a.mp3",
+      "durationMs": 4376,
+      "words": [
+        {
+          "text": "They",
+          "startMs": 0,
+          "endMs": 174
+        },
+        {
+          "text": "drain",
+          "startMs": 232,
+          "endMs": 499
+        },
+        {
+          "text": "trapped",
+          "startMs": 557,
+          "endMs": 871
+        },
+        {
+          "text": "blood",
+          "startMs": 917,
+          "endMs": 1196
+        },
+        {
+          "text": "after",
+          "startMs": 1231,
+          "endMs": 1428
+        },
+        {
+          "text": "reconstructive",
+          "startMs": 1498,
+          "endMs": 2125
+        },
+        {
+          "text": "surgery.",
+          "startMs": 2148,
+          "endMs": 2577
+        },
+        {
+          "text": "Gross?",
+          "startMs": 3042,
+          "endMs": 3413
+        },
+        {
+          "text": "Genius.",
+          "startMs": 3808,
+          "endMs": 4226
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "prompt": "short punchy impact hit",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/c750c42dd1.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "wet suction squelch",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/5d1297583c.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "fast scratchy sawing",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/93d0a42b5d.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "soft sparkly numbing shimmer",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/7a28052aff.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "bubbly liquid blip",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/647c4c4d0b.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "rubbery stretching inflate",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/664ebb1268.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "level-up chime",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/4f425b48dc.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "short victory jingle",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/a9cd8b7918.mp3",
+      "durationMs": 2000
+    }
+  ],
+  "music": {
+    "prompt": "upbeat 8-bit chiptune, 120bpm, loopable, instrumental, no vocals, steady energy, no big intro or ending",
+    "source": "loop",
+    "file": "audio/music.8dd0e787ed.mp3",
+    "durationMs": 30000
+  }
+}

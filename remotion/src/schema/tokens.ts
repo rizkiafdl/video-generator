@@ -91,6 +91,8 @@ export const TokensSchema = z.object({
     toon: z.boolean(),
     paletteQuantize: z.boolean(),
   }),
+  /** ElevenLabs voice used when the storyboard's `voice.voiceId` is empty. */
+  voice: z.object({ defaultVoiceId: z.string().min(1) }),
   music: z.object({ defaultPrompt: z.string() }),
   sfx: z.object({ flavor: z.string() }),
 });
