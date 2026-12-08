@@ -1,6 +1,7 @@
 # Bitreel — Asset Studio + Scenery Backdrops (spec)
 
-Status: **DRAFT, not started.** Written 2026-12-08. No code exists for anything in this file yet.
+Status: **AS0 done (2026-12-08), AS1 next.** Written 2026-12-08. AS0 results and decisions: §15.
+No product code exists yet for anything in this file.
 Main project spec: `.context/project-management/SPEC.md` (moved there from the repo root by the user).
 Project rules: `CLAUDE.md` (frame-driven rule, palette rule, manifest rule, pin versions, verify docs).
 
@@ -654,7 +655,7 @@ the same React code as the render, so the picture matches the final video.
 | Q3 | Commit reference images?                                                 | gitignore `assets/refs/` by default        | AS3 |
 | Q4 | Camera pan: whole world or backdrop only?                                | whole world; backdrop pans less by depth   | AS2 |
 | Q5 | `crossSection`: backdrop above `top` instead of the flat surface band?   | yes when a backdrop is set                 | AS4 |
-| Q6 | A1 (`Interactive.create`) or A2 (zod props + named Sequences)?           | decided by the AS0 spike                   | AS0 |
+| Q6 | A1 (`Interactive.create`) or A2 (zod props + named Sequences)?           | **decided: A2** (§15.1)                    | AS0 |
 
 ---
 
@@ -664,3 +665,118 @@ the same React code as the render, so the picture matches the final video.
   `CLAUDE.md` and `README.md` point to the new path.
 - `.gitignore` ignores only `.context/agents/` (large session transcripts with local paths).
   `.context/project-management/` and `.context/docs/` are tracked, so a fresh clone has the specs.
+
+---
+
+## 15. AS0 results (2026-12-08)
+
+The spike code was throwaway and was deleted after the measurements: `remotion/src/spike/As0Spike.tsx`,
+a temporary "spike" folder in `Root.tsx`, `scripts/spike-as0.ts` and a test image in
+`assets/refs/_spike/`. No product code was kept. Studio was driven headless with Playwright
+(the Chrome extension was not connected), on Remotion 4.0.549, Apple M4 Pro, 12 cores.
+
+### 15.1 Decision Q6: **A2** (zod props + named Sequences + `select` prop)
+
+What was tested: one composition with 3 modes. `a2` = each layer in a plain `<Sequence name>`
+rendered from a data array with `.map()`. `a1-literal` = `Interactive.create()` layer component,
+two literal JSX call sites. `a1-data` = the same component rendered from a data array with `.map()`.
+
+Observed in Studio:
+
+1. **A plain `<Sequence>` is already an interactive Studio item in 4.0.549.** Selecting its row
+   opens a panel with "Playback rate", Transform (Origin, Offset, Scale, Rotation, Opacity),
+   Background, Border, Crop, Effects. So A2 gets selection and named rows without `Interactive.create`.
+2. **One call site = one timeline row.** Layers rendered by `.map()` from data merge into ONE row:
+   "Far (data) +1", and the panel says "2 instances". This is true for both `<Sequence>` (A2) and
+   `Interactive.create` (A1). Only literal JSX call sites (`a1-literal`) get one row per layer
+   ("Sky (literal)", "Reeds (literal)").
+3. **Data-driven values are read-only.** In `a1-data` the custom control "Layer index" is grey
+   (not editable), because the value comes from data, not from a literal at the call site. In
+   `a1-literal` the same control is editable (blue), and edits are written to the JSX source.
+4. **Canvas click does not select a layer.** All layers are full-frame, so a click in the preview
+   hits the topmost DOM item: it selected the inner `<AbsoluteFill>` of the top `PixelCanvas`, never
+   a far layer.
+5. **Transform controls are always shown** (on `<Sequence>`, `<AbsoluteFill>` and `Interactive.create`
+   items). They are CSS transforms. There is no option to hide them. If the user changes Scale on a
+   pixel layer, CSS scaling blends colors and mixes pixel sizes (CLAUDE.md "Pixel pipeline").
+
+A1 decision rule (§6.4) result:
+- (a) click selects a layer: **fails** on the canvas; works in the timeline only for literal call sites.
+- (b) per-layer props read from data and written back to JSON without literal JSX per backdrop:
+  **fails** (data-driven values are read-only; edits go to code, not JSON).
+- (c) CSS transform controls hidden or harmless: **fails** (cannot be hidden; harmful if used).
+
+So: **A2**. Consequences for §6.3:
+- The `<Backdrop>` component renders layers with `.map()`, so the timeline shows ONE backdrop row
+  with "+N", not one row per layer. Per-layer selection is the **`select` prop** (enum of layer ids)
+  together with `view: "solo" | "exploded"`. Per-layer tuning is the **`layers` record prop**.
+  Both are zod props in the props panel and are saved by a StudioSync-style writer.
+- Name the backdrop's `<Sequence>` (e.g. "Backdrop: Swamp") so the row is readable.
+- The `/asset` skill and `CLAUDE.md` must say: do not use Studio's Transform controls on backdrop
+  layers or `PixelCanvas` items. Use the zod props (`pan`, `zoom`, layer `depth`) instead.
+- Option B (§11) stays the path if click-to-select on the canvas becomes a hard requirement.
+
+### 15.2 Presets path (§6.5): `projects/_presets/<Name>.json`
+
+Source: `node_modules/@remotion/studio-server/dist/routes.js`, `handleAddAsset` (the endpoint behind
+`writeStaticFile`). It joins `filePath` to the public dir, rejects any path whose relative form
+starts with `..` ("Not allowed to write to …"), and opens the file with
+`openFileForWritingWithoutSymlinks`, so a symlink out of `projects/` is also rejected.
+Therefore `styles/_shared/assets/<Name>.presets.json` is **not writable** from Studio.
+
+Decision: presets live in `projects/_presets/<Name>.json`. Notes for AS3:
+- `projects/_presets/` has no `storyboard.json`, so project discovery (`registry/projects.ts`,
+  `scripts/lib/project.ts`) must skip it. Verify both, and that `validate` does not warn on it.
+- A render bundle's public dir contains only `projects/<slug>` (`publicDirFor` in
+  `scripts/lib/remotion.ts`). So the bundle must **import** presets at build time (webpackContext over
+  `projects/_presets/*.json`), not load them with `staticFile()`.
+
+### 15.3 Reference images (§6.7): webpackContext works
+
+`import.meta.webpackContext("../../../assets/refs", { recursive: true, regExp: /\.(png|jpe?g|webp)$/ })`
+listed `./_spike/ref.png`. The key list worked as a zod enum in the props panel, and
+`<Img src={ctx(key)}>` showed the image in Studio. Remotion's bundler config has an asset rule for
+`png|jpg|jpeg|webp|…` (`@remotion/bundler/dist/shared-bundler-config.js`). So `assets/refs/index.json`
+(Node-generated index) is **not needed**. Note: every file under `assets/refs/` is emitted into every
+bundle, render bundles included. Keep references small, or gate the Asset Studio folder later if
+bundle size becomes a problem.
+
+### 15.4 Measurements
+
+Test layer: a banded wave fill + 80 seeded ellipses drifting with `t`, `outline: false`, i.e. a
+representative scenery layer. Each run renders 90 frames of 1080×1920 h264 with `renderMedia`.
+
+| Style      | Layers | concurrency default (12 cores) | concurrency 1        |
+| ---------- | ------ | ------------------------------ | -------------------- |
+| `8bit-bio` | 1      | 1.66 s (18.4 ms/frame)         | 4.61 s (51.2 ms/frame) |
+| `8bit-bio` | 3      | —                              | 4.60 s (51.1 ms/frame) |
+| `8bit-bio` | 5      | 1.37 s (15.2 ms/frame)         | 4.59 s (51.0 ms/frame) |
+| `clean-3d` | 1      | 1.36 s (15.1 ms/frame)         | 4.59 s (51.0 ms/frame) |
+| `clean-3d` | 3      | —                              | 4.62 s (51.3 ms/frame) |
+| `clean-3d` | 5      | 1.52 s (16.9 ms/frame)         | 4.63 s (51.5 ms/frame) |
+
+- Frame time is flat at ~51 ms/frame at concurrency 1 for 1, 3 and 5 layers, in both styles. The
+  per-frame cost is bound by frame capture (screenshot + encode), not by canvas drawing. The
+  default-concurrency numbers are within run-to-run noise.
+- `postprocess()` (palette snap + dither, no outline) on one 270×480 layer in Node: **0.23 ms**.
+  So 5 pixel-style layers add about 1 ms to a ~51 ms frame.
+- `buildLut()` (one-time per palette, cached by palette string): 11 keys = 32 colors (8bit-bio,
+  3 steps, some ramp colors coincide) 3.5 ms; 17 keys = 50 colors 3.8 ms. clean-3d (5 steps):
+  56 colors 9.5 ms → 86 colors 5.4 ms (noise; the loop is 32768 × colors). Negligible either way.
+- The 17-key palette in this test used synthetic colors on swapped keys, because `closedPalette()`
+  only reads `PALETTE_KEYS`. Real numbers come in AS1.
+
+Conclusion: the §5.8 mitigations (merge depth-1 layers, skip blur) are **not needed up front**.
+5 layers per backdrop is within budget. Re-measure on a full video in AS5 (≤ 30% target), because
+smooth-style `filter: blur` was not part of this test.
+
+### 15.5 Spec changes implied (apply in the named phase)
+
+| Section | Change | Phase |
+| ------- | ------ | ----- |
+| §6.3 | Timeline: one backdrop row ("+N"), not one row per layer; selection via `select` prop | AS3 |
+| §6.4 | Q6 decided: A2 | — |
+| §6.5 | Presets in `projects/_presets/<Name>.json`, bundled via webpackContext | AS3 |
+| §6.7 | No `assets/refs/index.json`; use webpackContext directly | AS3 |
+| §5.8 | No up-front layer merging; re-measure blur in AS5 | AS5 |
+| skill / CLAUDE.md | Warn: Studio Transform controls are CSS, never use them on pixel layers | AS3 |

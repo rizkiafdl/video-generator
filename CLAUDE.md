@@ -3,7 +3,7 @@
 Idea → researched, voiced, 30–60s 1080×1920 science short. Full spec: `.context/project-management/SPEC.md` (read it before any phase work). "SPEC §N" below refers to that file.
 Build phase by phase (SPEC §13). After each phase: run its acceptance checks, report, wait for the user's "go".
 
-Planned work (draft, not started): `.context/project-management/spec-asset-studio.md` — scenery backdrops (layered, parallax, calm zone, more palette keys) and the Asset Studio preview workflow. Phases AS0–AS5; same rule: report and wait for "go" after each.
+Planned work (in progress, AS0 done, AS1 next): `.context/project-management/spec-asset-studio.md` — scenery backdrops (layered, parallax, calm zone, more palette keys) and the Asset Studio preview workflow. Phases AS0–AS5; same rule: report and wait for "go" after each.
 
 ## Frame-driven rule (SPEC §4) — never break this
 
@@ -109,7 +109,7 @@ Skill: `.claude/skills/scene-3d/SKILL.md` (pieces, asset rules, Theatre and bake
 
 Skill: `.claude/skills/new-style/SKILL.md` (scaffold, token switches, fonts, style board, proving a storyboard in two styles).
 
-- **Styles are data.** `8bit-bio` (pixel) and `clean-3d` (smooth). Same 11 palette keys, so every template and shared asset reskins by key. All current assets are shared (`styles/_shared/assets/`).
+- **Styles are data.** `8bit-bio` (pixel) and `clean-3d` (smooth). Same 20 palette keys (11 subject keys + 9 scenery keys: `sky, flora, ground, wood, haze, glow, stone, glass, deep`), so every template and shared asset reskins by key. All current assets are shared (`styles/_shared/assets/`).
 - **Smooth path** (switches in `tokens.json`): `pixelScale: 1` + `raster2d.quantize: false` → `PixelCanvas` draws at full resolution, no palette snap; the outline is a tinted silhouette stamped 16× around the layer (`smoothOutline`). `DrawFn` gets `pixel: boolean` (e.g. `drawBackground` uses a real gradient when false). 3D: `postfx3d.pixelate: 1` → antialiased canvas; `toon: false` → light blends along the key's ramp + soft specular and rim (`materials.ts`). QA skips the palette check when `quantize` is off.
 - **UI kit** (`tokens.ui = { kit: "pixel" | "clean", radius }`, default pixel): `ui/textStyle.ts` (`textOutline`, `boxShadow`, `popIn`). pixel = hard 8-way outlines, offset block shadows, stepped pops, typewriter labels, square anchor. clean = soft stroke + shadow, rounded boxes, eased 10-frame fades (`CLEAN_LABEL_IN`), round anchor with halo. `labelTypeFrames(text, sub, kit)` follows the kit.
 - **Fonts** (`style/fonts.ts`): `PressStart2P` (mono, `advance`) and `Inter` 700 (proportional, measured `widths` from `npm run font-metrics`). `measureText()` is the only text measure (label layout, Node QA). Every UI text sets `fontWeight: FONTS[f].weight`.
