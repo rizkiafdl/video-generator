@@ -28,7 +28,7 @@ Reference looks: `8bit_sciences` (pixel-art anatomical cross-sections, retro 2-l
 
 - No Blender / external 3D app. All 3D is code (three.js) inside Remotion.
 - No live screen recording. Everything renders frame by frame.
-- No auto-posting until the optional last phase.
+- No auto-posting.
 - No custom web UI. Remotion Studio and Theatre.js Studio are the controllers.
 
 ## 3. Stack (verify each against current docs before use; pin versions)
