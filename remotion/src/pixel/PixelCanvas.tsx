@@ -9,7 +9,8 @@ export const REF_WIDTH = 270;
 
 export type DrawFn = (
   ctx: CanvasRenderingContext2D,
-  size: { w: number; h: number; unit: number },
+  /** `pixel` = the layer is snapped to the palette afterwards (pixel styles); false = smooth styles. */
+  size: { w: number; h: number; unit: number; pixel: boolean },
 ) => void;
 
 /**
@@ -21,10 +22,14 @@ export type DrawFn = (
 export const WorldCamera = createContext<Cam2d | null>(null);
 
 /**
- * One full-frame 2D layer drawn at 1/pixelScale resolution, snapped to the
- * closed palette and upscaled with nearest-neighbour. `draw` runs on every
- * render and must be a pure function of its inputs (SPEC §4).
- * `unit` = canvas pixels per reference pixel (REF_WIDTH space).
+ * One full-frame 2D layer drawn at 1/pixelScale resolution and upscaled with
+ * nearest-neighbour. `draw` runs on every render and must be a pure function
+ * of its inputs (SPEC §4). `unit` = canvas pixels per reference pixel
+ * (REF_WIDTH space).
+ * - `raster2d.quantize` (pixel styles): snapped to the closed palette, Bayer
+ *   dither, binary alpha, pixel outline (quantize.ts).
+ * - otherwise (smooth styles): drawn as is (antialiased), the outline is a
+ *   tinted silhouette stamped around the shapes (`smoothOutline`).
  */
 export const PixelCanvas: React.FC<{
   draw: DrawFn;
@@ -38,6 +43,7 @@ export const PixelCanvas: React.FC<{
   const w = Math.round(width / pixelScale);
   const h = Math.round(height / pixelScale);
   const ref = useRef<HTMLCanvasElement>(null);
+  const scratch = useRef<HTMLCanvasElement | null>(null);
   const cam = useContext(WorldCamera);
 
   useLayoutEffect(() => {
@@ -53,9 +59,15 @@ export const PixelCanvas: React.FC<{
       ctx.scale(cam.zoom, cam.zoom);
       ctx.translate(-fx, -fy);
     }
-    draw(ctx, { w, h, unit: w / REF_WIDTH });
+    draw(ctx, { w, h, unit: w / REF_WIDTH, pixel: raster2d.quantize });
     ctx.restore();
-    if (!raster2d.quantize) return;
+    if (!raster2d.quantize) {
+      if (outline && style.tokens.outline.width > 0) {
+        scratch.current ??= document.createElement("canvas");
+        smoothOutline(ctx, scratch.current, style.tokens.outline);
+      }
+      return;
+    }
     const img = ctx.getImageData(0, 0, w, h);
     postprocess(img, buildLut(style.palette), {
       dither: shading.dither,
@@ -75,4 +87,37 @@ export const PixelCanvas: React.FC<{
       />
     </AbsoluteFill>
   );
+};
+
+/**
+ * Outline for smooth styles: the layer's silhouette in the outline color,
+ * drawn behind the layer at 16 offsets of `width` canvas pixels.
+ */
+const smoothOutline = (
+  ctx: CanvasRenderingContext2D,
+  scratch: HTMLCanvasElement,
+  outline: { width: number; color: string },
+) => {
+  const { width: w, height: h } = ctx.canvas;
+  scratch.width = w;
+  scratch.height = h;
+  const s = scratch.getContext("2d");
+  if (!s) return;
+  s.clearRect(0, 0, w, h);
+  s.drawImage(ctx.canvas, 0, 0);
+  s.globalCompositeOperation = "source-in";
+  s.fillStyle = outline.color;
+  s.fillRect(0, 0, w, h);
+  s.globalCompositeOperation = "source-over";
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-over";
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    ctx.drawImage(
+      scratch,
+      Math.cos(a) * outline.width,
+      Math.sin(a) * outline.width,
+    );
+  }
+  ctx.restore();
 };

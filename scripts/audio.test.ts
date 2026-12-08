@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { duckGain, freshVo, narrationText } from "../remotion/src/audio";
+import {
+  audioStatus,
+  duckGain,
+  findMusic,
+  freshVo,
+  narrationText,
+} from "../remotion/src/audio";
 import type { VoClip } from "../remotion/src/schema/audio";
 import type { Tokens } from "../remotion/src/schema/tokens";
 import { buildTimeline, wordFrame } from "../remotion/src/timing";
@@ -72,6 +78,7 @@ const audio = {
   ],
   sfx: [],
   music: null,
+  musicAlt: [],
 };
 
 test("freshVo: matches normalized narration, rejects changed text or speed", () => {
@@ -117,4 +124,32 @@ test("duckGain: ducks during speech, ramps around it, 1 far away", () => {
   assert.equal(duckGain(400, speech, 0.4), 1);
   const ramp = duckGain(98, speech, 0.4);
   assert.ok(ramp > 0.4 && ramp < 1);
+});
+
+test("findMusic / audioStatus: a track kept for another style counts as fresh", () => {
+  const track = (prompt: string) => ({
+    prompt,
+    source: "loop" as const,
+    file: `audio/${prompt}.mp3`,
+    durationMs: 30_000,
+  });
+  const both = { ...audio, music: track("A"), musicAlt: [track("B")] };
+  assert.equal(findMusic(both, "B")?.file, "audio/B.mp3");
+  assert.equal(findMusic(both, "C"), undefined);
+  const withPrompt = (p: string) =>
+    ({
+      ...tokens,
+      music: { defaultPrompt: p },
+      sfx: { flavor: "f" },
+    }) as Tokens;
+  const sbNoPrompt = {
+    ...sb,
+    scenes: sb.scenes.map((s) => ({ ...s, sfx: [] })),
+    music: { prompt: null, volume: 0.2, duck: 0.5 },
+  };
+  assert.equal(
+    audioStatus(sbNoPrompt, both, withPrompt("B")).musicStale,
+    false,
+  );
+  assert.equal(audioStatus(sbNoPrompt, both, withPrompt("C")).musicStale, true);
 });

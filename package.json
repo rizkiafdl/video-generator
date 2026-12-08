@@ -24,7 +24,11 @@
     "test": "tsx --test \"scripts/**/*.test.ts\"",
     "check": "npm run check:frame && npm run lint && npm run typecheck && npm test && npm run validate",
     "format": "prettier --write .",
-    "bake": "tsx scripts/bake-physics.ts"
+    "bake": "tsx scripts/bake-physics.ts",
+    "font-metrics": "tsx scripts/font-metrics.ts",
+    "thumb": "tsx scripts/thumb.ts",
+    "new-style": "tsx scripts/new-style.ts",
+    "styleboard": "tsx scripts/style-board.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

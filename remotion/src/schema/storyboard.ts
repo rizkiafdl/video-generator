@@ -150,6 +150,8 @@ export const makeStoryboardSchema = (
       .string()
       .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug must be kebab-case"),
     title: z.string(),
+    /** A test board (template gallery, style board), not a video: the §12 video rules are skipped. */
+    reference: z.boolean().default(false),
     style: z.enum(styleNames),
     fps: z.number().int().min(1).max(120).default(30),
     width: z.number().int().min(16).default(1080),
@@ -183,6 +185,25 @@ export const makeStoryboardSchema = (
           .describe("Preview only. Always off in final renders."),
       })
       .default({ captions: true, safeArea: false }),
+    /** Cover image (`npm run thumb`, Studio "thumbnails" folder, and `render`'s thumb.png). */
+    thumbnail: z
+      .object({
+        scene: z
+          .string()
+          .describe('Scene id of the cover frame ("" = first scene)'),
+        at: z
+          .number()
+          .min(0)
+          .max(1)
+          .describe("Position inside that scene (0–1)"),
+        title: z.string().describe('Extra cover text on top ("" = none)'),
+        y: z
+          .number()
+          .min(0)
+          .max(1)
+          .describe("Cover text centre (frame fraction)"),
+      })
+      .default({ scene: "", at: 0.6, title: "", y: 0.12 }),
     scenes: z.array(SceneSchema).min(1),
   });
 

@@ -92,6 +92,17 @@ export const TokensSchema = z.object({
     toon: z.boolean(),
     paletteQuantize: z.boolean(),
   }),
+  /**
+   * Look and motion of the text UI (labels, captions, titles, tags).
+   * pixel: hard offset shadows, square anchors, stepped pop-ins, typewriter.
+   * clean: soft shadows, round anchors, rounded boxes (`radius` px), eased fades.
+   */
+  ui: z
+    .object({
+      kit: z.enum(["pixel", "clean"]),
+      radius: z.number().int().min(0).max(64),
+    })
+    .default({ kit: "pixel", radius: 0 }),
   /** ElevenLabs voice used when the storyboard's `voice.voiceId` is empty. */
   voice: z.object({ defaultVoiceId: z.string().min(1) }),
   music: z.object({ defaultPrompt: z.string() }),

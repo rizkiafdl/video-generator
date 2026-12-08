@@ -13,7 +13,7 @@ import {
 import { useStyle } from "../style/context";
 import { FONTS } from "../style/fonts";
 import { captionRect } from "./layout";
-import { applyCase, pixelOutline } from "./textStyle";
+import { applyCase, textOutline } from "./textStyle";
 
 // Short pages (~3 words) keep captions to 1–2 lines inside the caption band.
 const PAGE_MS = 900;
@@ -41,11 +41,12 @@ const CaptionPage: React.FC<{ page: TikTokPage }> = ({ page }) => {
         justifyContent: "center",
         textAlign: "center",
         fontFamily: FONTS[c.font].family,
+        fontWeight: FONTS[c.font].weight,
         fontSize: c.size,
-        lineHeight: 1.5,
+        lineHeight: tokens.ui.kit === "pixel" ? 1.5 : 1.2,
         whiteSpace: "pre-wrap",
         color: paint("label"),
-        textShadow: pixelOutline(tokens.outline.color, 6),
+        textShadow: textOutline(tokens.ui.kit, tokens.outline.color, 6),
       }}
     >
       <div>

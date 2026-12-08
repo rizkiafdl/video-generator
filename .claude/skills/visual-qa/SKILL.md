@@ -31,11 +31,16 @@ It also writes `<sceneId>_sheet.png` (all key frames side by side, 360×640 each
 Automatic checks (printed, and stored in `qa/report.json`):
 
 - **blank**: one color covers > 97% of a frame → failed load or empty scene.
-- **palette**: < 97% of pixels (at 1/4 size) are in the scene's closed palette.
+- **palette**: < 97% of pixels (at 1/4 size) are in the scene's closed palette. Pixel
+  styles only (`raster2d.quantize: true`); smooth styles like `clean-3d` antialias and skip it.
 - **labels**: a label is pushed inside the safe area (`clamped`), does not fit (`overflows`),
   or two labels overlap.
 
-Times are ESTIMATED from the narration until Phase 2 adds VO timestamps.
+Times come from the VO word timestamps when the audio is fresh, else from the estimate.
+
+To check the same storyboard in another installed style without editing it:
+`npm run qa <slug> -- --style <name>` (stills and report go to `projects/<slug>/qa/<name>/`).
+Compare with `styles/<name>/refs/board.png` (the approved style test board).
 
 ## 2. Look at every contact sheet
 

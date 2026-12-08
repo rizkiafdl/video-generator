@@ -1,4 +1,4 @@
-import { FONTS, type FontName } from "../style/fonts";
+import { measureText, type FontName } from "../style/fonts";
 
 /**
  * Safe area for IG Reels / TikTok (SPEC §10): platform UI covers the bottom
@@ -38,7 +38,7 @@ export const captionRect = (width: number, height: number): Rect => ({
 });
 
 export const textWidth = (text: string, font: FontName, size: number) =>
-  [...text].length * FONTS[font].advance * size;
+  measureText(text, font, size);
 
 export const LABEL_PAD = 16;
 export const LABEL_BORDER = 4;
@@ -110,9 +110,19 @@ export const layoutLabel = (opts: {
 export const rectsOverlap = (a: Rect, b: Rect) =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
+/** Frames of the clean kit's label fade-in (Label.tsx). */
+export const CLEAN_LABEL_IN = 10;
+
 /**
- * Frames a label needs to finish its pop-in and typewriter (Label.tsx types 2
- * chars per frame, the sub line starts 2 frames after the main line).
+ * Frames a label needs to be fully shown. pixel kit: pop-in + typewriter
+ * (Label.tsx types 2 chars per frame, the sub line starts 2 frames after the
+ * main line). clean kit: one eased fade-in.
  */
-export const labelTypeFrames = (text: string, sub: string) =>
-  Math.ceil(text.length / 2 + (sub ? 2 + sub.length / 2 : 0)) + 4;
+export const labelTypeFrames = (
+  text: string,
+  sub: string,
+  kit: "pixel" | "clean" = "pixel",
+) =>
+  kit === "clean"
+    ? CLEAN_LABEL_IN
+    : Math.ceil(text.length / 2 + (sub ? 2 + sub.length / 2 : 0)) + 4;

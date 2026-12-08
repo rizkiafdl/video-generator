@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { duckGain, findSfx, musicPrompt } from "./audio";
+import { duckGain, findMusic, findSfx, musicPrompt } from "./audio";
 import type { AudioManifest } from "./schema/audio";
 import type { Storyboard } from "./schema/storyboard";
 import type { Tokens } from "./schema/tokens";
@@ -53,8 +53,7 @@ export const Soundtrack: React.FC<{
 }> = ({ sb, audio, tokens, timeline }) => {
   if (!audio) return null;
   const src = (file: string) => staticFile(`${sb.slug}/${file}`);
-  const music =
-    audio.music?.prompt === musicPrompt(sb, tokens) ? audio.music : null;
+  const music = findMusic(audio, musicPrompt(sb, tokens));
 
   return (
     <>

@@ -15,9 +15,12 @@ import { parseColor, type ResolvedStyle } from "../style/resolve";
  * post-processing pass: every fragment writes an exact closed-palette color,
  * so nothing needs to be snapped afterwards and no composer state is involved.
  *
- * - RampMaterial: toon bands. Lambert light picks a step of the key's shading
- *   ramp (`paint(key, -1..+1)`); band edges are Bayer-dithered like the 2D
- *   gradients. Back faces (seen through a cutaway) use the darkest step.
+ * - RampMaterial, `postfx3d.toon` (pixel styles): toon bands. Lambert light
+ *   picks a step of the key's shading ramp (`paint(key, -1..+1)`); band edges
+ *   are Bayer-dithered like the 2D gradients.
+ *   Without toon (smooth styles): the light blends continuously along the
+ *   same ramp, plus a soft specular highlight and rim (not palette-exact).
+ *   Back faces (seen through a cutaway) use the darkest step.
  * - Hull: the style outline, drawn as an inverted hull pushed out by a fixed
  *   number of screen pixels, so it is 1 art pixel wide at any distance.
  *
@@ -42,11 +45,13 @@ const RAMP_VERT = /* glsl */ `
 #include <common>
 #include <clipping_planes_pars_vertex>
 varying vec3 vNormalW;
+varying vec3 vWorldPos;
 void main() {
   #include <begin_vertex>
   #include <project_vertex>
   #include <clipping_planes_vertex>
   vNormalW = normalize(mat3(modelMatrix) * normal);
+  vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
 }`;
 
 const RAMP_FRAG = /* glsl */ `
@@ -57,6 +62,7 @@ uniform vec3 uLight;
 uniform float uDither;
 uniform float uToon;
 varying vec3 vNormalW;
+varying vec3 vWorldPos;
 ${BAYER}
 void main() {
   #include <clipping_planes_fragment>
@@ -64,10 +70,18 @@ void main() {
     gl_FragColor = vec4(uRamp[0], 1.0);
     return;
   }
-  float lambert = max(dot(normalize(vNormalW), uLight), 0.0);
+  vec3 n = normalize(vNormalW);
+  float lambert = max(dot(n, uLight), 0.0);
   float i = 0.3 + 0.7 * lambert;
   if (uToon < 0.5) {
-    gl_FragColor = vec4(uRamp[BASE] * (0.55 + 0.45 * i), 1.0);
+    float f = clamp(i, 0.0, 1.0) * float(STEPS - 1);
+    int lo = int(floor(f));
+    int hi = min(lo + 1, STEPS - 1);
+    vec3 c = mix(uRamp[lo], uRamp[hi], fract(f));
+    vec3 v = normalize(cameraPosition - vWorldPos);
+    float spec = pow(max(dot(n, normalize(uLight + v)), 0.0), 40.0) * 0.35;
+    float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.12;
+    gl_FragColor = vec4(c + (1.0 - c) * (spec + rim), 1.0);
     return;
   }
   i += (bayer4(gl_FragCoord.xy) - 0.5) * 0.14 * uDither;

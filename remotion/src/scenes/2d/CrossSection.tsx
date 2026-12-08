@@ -6,7 +6,7 @@ import { useStyle } from "../../style/context";
 import { FONTS } from "../../style/fonts";
 import type { ResolvedStyle } from "../../style/resolve";
 import { CAPTION_BAND, SAFE } from "../../ui/layout";
-import { pixelOutline } from "../../ui/textStyle";
+import { textOutline } from "../../ui/textStyle";
 import {
   Assets,
   SceneShell,
@@ -105,9 +105,10 @@ export const CrossSection: React.FC<TemplateProps<"crossSection">> = ({
               top: sy * height,
               translate: "0 -50%",
               fontFamily: FONTS[tokens.label.font].family,
+              fontWeight: FONTS[tokens.label.font].weight,
               fontSize: 24,
               color: paint("label"),
-              textShadow: pixelOutline(tokens.outline.color, 4),
+              textShadow: textOutline(tokens.ui.kit, tokens.outline.color, 4),
             }}
           >
             {layer.name.toUpperCase()}

@@ -1,5 +1,9 @@
 /**
  * npm run render <slug>  → projects/<slug>/out/final.mp4 + thumb.png + report.json
+ * npm run render <slug> -- --style <name>
+ *                        → the same storyboard in another installed style (file
+ *                          not changed): final.<style>.mp4, thumb.<style>.png,
+ *                          report.<style>.json
  * npm run render         → out/placeholder.mp4 (headless WebGL smoke test)
  *
  * With audio (npm run audio): the mix is rendered to a WAV, mastered to
@@ -7,11 +11,7 @@
  * run: label/SFX sync (±2 frames), no clipping, length 30–60s.
  * Refuses to render when the audio or a physics bake no longer matches the storyboard.
  */
-import {
-  renderMedia,
-  renderStill,
-  selectComposition,
-} from "@remotion/renderer";
+import { renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
 import { audioStatus, isAudioComplete } from "../remotion/src/audio";
@@ -20,12 +20,14 @@ import { wordFrame } from "../remotion/src/timing";
 import { masterAndMux, measure, tmpFile } from "./lib/ffmpeg";
 import {
   loadAudio,
-  loadStoryboard,
+  loadStoryboardAs,
   loadStyles,
+  parseCli,
   projectTimeline,
 } from "./lib/project";
 import { bundleProject, chromiumOptions, loadEnv, ROOT } from "./lib/remotion";
 import { loadBake } from "./lib/scene3d";
+import { renderCover, styleSuffix } from "./thumb";
 import { validateAll } from "./validate";
 
 const MASTER_LUFS = -14;
@@ -37,7 +39,8 @@ const LENGTH_S: [number, number] = [30, 60];
 
 loadEnv();
 
-const slug = process.argv[2];
+const cli = parseCli(process.argv.slice(2));
+const [slug] = cli.pos;
 
 const progress = ({ progress }: { progress: number }) =>
   process.stdout.write(`\rrendering ${Math.round(progress * 100)}%   `);
@@ -70,17 +73,16 @@ if (report.errors.length) {
 }
 
 // The file on disk is the source of truth. Preview-only overlays are forced off.
-const sb = loadStoryboard(slug);
+const sb = loadStoryboardAs(slug, cli.str("style"));
+const suffix = styleSuffix(sb);
+const audioHint = `npm run audio ${slug}${suffix ? ` -- --style ${sb.style}` : ""}`;
 const tokens = loadStyles()[sb.style];
 const audio = loadAudio(slug);
 const status = audioStatus(sb, audio, tokens);
 const silent = !status.generated;
-if (silent)
-  console.warn(`! no audio yet (npm run audio ${slug}); rendering silent`);
+if (silent) console.warn(`! no audio yet (${audioHint}); rendering silent`);
 else if (!isAudioComplete(status)) {
-  console.error(
-    `✗ audio does not match the storyboard; run npm run audio ${slug}`,
-  );
+  console.error(`✗ audio does not match the storyboard; run ${audioHint}`);
   if (status.staleVo.length)
     console.error(`  VO stale: ${status.staleVo.join(", ")}`);
   for (const m of status.missingSfx)
@@ -103,7 +105,7 @@ if (badBakes.length) {
 const timeline = projectTimeline(sb, tokens, audio);
 const inputProps = { ...sb, overlays: { ...sb.overlays, safeArea: false } };
 const outDir = path.join(ROOT, "projects", slug, "out");
-const finalPath = path.join(outDir, "final.mp4");
+const finalPath = path.join(outDir, `final${suffix}.mp4`);
 fs.mkdirSync(outDir, { recursive: true });
 
 const serveUrl = await bundleProject(slug);
@@ -128,16 +130,11 @@ await renderMedia({
 });
 process.stdout.write("\n");
 
-// Thumbnail: 60% into the hook scene (headline and subject both on screen).
-const hook = timeline.scenes[0];
-await renderStill({
-  composition,
+// Thumbnail: the cover still (storyboard `thumbnail`), same as `npm run thumb`.
+await renderCover({
   serveUrl,
-  frame: hook.from + Math.floor(hook.durationInFrames * 0.6),
-  output: path.join(outDir, "thumb.png"),
-  imageFormat: "png",
-  inputProps,
-  chromiumOptions,
+  sb,
+  output: path.join(outDir, `thumb${suffix}.png`),
 });
 
 // --- Mastering + Phase 2 checks ---------------------------------------------
@@ -199,13 +196,13 @@ if (mixPath) {
     detail: `${items.length} labels/SFX, worst offset ${worst.toFixed(2)} frames (tolerance ±${SYNC_TOLERANCE_FRAMES})`,
   };
   fs.writeFileSync(
-    path.join(outDir, "report.json"),
+    path.join(outDir, `report${suffix}.json`),
     JSON.stringify({ slug, lengthS, mix, sync: items, checks }, null, 2) + "\n",
   );
 }
 
 console.log(
-  `✓ projects/${slug}/out/final.mp4 + thumb.png${mixPath ? " + report.json" : ""}`,
+  `✓ projects/${slug}/out/final${suffix}.mp4 + thumb${suffix}.png${mixPath ? ` + report${suffix}.json` : ""}`,
 );
 for (const [name, c] of Object.entries(checks))
   console.log(`  ${c.pass ? "✓" : "✗"} ${name}: ${c.detail}`);

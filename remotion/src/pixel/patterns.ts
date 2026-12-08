@@ -13,7 +13,7 @@ export const drawBackground =
     pattern: "grid" | "stripes" | "none" | "radial",
     t: number,
   ): DrawFn =>
-  (ctx, { w, h, unit }) => {
+  (ctx, { w, h, unit, pixel }) => {
     ctx.fillStyle = paint(key);
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = paint(key, 1);
@@ -36,9 +36,26 @@ export const drawBackground =
       }
       ctx.fill();
     } else if (pattern === "radial") {
-      drawRadial(ctx, paint, key, w, h);
+      if (pixel) drawRadial(ctx, paint, key, w, h);
+      else drawRadialSmooth(ctx, paint, key, w, h);
     }
   };
+
+/** Smooth styles: the same light-centre fade as a real canvas gradient. */
+const drawRadialSmooth = (
+  ctx: CanvasRenderingContext2D,
+  paint: Paint,
+  key: PaletteKey,
+  w: number,
+  h: number,
+) => {
+  const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, h * 0.6);
+  g.addColorStop(0, paint(key, 1));
+  g.addColorStop(0.5, paint(key, 0));
+  g.addColorStop(1, paint(key, -1));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+};
 
 /**
  * Light centre fading to the dark edge, dithered between the steps of ONE ramp.

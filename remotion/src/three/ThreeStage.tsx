@@ -35,7 +35,8 @@ const AXES: Record<"x" | "y" | "z", Vector3> = {
 
 /**
  * `ThreeCanvas` + the style's 3D look (SPEC §8 ThreeStage):
- * - renders at 1/`postfx3d.pixelate` resolution, upscaled nearest-neighbour;
+ * - renders at 1/`postfx3d.pixelate` resolution, upscaled nearest-neighbour
+ *   (pixelate ≤ 1 = full resolution with antialiasing: smooth styles);
  * - palette-exact toon materials + 1-art-pixel outline hulls (materials.ts);
  * - transparent background, so the scene's 2D backdrop shows through.
  * The camera pose, light, cut and explode come in as props computed from the
@@ -76,11 +77,11 @@ export const ThreeStage: React.FC<{
       dpr={1 / px}
       linear
       flat
-      gl={{ antialias: false, alpha: true }}
+      gl={{ antialias: px === 1, alpha: true }}
       onCreated={({ gl }) => {
         gl.localClippingEnabled = true;
         gl.setClearColor(0x000000, 0);
-        gl.domElement.style.imageRendering = "pixelated";
+        if (px > 1) gl.domElement.style.imageRendering = "pixelated";
       }}
       style={{ position: "absolute", inset: 0 }}
     >

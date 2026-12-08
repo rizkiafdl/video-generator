@@ -1,5 +1,5 @@
 /**
- * npm run audio <slug> [--force]
+ * npm run audio <slug> [--force] [-- --style <name>]
  *
  * Generates the audio of a video with ElevenLabs (SPEC §1.4, §12 audio):
  *   - VO: one clip per scene with word timestamps (eleven_multilingual_v2;
@@ -14,6 +14,9 @@
  *
  * Incremental: an existing clip is kept while its inputs still match the
  * storyboard (see audio.ts). --force regenerates everything.
+ * --style makes the SFX and music for another installed style (the storyboard
+ * file is not changed). Clips of every installed style are kept side by side,
+ * so switching `style` back and forth needs no regeneration.
  * Writes projects/<slug>/audio/audio.json and removes files no longer listed.
  * Stems leave headroom; `npm run render` masters the mix to -14 LUFS.
  */
@@ -21,6 +24,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  findMusic,
   findSfx,
   freshVo,
   musicPrompt,
@@ -48,7 +52,9 @@ import {
   audioManifestPath,
   loadAudio,
   loadStoryboard,
+  loadStoryboardAs,
   loadStyles,
+  parseCli,
 } from "./lib/project";
 import { loadEnv } from "./lib/remotion";
 import { validateAll } from "./validate";
@@ -73,11 +79,11 @@ const hash = (...parts: (string | number)[]) =>
   createHash("sha1").update(parts.join("\u0000")).digest("hex").slice(0, 10);
 
 loadEnv();
-const args = process.argv.slice(2);
-const slug = args.find((a) => !a.startsWith("--"));
-const force = args.includes("--force");
+const cli = parseCli(process.argv.slice(2));
+const [slug] = cli.pos;
+const force = cli.has("force");
 if (!slug) {
-  console.error("usage: npm run audio <slug> [--force]");
+  console.error("usage: npm run audio <slug> [--force] [-- --style <name>]");
   process.exit(2);
 }
 
@@ -87,8 +93,9 @@ if (report.errors.length) {
   process.exit(1);
 }
 
-const sb = loadStoryboard(slug);
-const tokens = loadStyles()[sb.style];
+const sb = loadStoryboardAs(slug, cli.str("style"));
+const styles = loadStyles();
+const tokens = styles[sb.style];
 const voiceId = resolveVoiceId(sb, tokens);
 const dir = audioDir(slug);
 fs.mkdirSync(path.join(dir, "vo"), { recursive: true });
@@ -97,6 +104,7 @@ const previous: AudioManifest = loadAudio(slug) ?? {
   vo: [],
   sfx: [],
   music: null,
+  musicAlt: [],
 };
 const exists = (file: string) => fs.existsSync(path.join(dir, "..", file));
 const rel = (abs: string) => path.relative(path.join(dir, ".."), abs);
@@ -214,7 +222,7 @@ for (const prompt of prompts) {
 const timeline = buildTimeline(sb, new Map(vo.map((c) => [c.id, c])));
 const videoMs = Math.round((timeline.durationInFrames / sb.fps) * 1000);
 const prompt = musicPrompt(sb, tokens);
-let music: MusicClip | null = previous.music;
+let music: MusicClip | null = findMusic(previous, prompt) ?? null;
 const outgrown = music?.source === "music" && music.durationMs < videoMs; // a loop is meant to be shorter
 if (
   force ||
@@ -261,15 +269,48 @@ if (
   console.log(`${(music.durationMs / 1000).toFixed(1)}s`);
 }
 
-// --- Final manifest (only current scenes/prompts), remove unreferenced files -
+// --- Final manifest, remove unreferenced files ------------------------------
+// Kept besides this run's clips: SFX of the current prompts in another
+// installed style's flavor, and music made from another installed style's
+// default prompt (only reachable while the storyboard has no own prompt).
+// `music` = the track of the style named in the file; the others go to musicAlt.
+const fileSb = loadStoryboard(slug);
+const ownPrompt = musicPrompt(fileSb, styles[fileSb.style]);
+const styleFlavors = new Set(Object.values(styles).map((t) => t.sfx.flavor));
+const stylePrompts = new Set(
+  sb.music.prompt === null
+    ? Object.values(styles).map((t) => t.music.defaultPrompt)
+    : [ownPrompt],
+);
+const keptSfx = previous.sfx.filter(
+  (c) =>
+    c.flavor !== flavor &&
+    styleFlavors.has(c.flavor) &&
+    prompts.includes(c.prompt) &&
+    exists(c.file),
+);
+const tracks = [
+  ...(music ? [music] : []),
+  ...(previous.music ? [previous.music] : []),
+  ...previous.musicAlt,
+].filter(
+  (c, i, all) =>
+    stylePrompts.has(c.prompt) &&
+    exists(c.file) &&
+    all.findIndex((d) => d.prompt === c.prompt) === i,
+);
 manifest.vo = vo;
-manifest.sfx = sfx;
-manifest.music = music;
+manifest.sfx = [...sfx, ...keptSfx];
+manifest.music = tracks.find((c) => c.prompt === ownPrompt) ?? null;
+manifest.musicAlt = tracks.filter((c) => c.prompt !== ownPrompt);
 save();
 const used = new Set(
-  [...vo, ...sfx, ...(music ? [music] : [])].map((c) =>
-    path.join(dir, "..", c.file),
-  ),
+  [
+    ...manifest.vo,
+    ...manifest.sfx,
+    ...(manifest.music ? [manifest.music] : []),
+    ...manifest.musicAlt,
+  ].map((c) => path.join(dir, "..", c.file)),
 );
 for (const sub of ["vo", "sfx", "."]) {
   const d = path.join(dir, sub);

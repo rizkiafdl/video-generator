@@ -1,11 +1,15 @@
 /**
- * npm run qa <slug> [sceneId]   (used by the /visual-qa skill, SPEC §10)
+ * npm run qa <slug> [sceneId] [-- --style <name>]   (used by the /visual-qa skill, SPEC §10)
+ *
+ * `--style` previews the storyboard in another installed style (file not
+ * changed); stills then go to projects/<slug>/qa/<style>/.
  *
  * Renders key frames per scene (start, each label's atWord, end) to
  * projects/<slug>/qa/, builds one contact sheet per scene with the safe-area
  * lines drawn on, and runs automatic checks:
  *   - blank: one color covers > 97% of the frame (failed load / empty scene)
- *   - palette: < 97% of pixels are in the scene's closed palette
+ *   - palette: < 97% of pixels are in the scene's closed palette (pixel
+ *     styles only: smooth styles antialias, so they are not palette-exact)
  *   - labels: pushed by / overflowing the safe area, overlapping each other
  *     (3D labels: projected through the scene camera at the label's frame)
  *   - determinism (3D scenes, SPEC §4): the middle frame rendered fresh and
@@ -30,7 +34,12 @@ import {
 } from "../remotion/src/style/resolve";
 import { wordFrame } from "../remotion/src/timing";
 import { CAPTION_BAND, labelTypeFrames, SAFE } from "../remotion/src/ui/layout";
-import { loadStoryboard, loadStyles, projectTimeline } from "./lib/project";
+import {
+  loadStoryboardAs,
+  loadStyles,
+  parseCli,
+  projectTimeline,
+} from "./lib/project";
 import { bundleProject, chromiumOptions, ROOT } from "./lib/remotion";
 import { is3d } from "../remotion/src/scenes/3d/motion";
 import { loadTheatreCams } from "./lib/scene3d";
@@ -41,9 +50,11 @@ const PALETTE_MIN = 0.97;
 const COLOR_TOLERANCE = 12; // sum of |ΔR|+|ΔG|+|ΔB|
 const TILE = { w: 360, h: 640 };
 
-const [slug, onlyScene] = process.argv.slice(2);
+const cli = parseCli(process.argv.slice(2));
+const [slug, onlyScene] = cli.pos;
+const styleFlag = cli.str("style");
 if (!slug) {
-  console.error("usage: npm run qa <slug> [sceneId]");
+  console.error("usage: npm run qa <slug> [sceneId] [-- --style <name>]");
   process.exit(2);
 }
 
@@ -53,14 +64,21 @@ if (validation.errors.length) {
   process.exit(1);
 }
 
-const sb = loadStoryboard(slug);
+const sb = loadStoryboardAs(slug, styleFlag);
 const styles = loadStyles();
+const kit = styles[sb.style].ui.kit;
 const timeline = projectTimeline(sb, styles[sb.style]);
 const theatre = await loadTheatreCams(sb, resolveStyle(styles[sb.style]).ease);
 const SCRUB = 6;
 /** Chrome text compositing can differ by a few dozen pixels between tabs; motion differs by thousands. */
 const DETERMINISM_MAX_PX = 500;
-const qaDir = path.join(ROOT, "projects", slug, "qa");
+const qaDir = path.join(
+  ROOT,
+  "projects",
+  slug,
+  "qa",
+  ...(styleFlag ? [styleFlag] : []),
+);
 fs.mkdirSync(qaDir, { recursive: true });
 
 type Shot = { sceneIndex: number; frame: number; tag: string; file: string };
@@ -73,7 +91,7 @@ sb.scenes.forEach((scene, i) => {
     { f: Math.min(3, last), tag: "start" },
     ...scene.labels.map((l, li) => ({
       f: Math.min(
-        wordFrame(t, l.atWord) + labelTypeFrames(l.text, l.sub),
+        wordFrame(t, l.atWord) + labelTypeFrames(l.text, l.sub, kit),
         last,
       ),
       tag: `label${li}`,
@@ -270,7 +288,7 @@ for (const id of ids) {
         issues.push(
           `${s.tag} (f${s.frame}): ${(a.dominant * 100).toFixed(1)}% one color — empty or failed load?`,
         );
-      if (a.palette < PALETTE_MIN)
+      if (tokens.raster2d.quantize && a.palette < PALETTE_MIN)
         issues.push(
           `${s.tag} (f${s.frame}): only ${(a.palette * 100).toFixed(1)}% of pixels in palette`,
         );
@@ -285,7 +303,8 @@ for (const id of ids) {
   const timing = timeline.scenes[i];
   const layouts = scene.labels.map((label, li) => {
     const f = Math.min(
-      wordFrame(timing, label.atWord) + labelTypeFrames(label.text, label.sub),
+      wordFrame(timing, label.atWord) +
+        labelTypeFrames(label.text, label.sub, kit),
       timing.durationInFrames - 1,
     );
     return sceneLabelLayouts(sb, i, styles[sb.style], { theatre, frame: f })[
@@ -368,4 +387,4 @@ for (const r of reports) {
   );
   for (const issue of r.issues) console.log(`    - ${issue}`);
 }
-console.log(`\nreport: projects/${slug}/qa/report.json`);
+console.log(`\nreport: ${path.relative(ROOT, reportPath)}`);

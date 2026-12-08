@@ -40,8 +40,14 @@ the same code.
 - **VO** is fresh when text (`narrationText`), `voiceId`, `model` (`VO_MODEL`) and `speed` match.
   A stale scene falls back to estimated timing and plays silent.
 - **SFX** is fresh when a clip with the same `prompt` + style `flavor` exists.
-- **Music** is fresh when its prompt equals `musicPrompt(sb, tokens)` (storyboard
-  `music.prompt`, else the style's `music.defaultPrompt`).
+- **Music** is fresh when a track made from `musicPrompt(sb, tokens)` exists (storyboard
+  `music.prompt`, else the style's `music.defaultPrompt`) in `music` or `musicAlt`.
+- **Several styles.** `npm run audio <slug> -- --style <name>` makes the SFX and music of
+  another installed style without editing the storyboard. `audio.json` keeps SFX for every
+  installed style's `sfx.flavor` and the music of every installed style's default prompt
+  (`music` = the file's style, `musicAlt` = the others), so `style` can switch back and
+  forth with no regeneration. VO is shared (one clip per scene): styles should share
+  `voice.defaultVoiceId`, or switching re-voices the project and changes its timing.
 
 Studio shows a magenta badge (NO AUDIO YET / VO STALE / SFX MISSING / MUSIC STALE) until you
 re-run. `npm run validate` warns. `npm run render` refuses incomplete audio.

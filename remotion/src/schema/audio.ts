@@ -54,9 +54,17 @@ export const MusicClipSchema = z.object({
 });
 export type MusicClip = z.infer<typeof MusicClipSchema>;
 
+/**
+ * `sfx` holds one clip per (prompt, flavor): the storyboard's prompts in the
+ * flavor of every installed style that `npm run audio` was run for, so the
+ * video can switch styles without regenerating. `music` is the track for the
+ * storyboard's own style; `musicAlt` keeps the tracks of other installed
+ * styles (their default prompts). VO is shared by all styles (same voice).
+ */
 export const AudioManifestSchema = z.object({
   vo: z.array(VoClipSchema),
   sfx: z.array(SfxClipSchema),
   music: MusicClipSchema.nullable(),
+  musicAlt: z.array(MusicClipSchema).default([]),
 });
 export type AudioManifest = z.infer<typeof AudioManifestSchema>;

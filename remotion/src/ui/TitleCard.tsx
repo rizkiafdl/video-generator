@@ -3,9 +3,9 @@ import type { PaletteKey } from "../schema/tokens";
 import { useStyle } from "../style/context";
 import { FONTS } from "../style/fonts";
 import { SAFE } from "./layout";
-import { pixelOutline } from "./textStyle";
+import { popIn, textOutline } from "./textStyle";
 
-/** Big pixel headline, centred in the safe area at `y` (frame fraction). Pops in at `appearAt`. */
+/** Big headline in the style's title font and UI kit, centred in the safe area at `y` (frame fraction). Pops in at `appearAt`. */
 export const TitleCard: React.FC<{
   text: string;
   y: number;
@@ -26,7 +26,13 @@ export const TitleCard: React.FC<{
   const local = frame - appearAt;
   if (local < 0 || !text) return null;
   const size = Math.round((tokens.title.size * sizeScale) / 8) * 8;
-  const scale = local < 2 ? 1.4 : local < 4 ? 0.92 : 1;
+  const kit = tokens.ui.kit;
+  const { scale, opacity } = popIn(kit, local, { from: 1.4, overshoot: 0.92 });
+  // pixel: hard outline + solid drop in a darker accent. clean: soft stroke + shadow only.
+  const textShadow =
+    kit === "pixel"
+      ? `${textOutline(kit, tokens.outline.color, 8)}, 0 ${size / 5}px 0 ${paint(shadow, -1)}`
+      : textOutline(kit, tokens.outline.color, 10);
 
   return (
     <div
@@ -37,12 +43,15 @@ export const TitleCard: React.FC<{
         top: `${y * 100}%`,
         translate: "0 -50%",
         scale,
+        opacity,
         textAlign: "center",
         fontFamily: FONTS[tokens.title.font].family,
+        fontWeight: FONTS[tokens.title.font].weight,
+        letterSpacing: kit === "clean" ? "-0.01em" : undefined,
         fontSize: size,
         lineHeight: 1.25,
         color: paint(color),
-        textShadow: `${pixelOutline(tokens.outline.color, 8)}, 0 ${size / 5}px 0 ${paint(shadow, -1)}`,
+        textShadow,
         whiteSpace: "pre-wrap",
       }}
     >

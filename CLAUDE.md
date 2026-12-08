@@ -24,19 +24,23 @@ Enforced by `npm run check:frame` (grep gate, runs in CI) and ESLint rules in `e
 
 ## Commands
 
-| Command                              | What                                                                                                                                                      |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run setup`                      | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                                                                             |
-| `npm run doctor`                     | Check node, ffmpeg, `.env`                                                                                                                                |
-| `npm run studio`                     | Remotion Studio (the user's controller)                                                                                                                   |
-| `npm run audio <slug> [--force]`     | ElevenLabs VO (word timestamps), SFX, music → `projects/<slug>/audio/`. Only missing/stale parts.                                                         |
-| `npm run render [slug]`              | Validate, render, master to −14 LUFS, check length/clipping/loudness/sync → `out/final.mp4`, `thumb.png`, `report.json` (no slug → `out/placeholder.mp4`) |
-| `npm run new "<idea>"`               | Create `projects/<slug>/research.md` from the research template (`-- --slug x` to pick the slug)                                                          |
-| `npm run storyboard <slug>`          | Strict validate (research + §12 rules are errors), then write the generated `script.md` (script, cue table, facts used)                                   |
-| `npm run validate [slug] [--strict]` | zod-validate every style's tokens, the manifest, every storyboard, research.md; label layout + §12 rule warnings (`--strict`: errors)                     |
-| `npm run qa <slug> [sceneId]`        | Key-frame stills, contact sheets and automatic checks (3D: determinism) → `projects/<slug>/qa/` (used by `/visual-qa`)                                    |
-| `npm run bake <slug> [sceneId]`      | Rapier physics bake for `physicsDrop` scenes → `projects/<slug>/physics/<sceneId>.json`. Only missing/stale (`--force` = all)                             |
-| `npm run check`                      | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
+| Command                               | What                                                                                                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                       | First run after clone: `npm ci`, Remotion Chrome, Playwright Chromium, doctor                                                                             |
+| `npm run doctor`                      | Check node, ffmpeg, `.env`                                                                                                                                |
+| `npm run studio`                      | Remotion Studio (the user's controller)                                                                                                                   |
+| `npm run audio <slug> [--force]`      | ElevenLabs VO (word timestamps), SFX, music → `projects/<slug>/audio/`. Only missing/stale parts. `-- --style <name>`: another style's SFX/music          |
+| `npm run render [slug]`               | Validate, render, master to −14 LUFS, check length/clipping/loudness/sync → `out/final.mp4`, `thumb.png`, `report.json` (no slug → `out/placeholder.mp4`) |
+| `npm run thumb <slug>`                | Cover image only (storyboard `thumbnail`) → `out/thumb.png`                                                                                               |
+| `npm run new "<idea>"`                | Create `projects/<slug>/research.md` from the research template (`-- --slug x` to pick the slug)                                                          |
+| `npm run storyboard <slug>`           | Strict validate (research + §12 rules are errors), then write the generated `script.md` (script, cue table, facts used)                                   |
+| `npm run validate [slug] [--strict]`  | zod-validate every style's tokens, the manifest, every storyboard, research.md; label layout + §12 rule warnings (`--strict`: errors)                     |
+| `npm run qa <slug> [sceneId]`         | Key-frame stills, contact sheets and automatic checks (3D: determinism) → `projects/<slug>/qa/` (used by `/visual-qa`)                                    |
+| `npm run bake <slug> [sceneId]`       | Rapier physics bake for `physicsDrop` scenes → `projects/<slug>/physics/<sceneId>.json`. Only missing/stale (`--force` = all)                             |
+| `npm run new-style <name>`            | Scaffold `styles/<name>/` (`-- --from <style> --refs <dir>`)                                                                                              |
+| `npm run styleboard <style>`          | Style test board (style card + 2D + 3D sample) → `styles/<style>/refs/board.png`                                                                          |
+| `npm run font-metrics "<Family>" <w>` | Measure a Google font's glyph widths → generated `remotion/src/style/font-metrics.ts`                                                                     |
+| `npm run check`                       | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
 
 ## Conventions
 
@@ -98,6 +102,20 @@ Skill: `.claude/skills/scene-3d/SKILL.md` (pieces, asset rules, Theatre and bake
 - **Theatre.js** (`camera.mode: "theatre"`, 3D scenes only): sheet = scene id, object `Camera` {position, target, fov}, defaults = the auto camera's first pose. Render reads `projects/<slug>/theatre/state.json` with `@theatre/core` (`sequence.position = frame / fps`). In Studio (not rendering) `@theatre/studio` loads; its toolbar save icon writes the state file via `writeStaticFile`. Dev handle: `window.__bitreelTheatre` {studio, save, cameras}. Projects need a state to become ready, so an empty state is used when no file exists.
 - **Physics**: `npm run bake` runs Rapier (`@dimforge/rapier3d-compat`) offline; `bodyAt` plays the bake back by frame (blends neighbours for slow-mo). The bake stores an input hash: stale/missing → Studio badge, validate warning, `--strict` error. Floor and tray colliders come from `staticBoxes()`, shared by bake and render.
 - **Checks**: validate errors on a 2D asset in a 3D scene (and the reverse), warns on `camera.zoom` in 3D and on 3D labels without `anchor3d`. QA renders each 3D scene's mid frame fresh and after a run of earlier frames and flags > 500 px difference. Backward scrubbing is checked in Studio (`window.remotion_setFrame`), because Remotion sorts render frames.
+
+## Second style + polish (Phase 5)
+
+Skill: `.claude/skills/new-style/SKILL.md` (scaffold, token switches, fonts, style board, proving a storyboard in two styles).
+
+- **Styles are data.** `8bit-bio` (pixel) and `clean-3d` (smooth). Same 11 palette keys, so every template and shared asset reskins by key. All current assets are shared (`styles/_shared/assets/`).
+- **Smooth path** (switches in `tokens.json`): `pixelScale: 1` + `raster2d.quantize: false` → `PixelCanvas` draws at full resolution, no palette snap; the outline is a tinted silhouette stamped 16× around the layer (`smoothOutline`). `DrawFn` gets `pixel: boolean` (e.g. `drawBackground` uses a real gradient when false). 3D: `postfx3d.pixelate: 1` → antialiased canvas; `toon: false` → light blends along the key's ramp + soft specular and rim (`materials.ts`). QA skips the palette check when `quantize` is off.
+- **UI kit** (`tokens.ui = { kit: "pixel" | "clean", radius }`, default pixel): `ui/textStyle.ts` (`textOutline`, `boxShadow`, `popIn`). pixel = hard 8-way outlines, offset block shadows, stepped pops, typewriter labels, square anchor. clean = soft stroke + shadow, rounded boxes, eased 10-frame fades (`CLEAN_LABEL_IN`), round anchor with halo. `labelTypeFrames(text, sub, kit)` follows the kit.
+- **Fonts** (`style/fonts.ts`): `PressStart2P` (mono, `advance`) and `Inter` 700 (proportional, measured `widths` from `npm run font-metrics`). `measureText()` is the only text measure (label layout, Node QA). Every UI text sets `fontWeight: FONTS[f].weight`.
+- **Preview in another style** without editing the file: `--style <name>` on `qa` (→ `qa/<style>/`), `audio`, `thumb`, `render` (→ `final.<style>.mp4`, `thumb.<style>.png`, `report.<style>.json`). `loadStoryboardAs()` + `parseCli()` in `scripts/lib/project.ts`. npm needs `--` before the flags. In Studio, change `style` in the props panel (that saves to the file).
+- **Audio per style.** `audio.json` keeps SFX for every installed style's `sfx.flavor` and music for every installed style's default prompt (`music` = the file's style, `musicAlt` = others; `findMusic()`). VO is shared, so styles share `voice.defaultVoiceId`.
+- **Thumbnail.** Storyboard `thumbnail: { scene ("" = first), at (0–1), title ("" = none), y }`. Studio folder "thumbnails" has `<slug>-thumb` (`Cover` in `Bitreel.tsx`: the video frozen at `thumbnailFrame()` with `<Freeze>`, no captions/audio, optional title). It is a full-length Composition, not a `<Still>`: Remotion clamps the current frame to the composition length, so a 1-frame Still would freeze at frame 0. `npm run thumb` and `render` use it.
+- **Style test board.** `style-card` composition (Studio folder "styles", prop `style`) + `projects/style-board` (b1 2D, b2 3D). `npm run styleboard <style>` renders them in that style → `styles/<style>/refs/board/*.png` + `board.png`. The approved boards are the style refs for visual QA.
+- **Reference projects.** Storyboard `reference: true` (template-gallery, style-board) skips the §12 video rules.
 
 ## Known decisions
 

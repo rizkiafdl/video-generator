@@ -1,10 +1,11 @@
 import { Composition, Folder } from "remotion";
-import { Bitreel, InvalidStoryboard } from "./Bitreel";
+import { Bitreel, Cover, InvalidStoryboard } from "./Bitreel";
 import { Placeholder, placeholderSchema } from "./Placeholder";
 import { PROJECTS, storyboardSchema } from "./registry/projects";
 import { freshVo } from "./audio";
 import { AUDIO } from "./registry/audio";
-import { STYLES } from "./registry/styles";
+import { STYLE_NAMES, STYLES } from "./registry/styles";
+import { StyleCard, styleCardSchema } from "./StyleCard";
 import { buildTimeline } from "./timing";
 
 export const RemotionRoot: React.FC = () => {
@@ -59,6 +60,54 @@ export const RemotionRoot: React.FC = () => {
             />
           ),
         )}
+      </Folder>
+
+      {/* Cover image per project (`npm run thumb`). Edits save to storyboard.json `thumbnail`. */}
+      <Folder name="thumbnails">
+        {PROJECTS.map(({ dir, result }) =>
+          result.success ? (
+            // A Composition as long as the video, not a <Still>: Remotion clamps the
+            // current frame to the composition length, which would freeze at frame 0.
+            // Every frame shows the same cover.
+            <Composition
+              key={dir}
+              id={`${result.data.slug}-thumb`}
+              component={Cover}
+              schema={storyboardSchema}
+              defaultProps={result.data}
+              durationInFrames={1}
+              fps={30}
+              width={1080}
+              height={1920}
+              calculateMetadata={({ props }) => {
+                const sb = storyboardSchema.parse(props);
+                return {
+                  durationInFrames: buildTimeline(
+                    sb,
+                    freshVo(sb, AUDIO[sb.slug], STYLES[sb.style]),
+                  ).durationInFrames,
+                  fps: sb.fps,
+                  width: sb.width,
+                  height: sb.height,
+                };
+              }}
+            />
+          ) : null,
+        )}
+      </Folder>
+
+      {/* Style test board card (`npm run styleboard <style>`). */}
+      <Folder name="styles">
+        <Composition
+          id="style-card"
+          component={StyleCard}
+          schema={styleCardSchema}
+          defaultProps={{ style: STYLE_NAMES[0] }}
+          durationInFrames={30}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
 
       {/* Phase 0 smoke test for headless WebGL. */}

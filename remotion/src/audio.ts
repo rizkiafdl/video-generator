@@ -1,5 +1,5 @@
 import { interpolate } from "remotion";
-import type { AudioManifest, SfxClip, VoClip } from "./schema/audio";
+import type { AudioManifest, MusicClip, SfxClip, VoClip } from "./schema/audio";
 import type { Storyboard } from "./schema/storyboard";
 import type { Tokens } from "./schema/tokens";
 import { splitWords } from "./timing";
@@ -52,6 +52,15 @@ export const findSfx = (
 ): SfxClip | undefined =>
   audio?.sfx.find((c) => c.prompt === prompt && c.flavor === flavor);
 
+/** The music track made from `prompt` (current or kept for another style). */
+export const findMusic = (
+  audio: AudioManifest | null | undefined,
+  prompt: string,
+): MusicClip | undefined =>
+  [...(audio?.music ? [audio.music] : []), ...(audio?.musicAlt ?? [])].find(
+    (c) => c.prompt === prompt,
+  );
+
 export type AudioStatus = {
   /** audio.json exists (generation ran at least once). */
   generated: boolean;
@@ -74,7 +83,7 @@ export const audioStatus = (
         .filter((x) => !findSfx(audio, x.prompt, tokens.sfx.flavor))
         .map((x) => ({ sceneId: s.id, prompt: x.prompt })),
     ),
-    musicStale: audio?.music?.prompt !== musicPrompt(sb, tokens),
+    musicStale: !findMusic(audio, musicPrompt(sb, tokens)),
   };
 };
 

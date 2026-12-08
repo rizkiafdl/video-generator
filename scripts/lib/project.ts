@@ -77,6 +77,41 @@ export const loadStoryboard = (slug: string): Storyboard => {
   return storyboardSchema().parse(readJson(file));
 };
 
+/**
+ * Positionals + flags. `--name value` for the flags in `valued`, `--name` alone
+ * for the others. (npm needs `--` before flags: `npm run qa x -- --style y`.)
+ */
+export const parseCli = (argv: string[], valued: string[] = ["style"]) => {
+  const pos: string[] = [];
+  const flags = new Map<string, string | true>();
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith("--")) pos.push(a);
+    else if (valued.includes(a.slice(2)) && argv[i + 1] !== undefined)
+      flags.set(a.slice(2), argv[++i]);
+    else flags.set(a.slice(2), true);
+  }
+  const str = (name: string) => {
+    const v = flags.get(name);
+    return typeof v === "string" ? v : undefined;
+  };
+  return { pos, has: (name: string) => flags.has(name), str };
+};
+
+/**
+ * The storyboard, optionally previewed in another installed style
+ * (`--style <name>`): same file, only `style` swapped (SPEC §13 Phase 5).
+ */
+export const loadStoryboardAs = (slug: string, style?: string): Storyboard => {
+  const sb = loadStoryboard(slug);
+  if (!style || style === sb.style) return sb;
+  if (!styleDirs().includes(style))
+    throw new Error(
+      `Unknown style "${style}". Installed: ${styleDirs().join(", ")}`,
+    );
+  return { ...sb, style };
+};
+
 export const readStoryboardRaw = (slug: string) =>
   readJson(storyboardPath(slug));
 

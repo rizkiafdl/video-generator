@@ -213,6 +213,10 @@ export const validateProject = async (
   const sb = parsed.data;
   if (sb.slug !== slug)
     r.errors.push(`${at}: slug "${sb.slug}" must equal folder name`);
+  if (sb.thumbnail.scene && !sb.scenes.some((s) => s.id === sb.thumbnail.scene))
+    r.warnings.push(
+      `${at}: thumbnail.scene "${sb.thumbnail.scene}" is not a scene id; the cover uses the first scene`,
+    );
 
   const tokens = ctx.styles[sb.style];
   let theatre: TheatreCams | undefined;
@@ -355,6 +359,7 @@ export const validateProject = async (
       ...audio.vo.map((c) => c.file),
       ...audio.sfx.map((c) => c.file),
       ...(audio.music ? [audio.music.file] : []),
+      ...audio.musicAlt.map((c) => c.file),
     ])
       if (!fs.existsSync(path.join(projectDir(slug), file)))
         r.errors.push(`${at}: audio/audio.json lists missing file ${file}`);
@@ -374,8 +379,9 @@ export const validateProject = async (
 
   const vo = freshVo(sb, audio, tokens);
   const source = vo.size === sb.scenes.length ? "VO" : "estimated";
-  for (const rule of checkRules(sb, buildTimeline(sb, vo), source))
-    (opts.strict ? r.errors : r.warnings).push(`${at}: ${rule}`);
+  if (!sb.reference)
+    for (const rule of checkRules(sb, buildTimeline(sb, vo), source))
+      (opts.strict ? r.errors : r.warnings).push(`${at}: ${rule}`);
   return sb;
 };
 

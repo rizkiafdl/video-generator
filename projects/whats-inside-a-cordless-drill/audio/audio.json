@@ -845,6 +845,54 @@
   "sfx": [
     {
       "prompt": "short punchy impact hit",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/395188ebb6.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "metal saw slicing through plastic",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/9740a0c7d0.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "plastic switch click",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/c00f935627.mp3",
+      "durationMs": 913
+    },
+    {
+      "prompt": "electric hum rising",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/8db54d8752.mp3",
+      "durationMs": 1730
+    },
+    {
+      "prompt": "metal cylinders clinking into a plastic tray",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/fff0be5dc5.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "retro coin blip",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/529f9a28b5.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "ratchet clutch clicking",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/94ecaaa149.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "short victory jingle",
+      "flavor": "clean modern UI sound, soft and crisp",
+      "file": "audio/sfx/3d36cc9989.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "short punchy impact hit",
       "flavor": "8-bit, retro game",
       "file": "audio/sfx/c750c42dd1.mp3",
       "durationMs": 2000
@@ -897,5 +945,13 @@
     "source": "loop",
     "file": "audio/music.4fc0ebcdc7.mp3",
     "durationMs": 30000
-  }
+  },
+  "musicAlt": [
+    {
+      "prompt": "clean modern electronic, minimal synth plucks and a soft beat, 110bpm, loopable, instrumental, no vocals, steady energy, no big intro or ending",
+      "source": "loop",
+      "file": "audio/music.a9655a9779.mp3",
+      "durationMs": 30000
+    }
+  ]
 }

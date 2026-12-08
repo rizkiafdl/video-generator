@@ -1,6 +1,7 @@
 {
   "slug": "template-gallery",
   "title": "Template Gallery",
+  "reference": true,
   "style": "8bit-bio",
   "overlays": {
     "captions": true,
