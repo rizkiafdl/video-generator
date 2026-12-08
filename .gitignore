@@ -1,0 +1,18 @@
+node_modules
+dist
+build
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Render output
+out/
+projects/*/out/
+projects/*/qa/
+
+# Playwright
+test-results/
+playwright-report/

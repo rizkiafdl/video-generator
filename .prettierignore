@@ -1,0 +1,6 @@
+.claude/
+SPEC.md
+package-lock.json
+skills-lock.json
+projects/
+out/

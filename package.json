@@ -1,0 +1,56 @@
+{
+  "name": "bitreel",
+  "version": "0.0.0",
+  "description": "Idea → fast-paced science short (1080x1920) with Remotion, React Three Fiber and ElevenLabs",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "setup": "npm ci && remotion browser ensure && playwright install chromium && npm run doctor",
+    "doctor": "tsx scripts/doctor.ts",
+    "studio": "remotion studio remotion/src/index.ts",
+    "render": "tsx scripts/render.ts",
+    "check:frame": "tsx scripts/check-frame-driven.ts remotion/src",
+    "lint": "eslint remotion/src scripts",
+    "typecheck": "tsc",
+    "test": "tsx --test \"scripts/**/*.test.ts\"",
+    "check": "npm run check:frame && npm run lint && npm run typecheck && npm test",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/zod-types": "4.0.549",
+    "@theatre/core": "0.7.2",
+    "@theatre/studio": "0.7.2",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "playwright": "1.65.2",
+    "prettier": "3.8.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
