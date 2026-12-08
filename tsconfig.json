@@ -14,5 +14,5 @@
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true
   },
-  "include": ["remotion/src", "scripts", "remotion.config.ts"]
+  "include": ["remotion/src", "styles", "scripts", "remotion.config.ts"]
 }

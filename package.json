@@ -13,11 +13,13 @@
     "doctor": "tsx scripts/doctor.ts",
     "studio": "remotion studio remotion/src/index.ts",
     "render": "tsx scripts/render.ts",
-    "check:frame": "tsx scripts/check-frame-driven.ts remotion/src",
-    "lint": "eslint remotion/src scripts",
+    "validate": "tsx scripts/validate.ts",
+    "qa": "tsx scripts/qa-frames.ts",
+    "check:frame": "tsx scripts/check-frame-driven.ts remotion/src styles",
+    "lint": "eslint remotion/src styles scripts",
     "typecheck": "tsc",
     "test": "tsx --test \"scripts/**/*.test.ts\"",
-    "check": "npm run check:frame && npm run lint && npm run typecheck && npm test",
+    "check": "npm run check:frame && npm run lint && npm run typecheck && npm test && npm run validate",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -25,8 +27,11 @@
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",
     "@remotion/bundler": "4.0.549",
+    "@remotion/captions": "4.0.549",
     "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
     "@remotion/renderer": "4.0.549",
+    "@remotion/studio": "4.0.549",
     "@remotion/three": "4.0.549",
     "@remotion/zod-types": "4.0.549",
     "@theatre/core": "0.7.2",
@@ -51,6 +56,7 @@
     "typescript": "5.9.3"
   },
   "allowScripts": {
-    "esbuild": false
+    "esbuild": false,
+    "fsevents": false
   }
 }

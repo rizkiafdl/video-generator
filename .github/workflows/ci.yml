@@ -14,5 +14,5 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Frame-driven guard (SPEC §4) + eslint + tsc + unit tests.
+      # Frame-driven guard (SPEC §4) + eslint + tsc + unit tests + storyboard/style validation.
       - run: npm run check

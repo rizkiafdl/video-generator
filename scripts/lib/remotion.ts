@@ -1,5 +1,7 @@
 import { bundle } from "@remotion/bundler";
 import type { ChromiumOptions } from "@remotion/renderer";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 export const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -18,10 +20,30 @@ export const loadEnv = () => {
   }
 };
 
-export const bundleProject = () =>
+// Never copied into a render bundle: previous renders and QA stills.
+const SKIP_IN_BUNDLE = new Set(["out", "qa"]);
+
+/**
+ * Studio serves projects/ as the public dir (remotion.config.ts). A render
+ * bundle copies its public dir, so give it only projects/<slug> (same
+ * staticFile paths, without other projects' renders).
+ */
+const publicDirFor = (slug: string | undefined) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bitreel-public-"));
+  if (slug) {
+    fs.cpSync(path.join(ROOT, "projects", slug), path.join(dir, slug), {
+      recursive: true,
+      filter: (src) => !SKIP_IN_BUNDLE.has(path.basename(src)),
+    });
+  }
+  return dir;
+};
+
+export const bundleProject = (slug?: string) =>
   bundle({
     entryPoint: ENTRY,
     rspack: true,
+    publicDir: publicDirFor(slug),
     onProgress: (p) => process.stdout.write(`\rbundling ${p}%   `),
   }).then((url) => {
     process.stdout.write("\n");

@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "name": "Leech",
+    "path": "styles/_shared/assets/Leech.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": ["animal", "worm", "parasite", "leech", "annelid", "side-view"],
+    "props": {
+      "length": "number 40-240, default 110 (ref px; frame is 270 wide)",
+      "thickness": "number 6-48, default 16",
+      "segments": "int 6-40, default 16",
+      "wriggle": "number 0-1, default 0.5 (body wave amplitude)",
+      "biting": "boolean, default false (head dips, blood drips)",
+      "bulge": "number 0-1, default 0 (blood-meal swelling)"
+    }
+  },
+  {
+    "name": "Jaw",
+    "path": "styles/_shared/assets/Jaw.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": ["mouth", "jaws", "teeth", "sucker", "leech", "front-view", "bite"],
+    "props": {
+      "radius": "number 20-160, default 70",
+      "teeth": "int 4-30, default 14 (per jaw)",
+      "saw": "number 0-1, default 1 (sawing amplitude)",
+      "cut": "boolean, default true (Y-shaped cut)"
+    }
+  },
+  {
+    "name": "Tooth",
+    "path": "styles/_shared/assets/Tooth.tsx",
+    "style": "shared",
+    "kind": "2d",
+    "tags": ["tooth", "teeth", "enamel", "bone"],
+    "props": {
+      "size": "number 8-160, default 40",
+      "gum": "boolean, default true"
+    }
+  }
+]

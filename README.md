@@ -11,22 +11,24 @@ Needs **Node 24** (see `.nvmrc`; 20.19+ / 22.13+ also work) and **ffmpeg** on yo
 git clone <repo-url> bitreel && cd bitreel
 npm run setup          # npm ci + Remotion Chrome + Playwright Chromium + doctor
 cp .env.example .env   # add ELEVENLABS_API_KEY (needed from Phase 2)
-npm run studio         # open Remotion Studio
-npm run render         # → out/placeholder.mp4
+npm run studio         # open Remotion Studio: projects/how-leeches-work, projects/template-gallery
+npm run render how-leeches-work   # → projects/how-leeches-work/out/final.mp4 + thumb.png
 ```
 
 All versions are pinned in `package.json` and `package-lock.json`, so `npm ci` gives the same tree on every machine.
 
 ## Scripts
 
-| Command | What |
-|---|---|
-| `npm run setup` | Install everything a fresh clone needs |
-| `npm run doctor` | Check node, ffmpeg, `.env` |
-| `npm run studio` | Remotion Studio — preview and edit props |
-| `npm run render [slug]` | Render an MP4 |
-| `npm run check` | Frame-driven guard, ESLint, TypeScript, tests (same as CI) |
-| `npm run format` | Prettier |
+| Command                       | What                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| `npm run setup`               | Install everything a fresh clone needs                                     |
+| `npm run doctor`              | Check node, ffmpeg, `.env`                                                 |
+| `npm run studio`              | Remotion Studio — preview and edit props                                   |
+| `npm run render [slug]`       | Render `projects/<slug>/out/final.mp4` + `thumb.png`                       |
+| `npm run validate`            | Validate style tokens, asset manifest and storyboards                      |
+| `npm run qa <slug> [sceneId]` | Render key frames + contact sheets to `projects/<slug>/qa/` and check them |
+| `npm run check`               | Frame-driven guard, ESLint, TypeScript, tests, validate (same as CI)       |
+| `npm run format`              | Prettier                                                                   |
 
 ## Layout
 
@@ -41,4 +43,9 @@ projects/<slug>/     One folder per video (storyboard.json is the source of trut
 
 ## Status
 
-Phase 0 (setup) is done. See `SPEC.md` §13 for the phase plan.
+- Phase 0 (setup) is done.
+- Phase 1 (style system, `8bit-bio` style, 2D templates, labels, captions, safe area, visual QA) is done. Videos are silent; timing is estimated from the narration until Phase 2 adds the voice-over.
+
+Edit a video in Studio: pick it under **projects**, change props in the right panel. Changes are saved to `projects/<slug>/storyboard.json`.
+
+See `SPEC.md` §13 for the phase plan.

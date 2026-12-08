@@ -8,6 +8,9 @@
 import { Config } from "@remotion/cli/config";
 
 Config.setEntryPoint("remotion/src/index.ts");
+// projects/ is the public dir: staticFile("<slug>/audio/vo.mp3") works, and
+// StudioSync can write Studio edits back to projects/<slug>/storyboard.json.
+Config.setPublicDir("projects");
 Config.setRspack(true);
 // three.js needs a GPU-backed GL in headless Chrome. Override with REMOTION_GL
 // (e.g. "swangle" on a Linux CI box without a GPU).
