@@ -29,6 +29,14 @@ import {
   type LabelLayout,
 } from "../remotion/src/ui/layout";
 import { applyCase } from "../remotion/src/ui/textStyle";
+import { is3d } from "../remotion/src/scenes/3d/motion";
+import { bakeStatus } from "../remotion/src/three/adapters/physics";
+import {
+  labelScreens,
+  loadBake,
+  loadTheatreCams,
+  type TheatreCams,
+} from "./lib/scene3d";
 import {
   importAsset,
   loadAudio,
@@ -55,22 +63,30 @@ export const sceneLabelLayouts = (
   sb: Storyboard,
   sceneIndex: number,
   tokens: Tokens,
-): LabelLayout[] => {
+  /** 3D scenes: Theatre.js cameras (loadTheatreCams); default = the last frame. */
+  opts: { theatre?: TheatreCams; frame?: number } = {},
+): (LabelLayout | null)[] => {
   const scene = sb.scenes[sceneIndex];
   const timing = projectTimeline(sb, tokens).scenes[sceneIndex];
   const style = resolveStyle(mergeTokens(tokens, scene.styleOverride));
-  const cam = camera2d(
-    scene.camera,
-    timing.durationInFrames - 1,
+  const frame = opts.frame ?? timing.durationInFrames - 1;
+  const cam = camera2d(scene.camera, frame, timing.durationInFrames, {
+    ease: style.ease,
+    maxZoom: style.tokens.camera.maxZoom,
+  });
+  const screens = labelScreens(
+    sb,
+    scene,
+    frame,
     timing.durationInFrames,
-    {
-      ease: style.ease,
-      maxZoom: style.tokens.camera.maxZoom,
-    },
+    style.ease,
+    opts.theatre,
   );
   const t = style.tokens.label;
-  return scene.labels.map((label) => {
-    const [x, y] = project(cam, label.anchor);
+  return scene.labels.map((label, i) => {
+    const screen = screens ? screens[i] : project(cam, label.anchor);
+    if (!screen) return null;
+    const [x, y] = screen;
     return layoutLabel({
       anchor: [x * sb.width, y * sb.height],
       text: applyCase(label.text, t.case),
@@ -198,6 +214,14 @@ export const validateProject = async (
   if (sb.slug !== slug)
     r.errors.push(`${at}: slug "${sb.slug}" must equal folder name`);
 
+  const tokens = ctx.styles[sb.style];
+  let theatre: TheatreCams | undefined;
+  try {
+    theatre = await loadTheatreCams(sb, resolveStyle(tokens).ease);
+  } catch (err) {
+    r.errors.push(`${at}/theatre/state.json: ${(err as Error).message}`);
+  }
+
   const ids = new Set<string>();
   for (const [i, scene] of sb.scenes.entries()) {
     const s = `${at} ${scene.id}`;
@@ -210,6 +234,26 @@ export const validateProject = async (
 
     const words = splitWords(scene.narration);
     if (words.length === 0) r.errors.push(`${s}: empty narration`);
+
+    if (is3d(scene)) {
+      const z = scene.camera.zoom;
+      if (z[0] !== 1 || z[1] !== 1)
+        r.warnings.push(
+          `${s}: camera.zoom has no effect in a 3D scene; use camera.path`,
+        );
+      for (const l of scene.labels)
+        if (!l.anchor3d)
+          r.warnings.push(
+            `${s}: label "${l.text}" has no anchor3d; it stays at its 2D anchor`,
+          );
+    }
+    if (scene.template === "physicsDrop") {
+      const status = bakeStatus(loadBake(slug, scene.id), scene.props, sb.fps);
+      if (status !== "fresh")
+        (opts.strict ? r.errors : r.warnings).push(
+          `${s}: physics bake ${status}; run npm run bake ${slug}`,
+        );
+    }
 
     if (research) {
       for (const id of scene.facts) {
@@ -255,6 +299,10 @@ export const validateProject = async (
         continue;
       }
       const def = await importAsset(entry);
+      if (def.kind !== scene.renderer)
+        r.errors.push(
+          `${s}: asset ${a.name} is ${def.kind}; a ${scene.renderer} scene needs ${scene.renderer} assets`,
+        );
       const props = def.schema.safeParse(a.props);
       if (!props.success)
         for (const i of props.error.issues)
@@ -263,9 +311,17 @@ export const validateProject = async (
           );
     }
 
-    const layouts = sceneLabelLayouts(sb, i, ctx.styles[sb.style]);
+    const layouts = sceneLabelLayouts(sb, i, ctx.styles[sb.style], {
+      theatre,
+    });
     layouts.forEach((lay, li) => {
       const name = scene.labels[li].text;
+      if (!lay) {
+        r.warnings.push(
+          `${s}: label "${name}" is behind the camera at the end of the scene`,
+        );
+        return;
+      }
       if (lay.overflows)
         r.warnings.push(
           `${s}: label "${name}" is wider/taller than the safe area`,
@@ -274,11 +330,13 @@ export const validateProject = async (
         r.warnings.push(
           `${s}: label "${name}" was pushed inside the safe area; check its anchor/dy`,
         );
-      for (let lj = li + 1; lj < layouts.length; lj++)
-        if (rectsOverlap(lay.box, layouts[lj].box))
+      for (let lj = li + 1; lj < layouts.length; lj++) {
+        const other = layouts[lj];
+        if (other && rectsOverlap(lay.box, other.box))
           r.warnings.push(
             `${s}: labels "${name}" and "${scene.labels[lj].text}" overlap; change dy or side`,
           );
+      }
     });
     if (scene.labels.length > 2)
       r.warnings.push(
@@ -286,7 +344,6 @@ export const validateProject = async (
       );
   }
 
-  const tokens = ctx.styles[sb.style];
   let audio: AudioManifest | null = null;
   try {
     audio = loadAudio(slug);

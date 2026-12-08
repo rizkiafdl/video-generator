@@ -17,11 +17,11 @@ export const AssetLayer: React.FC<{
   const style = useStyle();
   const def = resolveAsset(placement.name, style.tokens.name);
   const props = useMemo(
-    () => def?.schema.parse(placement.props),
+    () => def?.schema.parse(placement.props) as Record<string, unknown>,
     [def, placement.props],
   );
 
-  if (!def) {
+  if (!def || def.kind !== "2d") {
     return (
       <AbsoluteFill
         style={{
@@ -36,7 +36,7 @@ export const AssetLayer: React.FC<{
           padding: 12,
         }}
       >
-        missing asset: {placement.name}
+        {def ? "3d asset in a 2d scene" : "missing asset"}: {placement.name}
       </AbsoluteFill>
     );
   }

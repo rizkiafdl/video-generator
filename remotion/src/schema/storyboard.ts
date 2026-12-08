@@ -3,6 +3,8 @@ import { z } from "zod";
 import { TEMPLATE_PROPS, type TemplateName } from "./templates";
 import { TokensOverrideSchema } from "./tokens";
 
+const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
+
 /** Reference to a manifest asset placed in a scene (SPEC §6.2). */
 export const AssetPlacementSchema = z.object({
   name: z.string().describe("Asset name from assets/manifest.json"),
@@ -11,6 +13,10 @@ export const AssetPlacementSchema = z.object({
   scale: z.number().min(0.1).max(10).default(1),
   rotate: z.number().min(-360).max(360).default(0).describe("Degrees"),
   flip: z.boolean().default(false),
+  /** 3D scenes only: position in world units (x right, y up, z towards the camera). */
+  at: Vec3.default([0, 0, 0]).describe("3D position (world units)"),
+  /** 3D scenes only: rotation in degrees around x, y, z. */
+  turn: Vec3.default([0, 0, 0]).describe("3D rotation (degrees)"),
   /** Asset-specific props, validated against the asset's own schema by `npm run validate`. */
   props: z
     .record(z.string(), z.union([z.number(), z.string(), z.boolean()]))
@@ -21,8 +27,10 @@ export type AssetPlacement = z.infer<typeof AssetPlacementSchema>;
 export const LabelSchema = z.object({
   text: z.string(),
   sub: z.string().default(""),
-  /** Point on the subject, in frame fractions before the camera move. */
-  anchor: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]),
+  /** Point on the subject, in frame fractions before the camera move (2D; 3D labels use anchor3d). */
+  anchor: z
+    .tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
+    .default([0.5, 0.5]),
   /** 0-based index into the scene's narration words. */
   atWord: z.number().int().min(0),
   side: z.enum(["auto", "left", "right"]).default("auto"),
@@ -32,16 +40,45 @@ export const LabelSchema = z.object({
     .max(0.5)
     .default(-0.08)
     .describe("Box offset from anchor (frame fraction)"),
+  /**
+   * 3D scenes: the anchor is a point on asset `on`, in that asset's own units
+   * (before its placement and the template's spin). It is projected through
+   * the 3D camera every frame; `anchor` is then ignored.
+   */
+  anchor3d: Vec3.nullable().default(null),
+  on: z.number().int().min(0).default(0).describe("3D: index in scene.assets"),
+  /** 3D: how far the anchor moves when the asset is fully exploded (same units). */
+  explode: Vec3.default([0, 0, 0]),
 });
 export type Label = z.infer<typeof LabelSchema>;
 
+/**
+ * 3D camera keyframe (SPEC §9 "auto"). `at` = fraction of the scene (0–1).
+ * Between keys, position/target/fov ease with the style's defaultEase.
+ */
+export const CameraKeySchema = z.object({
+  at: z.number().min(0).max(1),
+  position: Vec3,
+  target: Vec3.default([0, 0, 0]),
+  fov: z.number().min(5).max(120).default(35),
+});
+export type CameraKey = z.infer<typeof CameraKeySchema>;
+
 const CameraSchema = z.object({
-  mode: z.enum(["auto", "theatre"]),
-  zoom: z.tuple([z.number().min(0.5).max(10), z.number().min(0.5).max(10)]),
+  mode: z.enum(["auto", "theatre"]).default("auto"),
+  /** 2D only (3D scenes move the camera in space instead). */
+  zoom: z
+    .tuple([z.number().min(0.5).max(10), z.number().min(0.5).max(10)])
+    .default([1, 1]),
   focus: z
     .tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
     .default([0.5, 0.5]),
-  slowmo: z.boolean(),
+  slowmo: z.boolean().default(false),
+  /**
+   * 3D only. Empty = the template's default move. In "theatre" mode these keys
+   * are the starting point that Theatre.js edits.
+   */
+  path: z.array(CameraKeySchema).default([]),
 });
 
 const SceneBase = z.object({
@@ -61,6 +98,7 @@ const SceneBase = z.object({
     zoom: [1, 1],
     focus: [0.5, 0.5],
     slowmo: false,
+    path: [],
   }),
   physics: z.object({ bake: z.string() }).nullable().default(null),
   /** Retro SFX, each landing on narration word `atWord` (the style's `sfx.flavor` is added to the prompt). */
@@ -92,6 +130,10 @@ const SceneSchema = z.discriminatedUnion("template", [
   variant("exploded2d", T.exploded2d.default(T.exploded2d.parse({}))),
   variant("particles", T.particles.default(T.particles.parse({}))),
   variant("outro", T.outro),
+  variant("cutaway3d", T.cutaway3d.default(T.cutaway3d.parse({}))),
+  variant("exploded3d", T.exploded3d.default(T.exploded3d.parse({}))),
+  variant("orbitReveal", T.orbitReveal.default(T.orbitReveal.parse({}))),
+  variant("physicsDrop", T.physicsDrop.default(T.physicsDrop.parse({}))),
 ]);
 export type Scene = z.infer<typeof SceneSchema>;
 

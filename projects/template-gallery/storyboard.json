@@ -2,41 +2,110 @@
   "slug": "template-gallery",
   "title": "Template Gallery",
   "style": "8bit-bio",
-  "overlays": { "captions": true, "safeArea": false },
+  "overlays": {
+    "captions": true,
+    "safeArea": false
+  },
   "scenes": [
     {
       "id": "g1",
       "narration": "Template gallery for the eight bit style.",
       "renderer": "2d",
       "template": "titleHook",
-      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.56, "scale": 1.6 }],
-      "props": { "headline": "TEMPLATES", "sub": "8BIT-BIO TEST BOARD" }
+      "assets": [
+        {
+          "name": "Leech",
+          "x": 0.5,
+          "y": 0.56,
+          "scale": 1.6
+        }
+      ],
+      "props": {
+        "headline": "TEMPLATES",
+        "sub": "8BIT-BIO TEST BOARD"
+      }
     },
     {
       "id": "g2",
       "narration": "Cross section with four tissue layers.",
       "renderer": "2d",
       "template": "crossSection",
-      "labels": [{ "text": "LAYERS", "sub": "4 BANDS", "anchor": [0.62, 0.55], "atWord": 4 }],
-      "props": { "surface": null, "top": 0.3, "wave": 3 }
+      "labels": [
+        {
+          "text": "LAYERS",
+          "sub": "4 BANDS",
+          "anchor": [
+            0.62,
+            0.55
+          ],
+          "atWord": 4
+        }
+      ],
+      "props": {
+        "surface": null,
+        "top": 0.3,
+        "wave": 3
+      }
     },
     {
       "id": "g3",
       "narration": "Zoom in on the jaw with slow motion on.",
       "renderer": "2d",
       "template": "zoomIn",
-      "assets": [{ "name": "Jaw", "x": 0.5, "y": 0.45 }],
-      "camera": { "mode": "auto", "zoom": [1, 2], "focus": [0.5, 0.45], "slowmo": true }
+      "assets": [
+        {
+          "name": "Jaw",
+          "x": 0.5,
+          "y": 0.45
+        }
+      ],
+      "camera": {
+        "mode": "auto",
+        "zoom": [
+          1,
+          2
+        ],
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "slowmo": true
+      }
     },
     {
       "id": "g4",
       "narration": "Label callout with two labels on one leech.",
       "renderer": "2d",
       "template": "labelCallout",
-      "assets": [{ "name": "Leech", "x": 0.5, "y": 0.45, "scale": 1.8 }],
+      "assets": [
+        {
+          "name": "Leech",
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 1.8
+        }
+      ],
       "labels": [
-        { "text": "HEAD", "sub": "FRONT SUCKER", "anchor": [0.18, 0.46], "atWord": 3, "dy": -0.1 },
-        { "text": "TAIL", "sub": "REAR SUCKER", "anchor": [0.84, 0.45], "atWord": 5, "dy": 0.1 }
+        {
+          "text": "HEAD",
+          "sub": "FRONT SUCKER",
+          "anchor": [
+            0.18,
+            0.46
+          ],
+          "atWord": 3,
+          "dy": -0.1
+        },
+        {
+          "text": "TAIL",
+          "sub": "REAR SUCKER",
+          "anchor": [
+            0.84,
+            0.45
+          ],
+          "atWord": 5,
+          "dy": 0.1
+        }
       ]
     },
     {
@@ -45,26 +114,187 @@
       "renderer": "2d",
       "template": "exploded2d",
       "assets": [
-        { "name": "Tooth", "x": 0.5, "y": 0.42, "scale": 1.5 },
-        { "name": "Jaw", "x": 0.5, "y": 0.42, "scale": 0.7 },
-        { "name": "Tooth", "x": 0.5, "y": 0.42, "scale": 1.5, "rotate": 180 }
+        {
+          "name": "Tooth",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 1.5
+        },
+        {
+          "name": "Jaw",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 0.7
+        },
+        {
+          "name": "Tooth",
+          "x": 0.5,
+          "y": 0.42,
+          "scale": 1.5,
+          "rotate": 180
+        }
       ],
-      "props": { "axis": "y", "spread": 0.18 }
+      "props": {
+        "axis": "y",
+        "spread": 0.18
+      }
     },
     {
       "id": "g6",
       "narration": "Particles drift as bubbles across the screen.",
       "renderer": "2d",
       "template": "particles",
-      "props": { "kind": "bubbles", "color": "water", "direction": "up", "count": 50, "background": "bg" }
+      "props": {
+        "kind": "bubbles",
+        "color": "water",
+        "direction": "up",
+        "count": 50,
+        "background": "bg"
+      }
+    },
+    {
+      "id": "g8",
+      "narration": "Cutaway slices the drill shell open.",
+      "renderer": "3d",
+      "template": "cutaway3d",
+      "visual": "cut plane through the Drill",
+      "assets": [
+        {
+          "name": "Drill",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.66,
+          "at": [
+            -0.36,
+            0.3,
+            0
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "text": "MOTOR",
+          "anchor3d": [
+            -0.85,
+            0.85,
+            0.1
+          ],
+          "atWord": 3
+        }
+      ],
+      "props": {
+        "cut": [
+          1,
+          0
+        ],
+        "cutAt": [
+          0.05,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "g9",
+      "narration": "Exploded three D pulls the motor apart.",
+      "renderer": "3d",
+      "template": "exploded3d",
+      "visual": "Motor explodes along its axis",
+      "assets": [
+        {
+          "name": "Motor",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.8,
+          "at": [
+            0,
+            0.45,
+            0
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "text": "COILS",
+          "anchor3d": [
+            0,
+            0.2,
+            0.64
+          ],
+          "atWord": 5
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "narration": "Orbit reveal circles the planetary gears.",
+      "renderer": "3d",
+      "template": "orbitReveal",
+      "visual": "camera orbits the Planetary set",
+      "assets": [
+        {
+          "name": "Planetary",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.8
+        }
+      ],
+      "props": {
+        "radius": 8.5
+      }
+    },
+    {
+      "id": "g11",
+      "narration": "Physics drop plays a baked Rapier run.",
+      "renderer": "3d",
+      "template": "physicsDrop",
+      "visual": "boxes and balls drop onto the floor",
+      "props": {
+        "seed": "gallery",
+        "groups": [
+          {
+            "shape": "box",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "color": "metal",
+            "count": 6
+          },
+          {
+            "shape": "ball",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "color": "accent",
+            "count": 5
+          }
+        ],
+        "tray": null
+      },
+      "physics": {
+        "bake": "physics/g11.json"
+      }
     },
     {
       "id": "g7",
-      "narration": "That is every two D template.",
+      "narration": "That is every template, two D and three D.",
       "renderer": "2d",
       "template": "outro",
-      "assets": [{ "name": "Tooth", "x": 0.5, "y": 0.45, "scale": 2 }],
-      "props": { "headline": "ALL 7 OK", "cta": "FOLLOW FOR MORE" }
+      "assets": [
+        {
+          "name": "Tooth",
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 2
+        }
+      ],
+      "props": {
+        "headline": "ALL 7 OK",
+        "cta": "FOLLOW FOR MORE"
+      }
     }
   ]
 }

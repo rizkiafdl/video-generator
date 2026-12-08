@@ -5,7 +5,7 @@
  * With audio (npm run audio): the mix is rendered to a WAV, mastered to
  * MASTER_LUFS / MASTER_TP and muxed with the video. Then the Phase 2 checks
  * run: label/SFX sync (±2 frames), no clipping, length 30–60s.
- * Refuses to render when the audio no longer matches the storyboard.
+ * Refuses to render when the audio or a physics bake no longer matches the storyboard.
  */
 import {
   renderMedia,
@@ -15,6 +15,7 @@ import {
 import fs from "node:fs";
 import path from "node:path";
 import { audioStatus, isAudioComplete } from "../remotion/src/audio";
+import { bakeStatus } from "../remotion/src/three/adapters/physics";
 import { wordFrame } from "../remotion/src/timing";
 import { masterAndMux, measure, tmpFile } from "./lib/ffmpeg";
 import {
@@ -24,6 +25,7 @@ import {
   projectTimeline,
 } from "./lib/project";
 import { bundleProject, chromiumOptions, loadEnv, ROOT } from "./lib/remotion";
+import { loadBake } from "./lib/scene3d";
 import { validateAll } from "./validate";
 
 const MASTER_LUFS = -14;
@@ -84,6 +86,17 @@ else if (!isAudioComplete(status)) {
   for (const m of status.missingSfx)
     console.error(`  sfx missing: ${m.sceneId} "${m.prompt}"`);
   if (status.musicStale) console.error("  music prompt changed");
+  process.exit(1);
+}
+
+const badBakes = sb.scenes.flatMap((scene) => {
+  if (scene.template !== "physicsDrop") return [];
+  const s = bakeStatus(loadBake(slug, scene.id), scene.props, sb.fps);
+  return s === "fresh" ? [] : [`${scene.id} (${s})`];
+});
+if (badBakes.length) {
+  console.error(`✗ physics bake not fresh: ${badBakes.join(", ")}`);
+  console.error(`  run npm run bake ${slug}`);
   process.exit(1);
 }
 

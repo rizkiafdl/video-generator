@@ -1,0 +1,534 @@
+{
+  "slug": "whats-inside-a-cordless-drill",
+  "title": "What's Inside a Cordless Drill",
+  "style": "8bit-bio",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "voiceId": "",
+    "speed": 1.1
+  },
+  "music": {
+    "prompt": null,
+    "volume": 0.18,
+    "duck": 0.45
+  },
+  "overlays": {
+    "captions": true,
+    "safeArea": false
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Your drill hides a solar system.",
+      "renderer": "3d",
+      "template": "orbitReveal",
+      "visual": "the drill turns slowly under a big headline",
+      "facts": [
+        "F2"
+      ],
+      "assets": [
+        {
+          "name": "Drill",
+          "x": 0.5,
+          "y": 0.5,
+          "at": [
+            -0.2,
+            -0.5,
+            0
+          ],
+          "scale": 0.66
+        }
+      ],
+      "props": {
+        "headline": "TINY SOLAR SYSTEM",
+        "orbit": 70,
+        "startAngle": -30,
+        "radius": 9,
+        "height": 1.2
+      },
+      "sfx": [
+        {
+          "prompt": "short punchy impact hit",
+          "atWord": 0
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "narration": "Cut it open: a battery, a motor, a gearbox and a chuck.",
+      "renderer": "3d",
+      "template": "cutaway3d",
+      "visual": "a cut plane slides through the drill shell and shows the parts in place",
+      "facts": [
+        "F1"
+      ],
+      "assets": [
+        {
+          "name": "Drill",
+          "x": 0.5,
+          "y": 0.5,
+          "at": [
+            -0.36,
+            0.3,
+            0
+          ],
+          "scale": 0.66
+        }
+      ],
+      "labels": [
+        {
+          "text": "MOTOR",
+          "anchor3d": [
+            -0.85,
+            0.85,
+            0.1
+          ],
+          "atWord": 6,
+          "side": "auto",
+          "dy": -0.13
+        },
+        {
+          "text": "GEARBOX",
+          "anchor3d": [
+            0.05,
+            0.85,
+            0.1
+          ],
+          "atWord": 8,
+          "side": "right",
+          "dy": -0.06
+        }
+      ],
+      "props": {
+        "axis": "z",
+        "cut": [
+          1,
+          0
+        ],
+        "cutAt": [
+          0.05,
+          0.3
+        ]
+      },
+      "sfx": [
+        {
+          "prompt": "metal saw slicing through plastic",
+          "atWord": 0
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "narration": "The motor spins a sun gear. Planet gears roll around it, inside a ring of teeth.",
+      "renderer": "3d",
+      "template": "exploded3d",
+      "visual": "planetary gearset spinning, the parts slide apart along the axis",
+      "facts": [
+        "F2",
+        "F3"
+      ],
+      "assets": [
+        {
+          "name": "Planetary",
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.8
+        }
+      ],
+      "labels": [
+        {
+          "text": "SUN GEAR",
+          "anchor3d": [
+            0,
+            0,
+            0.2
+          ],
+          "explode": [
+            0,
+            0,
+            1.2
+          ],
+          "atWord": 4
+        },
+        {
+          "text": "RING GEAR",
+          "anchor3d": [
+            0,
+            1.45,
+            0
+          ],
+          "atWord": 13
+        }
+      ],
+      "camera": {
+        "mode": "theatre"
+      },
+      "props": {
+        "amount": 0.8,
+        "explodeAt": [
+          0.1,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "narration": "They drag the carrier around slower than the motor, but with far more twisting force.",
+      "renderer": "3d",
+      "template": "orbitReveal",
+      "visual": "camera circles the gearset; the carrier turns slowly behind the planets",
+      "facts": [
+        "F4"
+      ],
+      "assets": [
+        {
+          "name": "Planetary",
+          "x": 0.5,
+          "y": 0.5,
+          "props": {
+            "speed": 1
+          },
+          "scale": 0.8
+        }
+      ],
+      "labels": [
+        {
+          "text": "CARRIER",
+          "sub": "SLOWER, STRONGER",
+          "anchor3d": [
+            0.5,
+            -0.5,
+            -0.25
+          ],
+          "atWord": 3
+        }
+      ],
+      "props": {
+        "orbit": 90,
+        "startAngle": 20,
+        "radius": 8.5,
+        "height": 2
+      }
+    },
+    {
+      "id": "s05",
+      "narration": "Flip the speed switch: one is slow and strong, two is fast.",
+      "renderer": "3d",
+      "template": "orbitReveal",
+      "visual": "camera rises over the top of the drill to the speed switch",
+      "facts": [
+        "F6"
+      ],
+      "assets": [
+        {
+          "name": "Drill",
+          "x": 0.5,
+          "y": 0.5,
+          "at": [
+            -0.35,
+            -0.4,
+            0
+          ],
+          "scale": 0.66
+        }
+      ],
+      "labels": [
+        {
+          "text": "SPEED SWITCH",
+          "sub": "1 SLOW \u00b7 2 FAST",
+          "anchor3d": [
+            -0.5,
+            1.33,
+            0
+          ],
+          "atWord": 2
+        }
+      ],
+      "props": {
+        "orbit": 40,
+        "startAngle": 10,
+        "radius": 7,
+        "height": 4,
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      "sfx": [
+        {
+          "prompt": "plastic switch click",
+          "atWord": 1
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "narration": "Inside the motor, a chip switches the copper coils on and off. The magnets chase them.",
+      "renderer": "3d",
+      "template": "exploded3d",
+      "visual": "brushless motor pulls apart: rotor up, board down, lit coils step round",
+      "facts": [
+        "F8"
+      ],
+      "assets": [
+        {
+          "name": "Motor",
+          "x": 0.5,
+          "y": 0.5,
+          "props": {
+            "speed": 0.4
+          },
+          "scale": 0.8,
+          "at": [
+            0,
+            0.45,
+            0
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "text": "COILS",
+          "anchor3d": [
+            0,
+            0.2,
+            0.64
+          ],
+          "atWord": 8
+        },
+        {
+          "text": "MAGNETS",
+          "anchor3d": [
+            0,
+            0.75,
+            0.4
+          ],
+          "explode": [
+            0,
+            1.3,
+            0
+          ],
+          "atWord": 13
+        }
+      ],
+      "props": {
+        "amount": 0.9,
+        "explodeAt": [
+          0.05,
+          0.35
+        ]
+      },
+      "sfx": [
+        {
+          "prompt": "electric hum rising",
+          "atWord": 5
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "narration": "No brushes rub inside, so it runs cooler and lasts longer.",
+      "renderer": "3d",
+      "template": "orbitReveal",
+      "visual": "camera circles the assembled brushless motor spinning",
+      "facts": [
+        "F9"
+      ],
+      "assets": [
+        {
+          "name": "Motor",
+          "x": 0.5,
+          "y": 0.5,
+          "props": {
+            "speed": 1.2
+          },
+          "scale": 0.8,
+          "at": [
+            0,
+            0.45,
+            0
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "text": "NO BRUSHES",
+          "anchor3d": [
+            0,
+            1.25,
+            0
+          ],
+          "atWord": 0
+        }
+      ],
+      "props": {
+        "orbit": 120,
+        "startAngle": -40,
+        "radius": 6.5,
+        "height": 2.4
+      }
+    },
+    {
+      "id": "s08",
+      "narration": "The battery is five lithium cells in a row, 3.6 volts each.",
+      "renderer": "3d",
+      "template": "physicsDrop",
+      "visual": "five cells drop into an open battery tray and settle",
+      "facts": [
+        "F11"
+      ],
+      "labels": [
+        {
+          "text": "5 CELLS",
+          "sub": "3.6 V EACH",
+          "anchor3d": [
+            0,
+            0.9,
+            0
+          ],
+          "atWord": 3
+        }
+      ],
+      "props": {
+        "seed": "cells",
+        "groups": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.36,
+              1.3,
+              0.36
+            ],
+            "color": "skin",
+            "count": 5,
+            "spread": [
+              1.2,
+              2.4,
+              0.3
+            ],
+            "height": 2.2
+          }
+        ],
+        "tray": [
+          2.6,
+          0.45,
+          1.7
+        ],
+        "trayColor": "creature",
+        "floor": "bg",
+        "background": "water",
+        "pattern": "stripes"
+      },
+      "sfx": [
+        {
+          "prompt": "metal cylinders clinking into a plastic tray",
+          "atWord": 0
+        }
+      ],
+      "physics": {
+        "bake": "physics/s08.json"
+      }
+    },
+    {
+      "id": "s09",
+      "narration": "Five times 3.6 is 18 volts. The 20 on the label is the peak with no load.",
+      "renderer": "2d",
+      "template": "titleHook",
+      "visual": "big 18V headline, sub line explains 20V MAX",
+      "facts": [
+        "F10",
+        "F11"
+      ],
+      "props": {
+        "headline": "18V",
+        "sub": "20V MAX = NO-LOAD PEAK",
+        "pattern": "stripes"
+      },
+      "sfx": [
+        {
+          "prompt": "retro coin blip",
+          "atWord": 5
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "narration": "Set the numbered collar, and the clutch slips with a click once a screw is tight enough.",
+      "renderer": "3d",
+      "template": "exploded3d",
+      "visual": "drill parts slide apart; the clutch collar stands out between gearbox and chuck",
+      "facts": [
+        "F5"
+      ],
+      "assets": [
+        {
+          "name": "Drill",
+          "x": 0.5,
+          "y": 0.5,
+          "at": [
+            -0.45,
+            0.25,
+            0
+          ],
+          "props": {
+            "speed": 3
+          },
+          "scale": 0.66
+        }
+      ],
+      "labels": [
+        {
+          "text": "CLUTCH",
+          "sub": "SLIPS AT SET TORQUE",
+          "anchor3d": [
+            0.6,
+            0.85,
+            0.45
+          ],
+          "explode": [
+            0.6,
+            0,
+            0
+          ],
+          "atWord": 6
+        }
+      ],
+      "props": {
+        "amount": 0.6,
+        "explodeAt": [
+          0.05,
+          0.35
+        ]
+      },
+      "sfx": [
+        {
+          "prompt": "ratchet clutch clicking",
+          "atWord": 10
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "narration": "And the trigger? Squeeze harder, and it all spins faster.",
+      "renderer": "2d",
+      "template": "outro",
+      "visual": "headline and CTA",
+      "facts": [
+        "F7"
+      ],
+      "props": {
+        "headline": "SQUEEZE = SPEED",
+        "cta": "FOLLOW FOR MORE"
+      },
+      "sfx": [
+        {
+          "prompt": "short victory jingle",
+          "atWord": 7
+        }
+      ]
+    }
+  ]
+}

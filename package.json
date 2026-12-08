@@ -23,9 +23,11 @@
     "typecheck": "tsc",
     "test": "tsx --test \"scripts/**/*.test.ts\"",
     "check": "npm run check:frame && npm run lint && npm run typecheck && npm test && npm run validate",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "bake": "tsx scripts/bake-physics.ts"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",

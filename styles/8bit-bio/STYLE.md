@@ -9,7 +9,7 @@ slow-mo zooms). Use it as direction only. Never copy anyone's art, characters or
 
 - **Pixel art, rendered at 1/4 resolution** (`pixelScale: 4` → a 270×480 art canvas for a
   1080×1920 frame), upscaled with nearest-neighbour. No smooth edges in the art layers.
-- **Closed palette.** 10 base colors × 3 shades (`shading.steps: 3`) + the outline color.
+- **Closed palette.** 11 base colors × 3 shades (`shading.steps: 3`) + the outline color.
   Every art pixel snaps to that set. Never introduce a new color; if you need one, change
   the palette in `tokens.json` (and accept that it reskins everything).
 - **Shading by dither**, not by new colors. Draw gradients between shades of one palette key

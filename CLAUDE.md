@@ -34,7 +34,8 @@ Enforced by `npm run check:frame` (grep gate, runs in CI) and ESLint rules in `e
 | `npm run new "<idea>"`               | Create `projects/<slug>/research.md` from the research template (`-- --slug x` to pick the slug)                                                          |
 | `npm run storyboard <slug>`          | Strict validate (research + §12 rules are errors), then write the generated `script.md` (script, cue table, facts used)                                   |
 | `npm run validate [slug] [--strict]` | zod-validate every style's tokens, the manifest, every storyboard, research.md; label layout + §12 rule warnings (`--strict`: errors)                     |
-| `npm run qa <slug> [sceneId]`        | Key-frame stills, contact sheets and automatic checks → `projects/<slug>/qa/` (used by `/visual-qa`)                                                      |
+| `npm run qa <slug> [sceneId]`        | Key-frame stills, contact sheets and automatic checks (3D: determinism) → `projects/<slug>/qa/` (used by `/visual-qa`)                                    |
+| `npm run bake <slug> [sceneId]`      | Rapier physics bake for `physicsDrop` scenes → `projects/<slug>/physics/<sceneId>.json`. Only missing/stale (`--force` = all)                             |
 | `npm run check`                      | Frame guard + eslint + tsc + tests + validate. Run before every commit.                                                                                   |
 
 ## Conventions
@@ -85,8 +86,23 @@ Skills: `.claude/skills/research/`, `storyboard/`, `ship/` (`/ship "<idea>"` run
 - **Estimate.** `timing.ts` constants were refit on real VO (speed 1.1): within about 0.3 s per scene. Still check the hook after `npm run audio`.
 - **Shared drawing helpers** `remotion/src/assets/draw.ts` (pure): `disc`, `tube` (lit round tube), `pointAt`, `resample`, `resampleBy` (spacing-based, use it for long tubes so they do not look like beads), `sparks`, `impact(t, hitAt)`. Shared assets from Phase 3: `Arm` (x-ray elbow + ulnar nerve), `Hand` (ulnar highlight), `Nerve` (pinch, zap).
 
+## 3D path (Phase 4)
+
+Skill: `.claude/skills/scene-3d/SKILL.md` (pieces, asset rules, Theatre and bake workflow, failure modes).
+
+- **Templates** (`remotion/src/scenes/3d/`): `cutaway3d`, `exploded3d`, `orbitReveal`, `physicsDrop`, all on `Scene3dShell` (2D backdrop `PixelCanvas` + `ThreeStage` + headline/sub + labels). `ProjectContext` (set in `Bitreel.tsx`) gives 3D scenes the slug for Theatre and bakes.
+- **Motion is pure** (`scenes/3d/motion.ts`): camera (`autoCamera`: `camera.path`, else template default, orbit computed as a circle), cut offset, explode amount, spin, label anchors (`anchorWorld`). Node (`scripts/lib/scene3d.ts`) uses the same functions, so validate/QA see what the render shows.
+- **Pixel look without a composer.** `ThreeStage` renders the R3F canvas at `1/postfx3d.pixelate` dpr (270×480), `linear` + `flat`, no antialias, transparent, upscaled with `image-rendering: pixelated`. `materials.ts`: a toon ramp shader writes exact palette colors (lambert picks a step of the key's ramp, Bayer-dithered band edges, back faces = darkest step), an inverted hull draws the 1-art-pixel outline, one shared clipping plane makes the cutaway. `@react-three/postprocessing` is installed but not used: its async composer setup can give a blank first frame.
+- **3D assets** = `defineAsset3d({ name, kind: "3d", schema, Component })`, built from `<Solid geometry color>` (palette keys only) and cached `three/geometry.ts` primitives; `<Whole>` keeps inner parts unclipped in a cutaway. A storyboard places them with `at` / `turn` (degrees) / `scale` / `flip`. Shared: `Drill`, `Planetary`, `Motor`.
+- **3D labels**: `anchor3d` (local units of asset `on`) + `explode` offset, projected every frame with `projectPoint`; `anchor` is then optional/ignored. Hidden when behind the camera.
+- **Theatre.js** (`camera.mode: "theatre"`, 3D scenes only): sheet = scene id, object `Camera` {position, target, fov}, defaults = the auto camera's first pose. Render reads `projects/<slug>/theatre/state.json` with `@theatre/core` (`sequence.position = frame / fps`). In Studio (not rendering) `@theatre/studio` loads; its toolbar save icon writes the state file via `writeStaticFile`. Dev handle: `window.__bitreelTheatre` {studio, save, cameras}. Projects need a state to become ready, so an empty state is used when no file exists.
+- **Physics**: `npm run bake` runs Rapier (`@dimforge/rapier3d-compat`) offline; `bodyAt` plays the bake back by frame (blends neighbours for slow-mo). The bake stores an input hash: stale/missing → Studio badge, validate warning, `--strict` error. Floor and tray colliders come from `staticBoxes()`, shared by bake and render.
+- **Checks**: validate errors on a 2D asset in a 3D scene (and the reverse), warns on `camera.zoom` in 3D and on 3D labels without `anchor3d`. QA renders each 3D scene's mid frame fresh and after a run of earlier frames and flags > 500 px difference. Backward scrubbing is checked in Studio (`window.remotion_setFrame`), because Remotion sorts render frames.
+
 ## Known decisions
 
-- **Theatre.js:** `@theatre/r3f@0.7.2` (latest, unmaintained since 2024) needs R3F v8 / React 18. This repo uses R3F v9 / React 19 (needed by drei 10 and `@react-three/postprocessing` 3). So only `@theatre/core` + `@theatre/studio` are installed. The Theatre camera binding (SPEC §9) is a small custom component built in Phase 4.
-- **Rapier** (`@dimforge/rapier3d-compat`) is installed in Phase 4, when the bake script is built.
-- **Theatre in the storyboard:** `camera.mode: "theatre"` is accepted by the schema but behaves like `auto` until Phase 4.
+- **Theatre.js:** `@theatre/r3f@0.7.2` (latest, unmaintained since 2024) needs R3F v8 / React 18. This repo uses R3F v9 / React 19 (needed by drei 10 and `@react-three/postprocessing` 3). So only `@theatre/core` + `@theatre/studio` are installed. The Theatre camera binding (SPEC §9) is custom: `three/adapters/theatre.tsx`.
+- **Rapier** (`@dimforge/rapier3d-compat` 0.21.0) runs only in `scripts/bake-physics.ts`, never in the bundle.
+- **Theatre in 2D scenes:** `camera.mode: "theatre"` behaves like `auto` there; Theatre drives 3D scenes only.
+- **Theatre sequence length** is Theatre's default (10 s); scenes are shorter, so keyframes past the scene end are never reached.
+- **GSAP is not installed.** `three/adapters/timeline.ts` has a generic `seekTimeline(tl, frame, fps)` (any object with `.seek`) and `seekMixer` for glTF `AnimationMixer`.

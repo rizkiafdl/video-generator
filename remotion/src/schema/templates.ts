@@ -99,6 +99,107 @@ export const OutroProps = z.object({
   background: zPaletteKey.default("bg"),
 });
 
+const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
+const Span = z
+  .tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
+  .describe("Start and end, as fractions of the scene");
+
+/** Shared by every 3D template: backdrop, light, optional headline. */
+const Stage3dProps = z.object({
+  background: zPaletteKey.default("bg"),
+  pattern: z.enum(["grid", "stripes", "radial", "none"]).default("grid"),
+  light: Vec3.default([-0.5, 0.9, 0.7]).describe(
+    "Direction the key light comes from (world)",
+  ),
+  headline: z.string().default("").describe("Big title text (optional)"),
+  sub: z.string().default("").describe("Small line under the title"),
+  spin: z
+    .number()
+    .min(-720)
+    .max(720)
+    .default(0)
+    .describe("Degrees the subject turns around y over the scene"),
+});
+
+export const Cutaway3dProps = Stage3dProps.extend({
+  axis: z
+    .enum(["x", "y", "z"])
+    .default("z")
+    .describe("Cut plane normal; the + side is removed"),
+  cut: z
+    .tuple([z.number(), z.number()])
+    .default([3, 0])
+    .describe("Plane offset at the start and the end of the cut"),
+  cutAt: Span.default([0.1, 0.45]),
+});
+
+export const Exploded3dProps = Stage3dProps.extend({
+  amount: z
+    .number()
+    .min(0)
+    .max(2)
+    .default(1)
+    .describe("How far parts separate (1 = asset's full explode)"),
+  explodeAt: Span.default([0.15, 0.55]),
+});
+
+export const OrbitRevealProps = Stage3dProps.extend({
+  orbit: z
+    .number()
+    .min(-720)
+    .max(720)
+    .default(120)
+    .describe("Degrees the camera travels around the target"),
+  startAngle: z.number().min(-360).max(360).default(-35),
+  radius: z.number().min(0.5).max(50).default(7),
+  height: z.number().min(-20).max(20).default(1.6),
+  target: Vec3.default([0, 0, 0]),
+  fov: z.number().min(5).max(120).default(35),
+});
+
+/** One kind of falling body in a physicsDrop scene. */
+export const BodyGroupSchema = z.object({
+  shape: z.enum(["box", "ball", "cylinder"]),
+  size: Vec3.default([0.5, 0.5, 0.5]).describe(
+    "box: w,h,d · ball: r · cylinder: r,h",
+  ),
+  color: zPaletteKey.default("metal"),
+  count: z.number().int().min(1).max(60).default(8),
+  /** Bodies start in a box of this size above the floor, rotated at random. */
+  spread: Vec3.default([2, 1.5, 1.2]),
+  height: z.number().min(0).max(30).default(2.5).describe("Start height (y)"),
+});
+
+export const PhysicsDropProps = Stage3dProps.extend({
+  seed: z.string().default("drop"),
+  groups: z.array(BodyGroupSchema).default([
+    {
+      shape: "box",
+      size: [0.5, 0.5, 0.5],
+      color: "metal",
+      count: 8,
+      spread: [3, 2, 1.5],
+      height: 4,
+    },
+  ]),
+  floor: zPaletteKey
+    .nullable()
+    .default("creature")
+    .describe("Floor color; null = invisible (bodies still land on it)"),
+  tray: Vec3.nullable()
+    .default(null)
+    .describe("Open box on the floor: inner width, wall height, depth"),
+  trayColor: zPaletteKey.default("creature"),
+  gravity: z.number().min(0).max(50).default(9.81),
+  bounce: z.number().min(0).max(1).default(0.3),
+  delay: z
+    .number()
+    .min(0)
+    .max(10)
+    .default(0.2)
+    .describe("Seconds the bodies hang before they fall"),
+});
+
 export const TEMPLATE_PROPS = {
   titleHook: TitleHookProps,
   crossSection: CrossSectionProps,
@@ -107,6 +208,10 @@ export const TEMPLATE_PROPS = {
   exploded2d: Exploded2dProps,
   particles: ParticlesProps,
   outro: OutroProps,
+  cutaway3d: Cutaway3dProps,
+  exploded3d: Exploded3dProps,
+  orbitReveal: OrbitRevealProps,
+  physicsDrop: PhysicsDropProps,
 } as const;
 
 export type TemplateName = keyof typeof TEMPLATE_PROPS;
@@ -118,4 +223,9 @@ export const TEMPLATE_RENDERER: Record<TemplateName, "2d" | "3d"> = {
   exploded2d: "2d",
   particles: "2d",
   outro: "2d",
+  cutaway3d: "3d",
+  exploded3d: "3d",
+  orbitReveal: "3d",
+  physicsDrop: "3d",
 };
+export type Stage3dPropsType = z.infer<typeof Stage3dProps>;

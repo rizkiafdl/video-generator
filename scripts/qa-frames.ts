@@ -7,10 +7,16 @@
  *   - blank: one color covers > 97% of the frame (failed load / empty scene)
  *   - palette: < 97% of pixels are in the scene's closed palette
  *   - labels: pushed by / overflowing the safe area, overlapping each other
+ *     (3D labels: projected through the scene camera at the label's frame)
+ *   - determinism (3D scenes, SPEC §4): the middle frame rendered fresh and
+ *     after a run of earlier frames in one tab must be pixel-identical.
+ *     (Remotion sorts the frames of a run, so backward scrubbing is checked
+ *     in Studio instead: see .claude/skills/scene-3d/SKILL.md.)
  * Writes qa/report.json and prints a summary. Exit 1 only if rendering fails.
  */
 import {
   openBrowser,
+  renderFrames,
   renderStill,
   selectComposition,
 } from "@remotion/renderer";
@@ -26,6 +32,8 @@ import { wordFrame } from "../remotion/src/timing";
 import { CAPTION_BAND, labelTypeFrames, SAFE } from "../remotion/src/ui/layout";
 import { loadStoryboard, loadStyles, projectTimeline } from "./lib/project";
 import { bundleProject, chromiumOptions, ROOT } from "./lib/remotion";
+import { is3d } from "../remotion/src/scenes/3d/motion";
+import { loadTheatreCams } from "./lib/scene3d";
 import { sceneLabelLayouts, validateAll } from "./validate";
 
 const BLANK_MAX = 0.97;
@@ -48,6 +56,10 @@ if (validation.errors.length) {
 const sb = loadStoryboard(slug);
 const styles = loadStyles();
 const timeline = projectTimeline(sb, styles[sb.style]);
+const theatre = await loadTheatreCams(sb, resolveStyle(styles[sb.style]).ease);
+const SCRUB = 6;
+/** Chrome text compositing can differ by a few dozen pixels between tabs; motion differs by thousands. */
+const DETERMINISM_MAX_PX = 500;
 const qaDir = path.join(ROOT, "projects", slug, "qa");
 fs.mkdirSync(qaDir, { recursive: true });
 
@@ -115,8 +127,71 @@ for (const [n, s] of shots.entries()) {
     puppeteerInstance: browser,
   });
 }
-await browser.close({ silent: true });
 process.stdout.write("\n");
+
+/** Decoded RGB pixels (PNG bytes can differ for equal pixels). */
+const decode = (png: Buffer) => {
+  const res = spawnSync(
+    "ffmpeg",
+    ["-v", "error", "-i", "pipe:0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+    { input: png, maxBuffer: 64 * 1024 * 1024 },
+  );
+  if (res.status !== 0) throw new Error(`ffmpeg: ${res.stderr}`);
+  return res.stdout;
+};
+
+const pixelsDiffer = (a: Buffer, b: Buffer) => {
+  let n = 0;
+  for (let i = 0; i < a.length; i += 3)
+    if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n++;
+  return n;
+};
+
+/** One tab renders `frames` in order; returns the pixels of `target`. */
+const renderRun = async (frames: number[], target: number) => {
+  let px = Buffer.alloc(0);
+  await renderFrames({
+    composition,
+    serveUrl,
+    inputProps,
+    frames,
+    concurrency: 1,
+    outputDir: null,
+    imageFormat: "png",
+    puppeteerInstance: browser,
+    onStart: () => undefined,
+    onFrameUpdate: () => undefined,
+    onFrameBuffer: (buf, frame) => {
+      if (frame === target) px = decode(buf);
+    },
+  });
+  return px;
+};
+
+const determinism = new Map<string, string[]>();
+for (const id of new Set(shots.map((s) => sb.scenes[s.sceneIndex].id))) {
+  const i = sb.scenes.findIndex((s) => s.id === id);
+  if (!is3d(sb.scenes[i])) continue;
+  const t = timeline.scenes[i];
+  const mid = t.from + Math.floor(t.durationInFrames / 2);
+  const first = Math.max(t.from, mid - SCRUB);
+  process.stdout.write(`determinism ${id}…\r`);
+  const fresh = await renderRun([mid], mid);
+  const fwd = await renderRun(
+    Array.from({ length: mid - first + 1 }, (_, k) => first + k),
+    mid,
+  );
+  const n = pixelsDiffer(fresh, fwd);
+  determinism.set(
+    id,
+    n > DETERMINISM_MAX_PX
+      ? [
+          `f${mid}: ${n} px differ after a forward run (state carried between frames?)`,
+        ]
+      : [],
+  );
+}
+await browser.close({ silent: true });
 
 /** Decodes a PNG at 1/4 size (nearest neighbour keeps exact colors) via ffmpeg. */
 const pixels = (file: string) => {
@@ -207,8 +282,21 @@ for (const id of ids) {
         palette: +a.palette.toFixed(4),
       };
     });
-  const layouts = sceneLabelLayouts(sb, i, styles[sb.style]);
+  const timing = timeline.scenes[i];
+  const layouts = scene.labels.map((label, li) => {
+    const f = Math.min(
+      wordFrame(timing, label.atWord) + labelTypeFrames(label.text, label.sub),
+      timing.durationInFrames - 1,
+    );
+    return sceneLabelLayouts(sb, i, styles[sb.style], { theatre, frame: f })[
+      li
+    ];
+  });
   layouts.forEach((l, li) => {
+    if (!l) {
+      issues.push(`label "${scene.labels[li].text}" is behind the camera`);
+      return;
+    }
     if (l.overflows)
       issues.push(
         `label "${scene.labels[li].text}" does not fit the safe area`,
@@ -221,6 +309,7 @@ for (const id of ids) {
   for (const w of validation.warnings)
     if (w.includes(` ${id}:`) && w.includes("overlap"))
       issues.push(w.split(": ").slice(1).join(": "));
+  issues.push(...(determinism.get(id) ?? []));
 
   // Contact sheet: key frames side by side, safe-area lines in red, caption band in cyan.
   const sheet = path.join(qaDir, `${id}_sheet.png`);

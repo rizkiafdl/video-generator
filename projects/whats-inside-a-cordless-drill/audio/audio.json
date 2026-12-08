@@ -1,0 +1,901 @@
+{
+  "vo": [
+    {
+      "id": "s01",
+      "text": "Your drill hides a solar system.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s01.36af135194.mp3",
+      "durationMs": 1799,
+      "words": [
+        {
+          "text": "Your",
+          "startMs": 0,
+          "endMs": 232
+        },
+        {
+          "text": "drill",
+          "startMs": 290,
+          "endMs": 557
+        },
+        {
+          "text": "hides",
+          "startMs": 615,
+          "endMs": 882
+        },
+        {
+          "text": "a",
+          "startMs": 917,
+          "endMs": 952
+        },
+        {
+          "text": "solar",
+          "startMs": 998,
+          "endMs": 1265
+        },
+        {
+          "text": "system.",
+          "startMs": 1312,
+          "endMs": 1649
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "text": "Cut it open: a battery, a motor, a gearbox and a chuck.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s02.1f1c838ffd.mp3",
+      "durationMs": 3900,
+      "words": [
+        {
+          "text": "Cut",
+          "startMs": 0,
+          "endMs": 186
+        },
+        {
+          "text": "it",
+          "startMs": 221,
+          "endMs": 290
+        },
+        {
+          "text": "open:",
+          "startMs": 337,
+          "endMs": 592
+        },
+        {
+          "text": "a",
+          "startMs": 882,
+          "endMs": 940
+        },
+        {
+          "text": "battery,",
+          "startMs": 1010,
+          "endMs": 1405
+        },
+        {
+          "text": "a",
+          "startMs": 1660,
+          "endMs": 1730
+        },
+        {
+          "text": "motor,",
+          "startMs": 1811,
+          "endMs": 2101
+        },
+        {
+          "text": "a",
+          "startMs": 2426,
+          "endMs": 2496
+        },
+        {
+          "text": "gearbox",
+          "startMs": 2566,
+          "endMs": 3042
+        },
+        {
+          "text": "and",
+          "startMs": 3181,
+          "endMs": 3355
+        },
+        {
+          "text": "a",
+          "startMs": 3402,
+          "endMs": 3425
+        },
+        {
+          "text": "chuck.",
+          "startMs": 3471,
+          "endMs": 3750
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "text": "The motor spins a sun gear. Planet gears roll around it, inside a ring of teeth.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s03.51954d37f7.mp3",
+      "durationMs": 5026,
+      "words": [
+        {
+          "text": "The",
+          "startMs": 0,
+          "endMs": 151
+        },
+        {
+          "text": "motor",
+          "startMs": 209,
+          "endMs": 453
+        },
+        {
+          "text": "spins",
+          "startMs": 511,
+          "endMs": 789
+        },
+        {
+          "text": "a",
+          "startMs": 859,
+          "endMs": 906
+        },
+        {
+          "text": "sun",
+          "startMs": 1010,
+          "endMs": 1231
+        },
+        {
+          "text": "gear.",
+          "startMs": 1289,
+          "endMs": 1544
+        },
+        {
+          "text": "Planet",
+          "startMs": 2287,
+          "endMs": 2612
+        },
+        {
+          "text": "gears",
+          "startMs": 2659,
+          "endMs": 2891
+        },
+        {
+          "text": "roll",
+          "startMs": 2961,
+          "endMs": 3158
+        },
+        {
+          "text": "around",
+          "startMs": 3204,
+          "endMs": 3460
+        },
+        {
+          "text": "it,",
+          "startMs": 3518,
+          "endMs": 3622
+        },
+        {
+          "text": "inside",
+          "startMs": 3727,
+          "endMs": 4133
+        },
+        {
+          "text": "a",
+          "startMs": 4168,
+          "endMs": 4191
+        },
+        {
+          "text": "ring",
+          "startMs": 4261,
+          "endMs": 4423
+        },
+        {
+          "text": "of",
+          "startMs": 4470,
+          "endMs": 4528
+        },
+        {
+          "text": "teeth.",
+          "startMs": 4586,
+          "endMs": 4876
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "text": "They drag the carrier around slower than the motor, but with far more twisting force.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s04.01ce71cab4.mp3",
+      "durationMs": 4376,
+      "words": [
+        {
+          "text": "They",
+          "startMs": 0,
+          "endMs": 221
+        },
+        {
+          "text": "drag",
+          "startMs": 279,
+          "endMs": 499
+        },
+        {
+          "text": "the",
+          "startMs": 546,
+          "endMs": 615
+        },
+        {
+          "text": "carrier",
+          "startMs": 662,
+          "endMs": 1022
+        },
+        {
+          "text": "around",
+          "startMs": 1080,
+          "endMs": 1358
+        },
+        {
+          "text": "slower",
+          "startMs": 1416,
+          "endMs": 1718
+        },
+        {
+          "text": "than",
+          "startMs": 1753,
+          "endMs": 1858
+        },
+        {
+          "text": "the",
+          "startMs": 1892,
+          "endMs": 1962
+        },
+        {
+          "text": "motor,",
+          "startMs": 1997,
+          "endMs": 2287
+        },
+        {
+          "text": "but",
+          "startMs": 2577,
+          "endMs": 2717
+        },
+        {
+          "text": "with",
+          "startMs": 2752,
+          "endMs": 2879
+        },
+        {
+          "text": "far",
+          "startMs": 2937,
+          "endMs": 3158
+        },
+        {
+          "text": "more",
+          "startMs": 3216,
+          "endMs": 3379
+        },
+        {
+          "text": "twisting",
+          "startMs": 3413,
+          "endMs": 3785
+        },
+        {
+          "text": "force.",
+          "startMs": 3843,
+          "endMs": 4226
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "text": "Flip the speed switch: one is slow and strong, two is fast.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s05.d41d618f32.mp3",
+      "durationMs": 3598,
+      "words": [
+        {
+          "text": "Flip",
+          "startMs": 0,
+          "endMs": 267
+        },
+        {
+          "text": "the",
+          "startMs": 313,
+          "endMs": 383
+        },
+        {
+          "text": "speed",
+          "startMs": 418,
+          "endMs": 662
+        },
+        {
+          "text": "switch:",
+          "startMs": 697,
+          "endMs": 975
+        },
+        {
+          "text": "one",
+          "startMs": 1463,
+          "endMs": 1614
+        },
+        {
+          "text": "is",
+          "startMs": 1649,
+          "endMs": 1718
+        },
+        {
+          "text": "slow",
+          "startMs": 1753,
+          "endMs": 1950
+        },
+        {
+          "text": "and",
+          "startMs": 2009,
+          "endMs": 2078
+        },
+        {
+          "text": "strong,",
+          "startMs": 2125,
+          "endMs": 2473
+        },
+        {
+          "text": "two",
+          "startMs": 2752,
+          "endMs": 2902
+        },
+        {
+          "text": "is",
+          "startMs": 2961,
+          "endMs": 3042
+        },
+        {
+          "text": "fast.",
+          "startMs": 3100,
+          "endMs": 3448
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "text": "Inside the motor, a chip switches the copper coils on and off. The magnets chase them.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s06.de4826795b.mp3",
+      "durationMs": 4875,
+      "words": [
+        {
+          "text": "Inside",
+          "startMs": 0,
+          "endMs": 464
+        },
+        {
+          "text": "the",
+          "startMs": 488,
+          "endMs": 557
+        },
+        {
+          "text": "motor,",
+          "startMs": 592,
+          "endMs": 848
+        },
+        {
+          "text": "a",
+          "startMs": 1022,
+          "endMs": 1080
+        },
+        {
+          "text": "chip",
+          "startMs": 1138,
+          "endMs": 1335
+        },
+        {
+          "text": "switches",
+          "startMs": 1393,
+          "endMs": 1718
+        },
+        {
+          "text": "the",
+          "startMs": 1753,
+          "endMs": 1823
+        },
+        {
+          "text": "copper",
+          "startMs": 1858,
+          "endMs": 2125
+        },
+        {
+          "text": "coils",
+          "startMs": 2183,
+          "endMs": 2496
+        },
+        {
+          "text": "on",
+          "startMs": 2566,
+          "endMs": 2775
+        },
+        {
+          "text": "and",
+          "startMs": 2821,
+          "endMs": 2891
+        },
+        {
+          "text": "off.",
+          "startMs": 2949,
+          "endMs": 3146
+        },
+        {
+          "text": "The",
+          "startMs": 3611,
+          "endMs": 3727
+        },
+        {
+          "text": "magnets",
+          "startMs": 3785,
+          "endMs": 4191
+        },
+        {
+          "text": "chase",
+          "startMs": 4249,
+          "endMs": 4528
+        },
+        {
+          "text": "them.",
+          "startMs": 4563,
+          "endMs": 4725
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "text": "No brushes rub inside, so it runs cooler and lasts longer.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s07.bf9039b66f.mp3",
+      "durationMs": 3308,
+      "words": [
+        {
+          "text": "No",
+          "startMs": 0,
+          "endMs": 163
+        },
+        {
+          "text": "brushes",
+          "startMs": 221,
+          "endMs": 557
+        },
+        {
+          "text": "rub",
+          "startMs": 615,
+          "endMs": 766
+        },
+        {
+          "text": "inside,",
+          "startMs": 813,
+          "endMs": 1324
+        },
+        {
+          "text": "so",
+          "startMs": 1474,
+          "endMs": 1591
+        },
+        {
+          "text": "it",
+          "startMs": 1649,
+          "endMs": 1707
+        },
+        {
+          "text": "runs",
+          "startMs": 1741,
+          "endMs": 1939
+        },
+        {
+          "text": "cooler",
+          "startMs": 1997,
+          "endMs": 2299
+        },
+        {
+          "text": "and",
+          "startMs": 2345,
+          "endMs": 2426
+        },
+        {
+          "text": "lasts",
+          "startMs": 2485,
+          "endMs": 2775
+        },
+        {
+          "text": "longer.",
+          "startMs": 2833,
+          "endMs": 3158
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "text": "The battery is five lithium cells in a row, 3.6 volts each.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s08.14ae958d5e.mp3",
+      "durationMs": 3935,
+      "words": [
+        {
+          "text": "The",
+          "startMs": 0,
+          "endMs": 139
+        },
+        {
+          "text": "battery",
+          "startMs": 197,
+          "endMs": 511
+        },
+        {
+          "text": "is",
+          "startMs": 569,
+          "endMs": 650
+        },
+        {
+          "text": "five",
+          "startMs": 708,
+          "endMs": 952
+        },
+        {
+          "text": "lithium",
+          "startMs": 1010,
+          "endMs": 1347
+        },
+        {
+          "text": "cells",
+          "startMs": 1393,
+          "endMs": 1649
+        },
+        {
+          "text": "in",
+          "startMs": 1707,
+          "endMs": 1811
+        },
+        {
+          "text": "a",
+          "startMs": 1869,
+          "endMs": 1904
+        },
+        {
+          "text": "row,",
+          "startMs": 1974,
+          "endMs": 2171
+        },
+        {
+          "text": "3.6",
+          "startMs": 2566,
+          "endMs": 3204
+        },
+        {
+          "text": "volts",
+          "startMs": 3262,
+          "endMs": 3506
+        },
+        {
+          "text": "each.",
+          "startMs": 3564,
+          "endMs": 3785
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "text": "Five times 3.6 is 18 volts. The 20 on the label is the peak with no load.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s09.63659d5a8b.mp3",
+      "durationMs": 5734,
+      "words": [
+        {
+          "text": "Five",
+          "startMs": 0,
+          "endMs": 313
+        },
+        {
+          "text": "times",
+          "startMs": 348,
+          "endMs": 697
+        },
+        {
+          "text": "3.6",
+          "startMs": 952,
+          "endMs": 1591
+        },
+        {
+          "text": "is",
+          "startMs": 1695,
+          "endMs": 1788
+        },
+        {
+          "text": "18",
+          "startMs": 1846,
+          "endMs": 2206
+        },
+        {
+          "text": "volts.",
+          "startMs": 2264,
+          "endMs": 2566
+        },
+        {
+          "text": "The",
+          "startMs": 3344,
+          "endMs": 3471
+        },
+        {
+          "text": "20",
+          "startMs": 3529,
+          "endMs": 3773
+        },
+        {
+          "text": "on",
+          "startMs": 3831,
+          "endMs": 3901
+        },
+        {
+          "text": "the",
+          "startMs": 3936,
+          "endMs": 4005
+        },
+        {
+          "text": "label",
+          "startMs": 4052,
+          "endMs": 4331
+        },
+        {
+          "text": "is",
+          "startMs": 4400,
+          "endMs": 4481
+        },
+        {
+          "text": "the",
+          "startMs": 4528,
+          "endMs": 4598
+        },
+        {
+          "text": "peak",
+          "startMs": 4656,
+          "endMs": 4865
+        },
+        {
+          "text": "with",
+          "startMs": 4923,
+          "endMs": 5062
+        },
+        {
+          "text": "no",
+          "startMs": 5132,
+          "endMs": 5259
+        },
+        {
+          "text": "load.",
+          "startMs": 5329,
+          "endMs": 5584
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "Set the numbered collar, and the clutch slips with a click once a screw is tight enough.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s10.4c147b9230.mp3",
+      "durationMs": 4132,
+      "words": [
+        {
+          "text": "Set",
+          "startMs": 0,
+          "endMs": 221
+        },
+        {
+          "text": "the",
+          "startMs": 255,
+          "endMs": 325
+        },
+        {
+          "text": "numbered",
+          "startMs": 372,
+          "endMs": 662
+        },
+        {
+          "text": "collar,",
+          "startMs": 708,
+          "endMs": 1115
+        },
+        {
+          "text": "and",
+          "startMs": 1358,
+          "endMs": 1498
+        },
+        {
+          "text": "the",
+          "startMs": 1544,
+          "endMs": 1614
+        },
+        {
+          "text": "clutch",
+          "startMs": 1660,
+          "endMs": 1939
+        },
+        {
+          "text": "slips",
+          "startMs": 1974,
+          "endMs": 2229
+        },
+        {
+          "text": "with",
+          "startMs": 2252,
+          "endMs": 2357
+        },
+        {
+          "text": "a",
+          "startMs": 2392,
+          "endMs": 2426
+        },
+        {
+          "text": "click",
+          "startMs": 2485,
+          "endMs": 2740
+        },
+        {
+          "text": "once",
+          "startMs": 2810,
+          "endMs": 3007
+        },
+        {
+          "text": "a",
+          "startMs": 3042,
+          "endMs": 3065
+        },
+        {
+          "text": "screw",
+          "startMs": 3111,
+          "endMs": 3355
+        },
+        {
+          "text": "is",
+          "startMs": 3390,
+          "endMs": 3460
+        },
+        {
+          "text": "tight",
+          "startMs": 3506,
+          "endMs": 3704
+        },
+        {
+          "text": "enough.",
+          "startMs": 3738,
+          "endMs": 3982
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "text": "And the trigger? Squeeze harder, and it all spins faster.",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "model": "eleven_multilingual_v2",
+      "speed": 1.1,
+      "file": "audio/vo/s11.7298070be8.mp3",
+      "durationMs": 3610,
+      "words": [
+        {
+          "text": "And",
+          "startMs": 0,
+          "endMs": 174
+        },
+        {
+          "text": "the",
+          "startMs": 232,
+          "endMs": 302
+        },
+        {
+          "text": "trigger?",
+          "startMs": 337,
+          "endMs": 662
+        },
+        {
+          "text": "Squeeze",
+          "startMs": 1544,
+          "endMs": 1927
+        },
+        {
+          "text": "harder,",
+          "startMs": 1962,
+          "endMs": 2218
+        },
+        {
+          "text": "and",
+          "startMs": 2264,
+          "endMs": 2334
+        },
+        {
+          "text": "it",
+          "startMs": 2392,
+          "endMs": 2450
+        },
+        {
+          "text": "all",
+          "startMs": 2496,
+          "endMs": 2647
+        },
+        {
+          "text": "spins",
+          "startMs": 2705,
+          "endMs": 3007
+        },
+        {
+          "text": "faster.",
+          "startMs": 3065,
+          "endMs": 3460
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "prompt": "short punchy impact hit",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/c750c42dd1.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "metal saw slicing through plastic",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/c16c519745.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "plastic switch click",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/b9616238b5.mp3",
+      "durationMs": 875
+    },
+    {
+      "prompt": "electric hum rising",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/74beb1b849.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "metal cylinders clinking into a plastic tray",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/60ba966f1a.mp3",
+      "durationMs": 1000
+    },
+    {
+      "prompt": "retro coin blip",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/674cab6030.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "ratchet clutch clicking",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/4cee8129df.mp3",
+      "durationMs": 2000
+    },
+    {
+      "prompt": "short victory jingle",
+      "flavor": "8-bit, retro game",
+      "file": "audio/sfx/a9cd8b7918.mp3",
+      "durationMs": 2000
+    }
+  ],
+  "music": {
+    "prompt": "upbeat 8-bit chiptune, 120bpm, loopable, instrumental, no vocals, steady energy, no big intro or ending",
+    "source": "loop",
+    "file": "audio/music.4fc0ebcdc7.mp3",
+    "durationMs": 30000
+  }
+}

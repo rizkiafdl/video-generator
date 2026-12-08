@@ -113,5 +113,89 @@
       "zap": "number 0-1, default 0 (sparks)",
       "hitAt": "number -1-60, default -1 (scene seconds of a hit: pinch + flash)"
     }
+  },
+  {
+    "name": "Drill",
+    "path": "styles/_shared/assets/Drill.tsx",
+    "style": "shared",
+    "kind": "3d",
+    "tags": [
+      "drill",
+      "power-tool",
+      "cordless",
+      "motor",
+      "gearbox",
+      "chuck",
+      "clutch",
+      "battery",
+      "cutaway",
+      "side-view"
+    ],
+    "props": {
+      "speed": "number -6..6, default 2 (motor turns/s; chuck turns 5x slower)",
+      "housingColor": "palette key, default water",
+      "gripColor": "palette key, default creature",
+      "batteryColor": "palette key, default creature",
+      "cellColor": "palette key, default skin",
+      "bit": "boolean, default true",
+      "gears": "boolean, default true (planetary set inside the gearbox)"
+    }
+  },
+  {
+    "name": "Planetary",
+    "path": "styles/_shared/assets/Planetary.tsx",
+    "style": "shared",
+    "kind": "3d",
+    "tags": [
+      "gear",
+      "gears",
+      "planetary",
+      "epicyclic",
+      "sun-gear",
+      "planet-gear",
+      "ring-gear",
+      "carrier",
+      "gearbox",
+      "torque",
+      "exploded"
+    ],
+    "props": {
+      "speed": "number -4..4, default 0.6 (sun turns/s; carrier 5x slower, ring fixed)",
+      "sunColor": "palette key, default accent",
+      "planetColor": "palette key, default fat",
+      "ringColor": "palette key, default metal",
+      "carrierColor": "palette key, default muscle",
+      "ring": "boolean, default true",
+      "carrier": "boolean, default true",
+      "shaft": "boolean, default true"
+    }
+  },
+  {
+    "name": "Motor",
+    "path": "styles/_shared/assets/Motor.tsx",
+    "style": "shared",
+    "kind": "3d",
+    "tags": [
+      "motor",
+      "electric-motor",
+      "brushless",
+      "bldc",
+      "stator",
+      "rotor",
+      "coil",
+      "magnet",
+      "controller",
+      "exploded"
+    ],
+    "props": {
+      "speed": "number -4..4, default 0.5 (rotor turns/s)",
+      "energize": "boolean, default true (switched-on coil phase lights up)",
+      "board": "boolean, default true (controller board below)",
+      "coilColor": "palette key, default skin",
+      "onColor": "palette key, default accent",
+      "ironColor": "palette key, default metal",
+      "magnetColors": "[key, key], default [muscle, water] (N/S)",
+      "boardColor": "palette key, default water"
+    }
   }
 ]

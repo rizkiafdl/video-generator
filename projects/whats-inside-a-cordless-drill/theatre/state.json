@@ -1,0 +1,22 @@
+{
+  "sheetsById": {
+    "s03": {
+      "staticOverrides": {
+        "byObject": {
+          "Camera": {
+            "position": {
+              "x": -2.6,
+              "y": 2.2,
+              "z": 7.8
+            },
+            "fov": 34
+          }
+        }
+      }
+    }
+  },
+  "definitionVersion": "0.4.0",
+  "revisionHistory": [
+    "Sf0JGtsnEwszbHcw"
+  ]
+}

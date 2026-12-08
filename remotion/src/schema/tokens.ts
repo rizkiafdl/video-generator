@@ -18,6 +18,7 @@ export const PALETTE_KEYS = [
   "blood",
   "water",
   "creature",
+  "metal",
 ] as const;
 export type PaletteKey = (typeof PALETTE_KEYS)[number];
 export const zPaletteKey = z.enum(PALETTE_KEYS);

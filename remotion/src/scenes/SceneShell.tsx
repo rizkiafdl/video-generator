@@ -38,7 +38,9 @@ export const SceneShell: React.FC<{
   background: PaletteKey;
   children: React.ReactNode;
   overlay?: React.ReactNode;
-}> = ({ scene, timing, cam, background, children, overlay }) => {
+  /** 3D scenes: label anchor on screen this frame (null = hidden, e.g. behind the camera). */
+  anchorOf?: (labelIndex: number) => [number, number] | null;
+}> = ({ scene, timing, cam, background, children, overlay, anchorOf }) => {
   const { paint } = useStyle();
   return (
     <AbsoluteFill
@@ -46,14 +48,19 @@ export const SceneShell: React.FC<{
     >
       <WorldCamera.Provider value={cam}>{children}</WorldCamera.Provider>
       {overlay}
-      {scene.labels.map((label, i) => (
-        <Label
-          key={i}
-          label={label}
-          cam={cam}
-          appearAt={wordFrame(timing, label.atWord)}
-        />
-      ))}
+      {scene.labels.map((label, i) => {
+        const screen = anchorOf ? anchorOf(i) : undefined;
+        if (screen === null) return null;
+        return (
+          <Label
+            key={i}
+            label={label}
+            cam={cam}
+            screen={screen}
+            appearAt={wordFrame(timing, label.atWord)}
+          />
+        );
+      })}
       {scene.camera.slowmo && <SlowMoTag />}
     </AbsoluteFill>
   );

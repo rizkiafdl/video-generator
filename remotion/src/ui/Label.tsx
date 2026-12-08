@@ -14,7 +14,9 @@ export const Label: React.FC<{
   label: LabelData;
   cam: Cam2d;
   appearAt: number;
-}> = ({ label, cam, appearAt }) => {
+  /** Anchor already on screen (frame fractions), e.g. projected from 3D. Overrides `cam`. */
+  screen?: [number, number];
+}> = ({ label, cam, appearAt, screen }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const { tokens, paint } = useStyle();
@@ -24,7 +26,7 @@ export const Label: React.FC<{
   const t = tokens.label;
   const text = applyCase(label.text, t.case);
   const sub = t.lines > 1 ? applyCase(label.sub, t.case) : "";
-  const [sx, sy] = project(cam, label.anchor);
+  const [sx, sy] = screen ?? project(cam, label.anchor);
   const layout = layoutLabel({
     anchor: [sx * width, sy * height],
     text,

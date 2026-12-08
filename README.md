@@ -30,6 +30,7 @@ All versions are pinned in `package.json` and `package-lock.json`, so `npm ci` g
 | `npm run render [slug]`       | Render + master `projects/<slug>/out/final.mp4`, `thumb.png`, `report.json` |
 | `npm run validate`            | Validate style tokens, asset manifest and storyboards                       |
 | `npm run qa <slug> [sceneId]` | Render key frames + contact sheets to `projects/<slug>/qa/` and check them  |
+| `npm run bake <slug>`         | Bake Rapier physics for `physicsDrop` scenes (commit the JSON)              |
 | `npm run check`               | Frame-driven guard, ESLint, TypeScript, tests, validate (same as CI)        |
 | `npm run format`              | Prettier                                                                    |
 
@@ -50,6 +51,7 @@ projects/<slug>/     One folder per video (storyboard.json is the source of trut
 - Phase 1 (style system, `8bit-bio` style, 2D templates, labels, captions, safe area, visual QA) is done.
 - Phase 2 (ElevenLabs voice-over with word timestamps, SFX, music, ducking, mastering to −14 LUFS, sync checks) is done. Generated audio is committed, so `npm run render how-leeches-work` works without an API key.
 - Phase 3 (research + script automation) is done. In Claude Code, `/ship "<idea>"` researches the idea with sources, writes the storyboard, generates audio, runs visual QA and opens Studio. It does not render until you say so.
+- Phase 4 (3D path) is done. 3D templates (`cutaway3d`, `exploded3d`, `orbitReveal`, `physicsDrop`) in the same pixel style, labels that follow 3D parts, a Theatre.js camera you can move in Studio and save, and Rapier physics baked offline (`npm run bake <slug>`). Example: `projects/whats-inside-a-cordless-drill`.
 
 Edit a video in Studio: pick it under **projects**, change props in the right panel. Changes are saved to `projects/<slug>/storyboard.json`.
 
