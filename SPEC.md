@@ -275,9 +275,6 @@ npm run render <slug>           # → out/final.mp4 + thumb.png
 - `/new-style clean-3d`, reskinnable shared assets proven across both styles, thumbnail export, style test board.
 - ✅ Same storyboard renders correctly in `8bit-bio` and `clean-3d` by changing only `"style"`; three different topics render end to end.
 
-**Phase 6 — Optional publishing**
-- Caption + hashtag generation; ready-to-post folder, or upload via official Instagram Graph API / TikTok Content Posting API (verify current requirements first).
-
 ## 14. Working rules for Claude Code
 
 - Verify library/API usage against current docs before writing code; pin versions.
